@@ -1,6 +1,6 @@
 ---
 name: Industriverse PCBA
-description: Benchlight. A PCB assembly workspace in four lines, legible under factory light.
+description: Benchlight. A PCB assembly workspace in three lines (Teardown, Engineering, Supply), legible under factory light.
 colors:
   bench: "#EEF1F3"
   silkscreen: "#FFFFFF"
@@ -95,6 +95,14 @@ components:
 
 # Design System: Industriverse PCBA
 
+> **The workflow bar** (`.flow-bar`, `FlowBar` in `src/Teardown.jsx`): under the page heading of every step, a panel. Top row, on one grid (where · data · actions): the step (12 px uppercase kicker in the line's fg ink, "Step N of 14 · Line") over its title at 16 / 600; the open product's data in one line (name in the identifier face, parts, boards, cost per unit, saved state); Back (secondary) and Next (primary, "Next: <next step's title>"), or on the last step "Complete" and "Describe a new product". Below a hairline, the stepper: all 14 steps on one grid of equal columns (`--flow-steps`), each line's name (11 px uppercase, its fg ink, a 2 px rule at its left) spanning its own steps, and under it each step a bar in its line's ink (solid behind you at 55 %, the current one 6 px and solid, outlined ahead; a step that needs a product that is not open is dimmed and disabled) with its number (tabular) and name at 12 px, the current one in text ink at 600. The stepper is a container (`container: flow-steps`): a name too long for its column wraps to a second line (all 14 fit one line from about 1240 px); under 1024 px of it the names give way to the numbers (the name stays as the tooltip, the current one is the title above), under 920 px the line names go too and the bars carry the line colours alone. Under 768 px the top row stacks and its buttons wrap to full width.
+
+> **The product in 3D** (`Viewer3D` in `src/teardown/components`, Model, Operate and the start preview): a 3D studio of the whole product on Board studio's stage (bright ambient, key, rim and under lights, no filmic tone mapping, contact shadow on an invisible floor, the 24 px grid, faint outlines on every part). Its circuit boards are Board studio's own (`buildBoard` from `src/Board.jsx`: package models, pads, tracks, silkscreen), set on the product's board in its own axes. Selection tints a component's body violet; a running part glows in its colour. No wiring overlay. Hover shows the identify card (`.hover-label`: ink panel, name at 13 / 600, then part number or package · kind, cost · board, beside the cursor and flipped at the edges). Details lists the product's components as Board studio lists a board's (`.components`: search, groups per board then per kind, rows of ref chip in the mono face, name over part number · package, cost, confidence).
+
+> **Real-looking parts.** The product 3D draws what the data says a part looks like: rounded corners (`round`) as an eased rounded plate or tub, a finish (`finish`: glass with a clear coat, polished metal, satin aluminium, gloss or matte plastic, the amber film of a flex cable), lenses as a metal ring round dark glass, and flex cables (`flex`) as thin ribbons that bend through their points. A board whose data is dark gets a black solder mask. The product opens solid, the way the real one looks; See-through housing (off by default) and Explode show the inside.
+
+> **Three lines since December 2026.** The Production line (jobs, the SMT line, machines, dispatch) was removed, and the Lab's views moved into the lines: Describe in Teardown, the design views in Engineering, Making cost and Product BOM in Supply. The Production ink, its density step, the stage track, lamps on the hub and the job rows below are retired; they are kept here only as history until this file is next rewritten.
+
 Mode: Operate (plus one small sign-in surface). Build path: code-led. The previous look in `src/style.css` (warm paper `#f4f3ef`, one copper accent `#b4501a`, IBM Plex, uppercase tracked labels) is the anti-reference: none of it survives.
 
 Sections 1 to 8 are the design system. The product scope it serves is in `PRODUCT.md`.
@@ -115,7 +123,7 @@ Colour strategy: **committed shell, restrained page.** The active line's ink own
 
 The world lends four things only: type, palette, density and one signature move. Navigation, tables, inputs, tabs and dialogs are standard web controls that an engineer could build from the platform's own components.
 
-The signature move is **the Route**: four square nodes, Teardown, Engineering, Supply, Production, always in that order, joined by a hairline. It is the product mark, the home hub at large size, a chip on every record that crosses lines, and the one authored motion when a line changes.
+The signature move is **the Route**: three square nodes, Teardown, Engineering, Supply, always in that order, joined by a hairline. It is the product mark, the home hub at large size, a chip on every record that crosses lines, and the one authored motion when a line changes.
 
 **Key characteristics**
 
@@ -128,9 +136,9 @@ The signature move is **the Route**: four square nodes, Teardown, Engineering, S
 
 ## 2. Colors
 
-Cool, bright and flat: steel-tinted neutrals (hue about 210°), four deep line inks from the cool half of the wheel, three lamp colours from the warm-to-green half. Every contrast figure below was computed from these exact hex values (WCAG relative luminance).
+Cool, bright and flat: steel-tinted neutrals (hue about 210°), three deep line inks from the cool half of the wheel, three lamp colours from the warm-to-green half. Every contrast figure below was computed from these exact hex values (WCAG relative luminance).
 
-### Primary: the four line inks
+### Primary: the three line inks (Production's ink retired)
 
 One field value per line, identical in both themes, always carrying white text. A second "fg" value per theme for the ink used as text, glyph or selection on a neutral surface.
 
@@ -208,14 +216,14 @@ The band is an ink field in both themes, so it re-declares the neutrals locally 
 
 ### Where line identity appears (exactly here, nowhere else)
 
-Four independent channels, so identity survives colour blindness, glare and a greyscale print: **position** (always Teardown, Engineering, Supply, Production), **glyph**, **word** and **ink**.
+Four independent channels, so identity survives colour blindness, glare and a greyscale print: **position** (always Teardown, Engineering, Supply), **glyph**, **word** and **ink**.
 
 | # | Place | What is shown |
 |---|---|---|
-| 1 | Rail tile | Glyph and name. Unselected: glyph in the line's fg ink, name in `--text`. Selected: solid field, white glyph and name. All four inks are therefore always on screen. |
+| 1 | Rail tile | Glyph and name. Unselected: glyph in the line's fg ink, name in `--text`. Selected: solid field, white glyph and name. All three inks are therefore always on screen. |
 | 2 | Band | The full-width top bar, including the mark cell above the rail, is the active line's field. It holds the line's name and its page tabs. |
 | 3 | `--accent` inside the page | Current stepper step, selected row tint, checked controls, links, focus ring, caret, text selection. Set once per line by `data-line` on `<html>`. |
-| 4 | Route chip | On every board, saved list and job: four nodes in fixed order, each in its line's ink, filled where the record exists in that line. |
+| 4 | Route chip | On every open product, board and saved list: three nodes in fixed order, each in its line's ink, filled where the record exists in that line. |
 | 5 | Hand-off buttons | Any control that leaves the current line carries the destination line's glyph before its label. |
 | 6 | Browser chrome | `document.title` reads "Page · Line · Industriverse PCBA"; `meta[name=theme-color]` is the line's field ink, so the mobile status bar matches the band. |
 | 7 | Command palette | Results grouped by line, each group headed by the line's glyph and name. |
@@ -245,7 +253,7 @@ A price column in ₹ and a value column in µF rule out most of the obvious cho
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Sometype+Mono:wght@400..700&display=swap" rel="stylesheet"/>
 ```
 
-Keep the two `preconnect` links. Self-hosting through `@fontsource-variable/anek-latin` (the file that includes the `wdth` axis) and `@fontsource-variable/sometype-mono` is a later hardening for floor PCs on a poor network; it changes no token.
+Keep the two `preconnect` links. Self-hosting the two faces (the Anek Latin file that includes the `wdth` axis, and Sometype Mono) is a later hardening for floor PCs on a poor network; it changes no token and adds no package today.
 
 **Stacks**
 
@@ -323,10 +331,9 @@ Pages (label, and the leaf id `navigate()` keeps using):
 | Line (`data-line`) | Glyph | Tabs in the band |
 |---|---|---|
 | Home (attribute absent) | the Route mark | none |
-| Teardown (`teardown`) | lucide `PackageOpen` | Teardowns (`Teardowns`) · Model · Design · Operate · Blocks · Board · Fit · Power · Params · BOM · Code · Make (leaf ids `Teardown model` … `Teardown make`: the views of the open teardown, the Lab in `src/teardown`, mounted once and kept; its stylesheet is scoped to `.td-app` and its tokens read the site's (`--site-*`), so it follows the theme, selects in the line's violet and stages 3D on `--stage`; beside each view's title, the hand-offs *Send its boards to Board studio* and *Price its BOM in Supply*; tabs 10 px apart so the twelve fit at 1440) |
-| Engineering (`engineering`) | lucide `Layers` | Board studio (`Board studio`) · Board types (`Board types`) |
-| Supply (`supply`) | authored `ReelIcon` | BOM tool · Saved lists · Part master · Inventory · Purchases · Vendors |
-| Production (`production`) | lucide `Factory` | Jobs (leaf id `Production`) · SMT line (`SMT line`, mounts `FactoryLine`) · Machines (`Machines`, mounts `FactorySetup`) · Dispatch (`Dispatch`, mounts `BoardFlow`) |
+| Teardown (`teardown`) | lucide `PackageOpen` | Describe (`Describe`: the Lab's start, plan and photos; once the product has a design, a note of what is open with Continue in Engineering) · Teardowns (`Teardowns`) |
+| Engineering (`engineering`) | lucide `Layers` | Model · Design · Operate · Blocks · Power · Params · Fit · Firmware (the open product's views, the Lab in `src/teardown`, mounted once and kept; its stylesheet scoped to `.td-app` and reading the site's tokens; with no product open, a `.lab-note` points to Describe) · Board studio (`Board studio`) · Board types (`Board types`) |
+| Supply (`supply`) | authored `ReelIcon` | Making cost (`.making-cost`: per unit, for a run, by group, from the design's data, above the Lab's make view) · Product BOM · BOM tool · Saved lists · Part master · Inventory · Purchases · Vendors |
 
 Every line page except Board studio carries the **Board picker** (`.board-select`) beside its title: the one selected board, shared by Engineering, Supply and Production. The Teardown pages carry no Board picker: a teardown is a product, not a board. A page found under another line's address (`#/engineering/smt-line`) opens where it lives now.
 
@@ -352,7 +359,7 @@ div.app-shell
 div#account-menu[popover].menu                  outside .topbar so it does not inherit the band's tokens
 ```
 
-`data-line` is set on `document.documentElement`, so native dialogs, popovers, the toast and the canvas panels that read tokens with `getComputedStyle` (`src/factory/pnpPanel.jsx`, `printerPanel.jsx`) all inherit the line.
+`data-line` is set on `document.documentElement`, so native dialogs, popovers, the toast and the canvas drawings that read tokens with `getComputedStyle` (the product 3D reads `--stage`) all inherit the line.
 
 **1440 px (1200 and up)**
 
@@ -371,7 +378,7 @@ div#account-menu[popover].menu                  outside .topbar so it does not i
   88px                              main: max-width 1480, padding 24 28 40 (unchanged)
 ```
 
-- Rail: fixed, 88 px wide, `--sidebar` ground, 1 px `--rule` on its right edge, `z-index:30`. Top cell (`.brand`): 88 × 52, the band's field ink, white Route mark 28 px, "Home" visually hidden. Then four tiles, 72 × 64, 8 px apart, 12 px below the mark cell: glyph 24 px over the name at Label size. Selected tile: solid field of its ink, 5 px radius, white glyph and name. Hover on an unselected tile: `rgba(var(--ink),.06)`.
+- Rail: fixed, 88 px wide, `--sidebar` ground, 1 px `--rule` on its right edge, `z-index:30`. Top cell (`.brand`): 88 × 52, the band's field ink, white Route mark 28 px, "Home" visually hidden. Then three tiles, 72 × 64, 8 px apart, 12 px below the mark cell: glyph 24 px over the name at Label size. Selected tile: solid field of its ink, 5 px radius, white glyph and name. Hover on an unselected tile: `rgba(var(--ink),.06)`.
 - Band: sticky, 52 px, `background:var(--line)`, padding 0 20 px, no bottom border in the light theme. Line name at 16 / 600. Tabs 20 px after the name: text buttons at 14 / 500, 52 px tall, padding 0 12 px, `--t3` (white at 80 %); hover white with `--surface` wash; current white at 600 with a 2 px white underline flush to the band's bottom edge (`box-shadow:inset 0 -2px 0 #fff`). Right group, 8 px gaps: `.palette-open` (220 px), `.demo-label`, `CloudBadge`, the currency `.segmented`, the theme toggle, the avatar button.
 - The hub and sign-in use the Bench-ink band (`#131B23`; dark `#1B242D` with a 1 px `--rule` below).
 - `.app-shell{margin-left:88px}`. Toast: `left:calc(50% + 44px)`.
@@ -384,7 +391,7 @@ div#account-menu[popover].menu                  outside .topbar so it does not i
 
 **768 px (768 and below)**
 
-- The rail leaves the side and becomes a **bottom bar**: `position:fixed; inset:auto 0 0 0`, 60 px high plus `env(safe-area-inset-bottom)`, `--sidebar` ground with a 1 px `--rule` on top, five equal items in a row (Home, Teardown, Engineering, Supply, Production), glyph 24 px over the name at 12 px with `font-stretch:75%`. Selected item: its ink field with white glyph and name (Home: `--pill` with `--on-pill`). Targets are 60 px, reachable with a gloved thumb.
+- The rail leaves the side and becomes a **bottom bar**: `position:fixed; inset:auto 0 0 0`, 60 px high plus `env(safe-area-inset-bottom)`, `--sidebar` ground with a 1 px `--rule` on top, four equal items in a row (Home, Teardown, Engineering, Supply), glyph 24 px over the name at 12 px with `font-stretch:75%`. Selected item: its ink field with white glyph and name (Home: `--pill` with `--on-pill`). Targets are 60 px, reachable with a gloved thumb.
 - Band in two rows, both on the field ink: row one, 48 px, line name left and search icon, currency, theme toggle and avatar right; row two, 44 px, the scrolling tabs across the full width. `position:sticky; top:-48px`, so row one scrolls away and the tabs stay.
 - `.app-shell{margin-left:0; padding-bottom:calc(60px + env(safe-area-inset-bottom))}`; main padding 16 16 32; toast `left:50%; bottom:calc(72px + env(safe-area-inset-bottom))`.
 - `.page-heading` stacks title over actions; tables scroll inside `.table-scroll` with the first column sticky.
@@ -432,7 +439,7 @@ Height `var(--ctl)`, radius 5 px, 14 / 500, icon 16 px with an 8 px gap, padding
 - **Primary (`.button.primary`):** `--pill` ground, `--on-pill` text, in every line. Hover `--pill-hover`. Active: the hover colour with a 1 px inset line of `rgba(var(--shade),.4)`; no brightness filter. One primary per view.
 - **Secondary (`.button`):** `--surface` ground, 1 px `--border`, `--text`. Hover: ground `--surface-2`, border `--t3`. Active `rgba(var(--ink),.08)`.
 - **Quiet (`.text-button`, `.icon-button`, `.link-button`):** no ground. Text buttons in `--accent-text`, underlined on hover. Icon buttons `var(--ctl)` square, hover `rgba(var(--ink),.07)`, always with `aria-label` and `title`.
-- **Hand-off (`.button.handoff`):** a primary or secondary button whose leading icon is the destination line's glyph ("Continue to production" with the factory glyph, "Open its BOM" with the reel, "Open in Board studio" with layers). On a secondary button the glyph takes the destination's fg ink.
+- **Hand-off (`.button.handoff`):** a primary or secondary button whose leading icon is the destination line's glyph ("Price its BOM in Supply" with the reel, "Send its boards to Board studio" and "Continue in Engineering" with layers, "Describe a product" toward Teardown). On a secondary button the glyph takes the destination's fg ink.
 - **Destructive:** `--red` text on a secondary button (`.text-button.danger` already uses `var(--red)`); solid `--red` with `--on-state` only inside the confirming dialog.
 - **Disabled:** ground `--surface-2`, text `--disabled`, border `--rule`, `cursor:not-allowed`, no opacity trick, and a `title` saying why when it is not obvious ("Continue needs the bare PCB price").
 - **Loading:** the label stays, a 14 px spinner (`.spin`) replaces the icon, the width does not change, `aria-busy="true"`.
@@ -471,9 +478,9 @@ The main working surface. Panel-bound: `.panel` > `.table-scroll` > `table`.
 - Upcoming: square `--surface-2` with `--t3` number; baseline `--rule`.
 - Blocked (the step's requirement is not met, for example no bare PCB price): a 6 px `--lamp-amber` dot with a `--warning` outline on the square and the reason as the state line. The step stays clickable so the user can see what is missing.
 
-### Stage track (Production)
+### Stage track (retired with Production)
 
-`.stage-groups` > `.stage-group` > `.stage-track`, twelve stages in five groups (`STAGES` and `STAGE_GROUPS` in `src/production.js`). Equal segments, 12 px high (16 px in Production density), 2 px gaps, 2 px radius.
+The job stage track went with the Production line in December 2026; the rules below are kept for the day a job view comes back. The flow bar's stepper and Home's route of 14 steps are the step displays in use.
 
 - Done (`li.done i`): `--series-1`, solid.
 - Current (`li.active i`): solid in the lamp colour of the job's state through `--stage-state` (default `--green`; `--lamp-amber` with a `--warning` outline for hold or rework; `--red` for stopped). The `linear-gradient` that fakes 40 % progress is removed: a job is at a stage, not at a percentage.
@@ -512,12 +519,14 @@ The main working surface. Panel-bound: `.panel` > `.table-scroll` > `table`.
 
 One element in three sizes.
 
-- **Route chip** (`.route`, inline, 20 px high): four 10 px squares (2 px radius) in fixed order joined by 8 px hairlines in `--border`. A node is solid in its line's fg ink when the record exists there, and a hollow 1 px `--border` square when it does not. The node for the line you are in is 14 px. Hover or focus on a solid node shows the record's existing name (teardown product name; board name; list name and revision; job customer, board and quantity); activating it opens that record in that line. No invented record prefixes. Accessible name, for example: "Route: board CTRL-01 in Engineering, list CTRL-01 rev B in Supply, no job yet". It sits in `.page-heading` beside the title of a board, saved list or job, in the last column of the Saved lists table, and in each `.job-head`. The existing `.job-link` button stays.
+- **Route chip** (`.route`, inline, 20 px high): three 10 px squares (2 px radius) in fixed order joined by 8 px hairlines in `--border`. A node is solid in its line's fg ink when the record exists there, and a hollow 1 px `--border` square when it does not. The node for the line you are in is 14 px. Hover or focus on a solid node shows the record's existing name (teardown product name; board name; list name and revision; job customer, board and quantity); activating it opens that record in that line. No invented record prefixes. Accessible name, for example: "Route: board CTRL-01 in Engineering, list CTRL-01 rev B in Supply, no job yet". It sits in `.page-heading` beside the title of a board, saved list or job, in the last column of the Saved lists table, and in each `.job-head`. The existing `.job-link` button stays.
 - **Route line** (in the hand-off toast and confirming dialog, 32 px): the chip with names under the nodes; the node the hand-off just filled is the last one solid.
 - **Route map**: the home hub.
-- **Product mark** (`.brand-mark`, 28 px, `viewBox="0 0 28 28"`): four 5 px squares (`rx 1.25`) at x 1, 8, 15 and 22, y 11.5, joined by a 1.5 px line at y 14 from x 1 to 27, `fill:currentColor`. White on the band. Favicon: the same on a `#131B23` rounded square (`rx 6`) with the squares in `#B9A2F5`, `#52C5C7`, `#EB8FC0`, `#86ADF7`. One static favicon.
+- **Product mark** (`.brand-mark`, 28 px, `viewBox="0 0 28 28"`): three 6 px squares (`rx 1.5`) at x 2, 11 and 20, y 11, joined by a 1.5 px line at y 14, `fill:currentColor`. White on the band. Favicon: the same on a `#131B23` rounded square (`rx 6`) with the squares in `#B9A2F5`, `#52C5C7`, `#EB8FC0`. One static favicon.
 
 ### Home hub: the Route map
+
+Since the Teardown restructure Home leads with the teardown: the Teardown lane opens with a sentence on what it does and its two actions (Describe a product, primary; Open the sample), then the open product as one bordered panel (`.hub-open`: its name at 18 / 600, one line of facts with the numbers in text ink, the 14 steps as `.hub-route`, a row of equal columns each a 4 px bar in its step's line ink over its number, each a link to its step, then Open its 3D model (primary, hand-off to Engineering), Every part of it (hand-off to Supply's Product BOM) and What it costs to make), then the packs (picture, name, parts, boards, cost, Open its design) beside the recent products (one row per product, with its versions). No label above the product's name: "Open now" starts the facts line. Engineering and Supply follow as below, unchanged.
 
 One screen, reached from the mark. `data-line` is absent, the band is Bench ink and reads "Industriverse PCBA", no rail tile is selected. The page answers three questions in order: what is on each line now, what is waiting to cross to the next line, and where did I leave off. `h1` is "Home".
 
@@ -564,7 +573,8 @@ Sample figures above are illustrative; the build shows real counts only.
 | Sentence part | Source |
 |---|---|
 | Boards in the studio, with Gerber files | `boards` state (`semicobot-boards-v1`), `activeBoardId`; the built-in `referenceBoard` is labelled sample and not counted |
-| SMT lines, machines | `production.machines` (`m.kind==='SMT line'`), `floorSummary` and `stationsOf` in `src/production.js` |
+| The open product: part lines, pieces, boards, cost per unit, what to check | `groupByAssembly(td).status` (`src/teardown/lib/assemblies.ts`) on the Lab's open teardown |
+| Teardown packs and saved products | `useTeardowns` and `groupProjects` in `src/Teardown.jsx` (one product per title and kind) |
 | Boards without a priced list | boards with no entry in `loadLists()` (`src/savedLists.js`) |
 | Saved lists by status | `loadLists()` grouped by `status` (draft, quoted, ordered, archived) |
 | Open list and its step | `semicobot-bom-tool-v1`, step index against `STEPS` in `src/BomTool.jsx` |
@@ -585,7 +595,7 @@ Order, top to bottom: the search field (`Search help: Gerber, quotation, stock, 
 
 ### Tour
 
-Five tours, three to seven steps each (impeccable onboarding): *From product to shipped job* and one per line. Content in `src/help.js`, behaviour in `src/Help.jsx`.
+Four tours, three to seven steps each (impeccable onboarding): *From a product to its making cost* and one per line. Content in `src/help.js`, behaviour in `src/Help.jsx`.
 
 - A step opens its page, waits for its control (up to 4 s, pages load on demand), scrolls it into view and lights it: `.tour-spot` is a box at the control's rectangle plus 6 px, 8 px radius, a 2 px ring in the line's fg ink and a `200vmax` spread shadow at `rgba(16,23,30,.42)` (`rgba(0,0,0,.58)` dark) that dims the rest. Nothing blocks the pointer: the page stays usable during a tour.
 - The card (`.tour-card`, 360 px, `--float`, 3 px top rule in the line's fg ink, `--shadow-3`) sits below, above, right or left of the control, whichever fits inside a 16 px margin, else docks bottom-centre; under 640 px it always docks, above the bottom bar. It carries the tour name and `Step 2 of 7` (live region), a segment track (past `--rule`, current line ink), the step title (focused on every step) and one or two sentences, then `Skip tour` (text button) and `Back` / `Next` or `Done`.

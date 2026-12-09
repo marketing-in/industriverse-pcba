@@ -24,9 +24,19 @@ const slug = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 const list = (v, max = 12) =>
   Array.isArray(v) ? v.map((s) => text(s, 300)).filter(Boolean).slice(0, max) : [];
 
+const FINISHES = ['glass', 'metal', 'satin', 'gloss', 'matte', 'flex'];
+
+/** A flex cable's path: two to sixteen points relative to the part centre, a width and a thickness. */
+function flexPath(raw) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.points)) return undefined;
+  const points = raw.points.slice(0, 16).filter((q) => Array.isArray(q) && q.length >= 3).map((q) => vec(q, -5000, 5000, [0, 0, 0]));
+  if (points.length < 2) return undefined;
+  return { points, width: num(raw.width, 0.2, 200, 4), thickness: optNum(raw.thickness, 0.05, 5), faceAxis: oneOf(raw.faceAxis, ['x', 'y', 'z'], undefined) };
+}
+
 /** The solids a part is built from. Dropped unless there are at least two usable ones. */
 function shapeList(raw) {
-  const out = (Array.isArray(raw) ? raw : []).slice(0, 8)
+  const out = (Array.isArray(raw) ? raw : []).slice(0, 12)
     .filter((s) => s && typeof s === 'object' && Array.isArray(s.size))
     .map((s) => ({
       shape: oneOf(s.shape, ['box', 'cylinder'], 'box'),
@@ -34,6 +44,8 @@ function shapeList(raw) {
       axis: oneOf(s.axis, ['x', 'y', 'z'], undefined),
       offset: vec(s.offset, -5000, 5000, [0, 0, 0]),
       color: /^#[0-9a-f]{6}$/i.test(s.color ?? '') ? s.color.toLowerCase() : undefined,
+      round: optNum(s.round, 0.2, 2000),
+      finish: oneOf(s.finish, FINISHES, undefined),
     }));
   return out.length >= 2 ? out : undefined;
 }
@@ -43,7 +55,7 @@ export function sanitizeTeardown(raw, model) {
   const product = raw.product ?? {};
   const seen = new Set();
 
-  const parts = (Array.isArray(raw.parts) ? raw.parts : []).slice(0, 80).map((p, i) => {
+  const parts = (Array.isArray(raw.parts) ? raw.parts : []).slice(0, 160).map((p, i) => {
     let id = slug(p.id) || `part-${i + 1}`;
     while (seen.has(id)) id = `${id}-${i + 1}`;
     seen.add(id);
@@ -78,6 +90,9 @@ export function sanitizeTeardown(raw, model) {
       explode: vec(p.explode, -10000, 10000, [0, 0, 0]),
       color: /^#[0-9a-f]{6}$/i.test(p.color ?? '') ? p.color.toLowerCase() : DEFAULT_COLOR[category],
       shapes: shapeList(p.shapes),
+      round: optNum(p.round, 0.2, 2000),
+      finish: oneOf(p.finish, FINISHES, undefined),
+      flex: flexPath(p.flex),
     };
   });
   if (parts.length === 0) throw new Error('The model returned a teardown with no parts.');

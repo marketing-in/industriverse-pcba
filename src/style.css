@@ -480,8 +480,6 @@ dialog::backdrop{background:rgba(16,23,30,.45)}
 .board-flow{display:flex;flex-direction:column;gap:12px}.board-flow .stats-grid{margin-bottom:0}
 .flow-stats .stat.done .stat-top svg{color:var(--series-2)}.flow-stats .stat.ready .stat-top svg{color:var(--warning)}.flow-stats .stat.sent .stat-top svg{color:var(--green)}
 .flow-table td small{display:block;font-size:12px;color:var(--t3)}.flow-table td{vertical-align:top}
-.flow-bar{display:flex;height:6px;border-radius:var(--r-sm);overflow:hidden;background:rgba(var(--ink),.06);margin-top:6px;max-width:260px}
-.flow-bar i{display:block;height:100%}.flow-bar .prod{background:var(--series-3)}.flow-bar .done{background:var(--series-1)}.flow-bar .ready{background:color-mix(in srgb,var(--green) 50%,var(--surface))}.flow-bar .sent{background:var(--green)}
 .flow-move{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.flow-move select{min-height:30px;padding:3px 8px;font-size:13px}.flow-move input{width:76px;min-height:30px;padding:3px 8px;font-size:13px}.flow-move input[aria-label$="note"]{width:130px}
 .board-flow .log-list{padding:6px 16px 10px;margin:0;list-style:none}
 
@@ -1105,6 +1103,31 @@ dialog::backdrop{background:rgba(16,23,30,.45)}
 .hub-job{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) minmax(140px,1fr);align-items:center;gap:8px 16px;width:100%;min-height:48px;padding:8px 8px 8px 0;border-bottom:1px solid var(--hair);text-align:left;font-size:14px;color:var(--text)}
 .hub-job:hover{background:rgba(var(--ink),.04)}.job-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.job-stage{color:var(--t2)}
 .hub-track{width:100%}.hub-track li{flex:1 1 0}.hub-track li i{height:12px}
+/* Home's Teardown lane leads: the lede with its two actions, the open product (facts, the 14 steps as one route
+   of bars in the lines' inks, next actions), the packs with their exploded pictures and the recent products. */
+.hub-lead .hub-lede>p{color:var(--text)}
+.hub-open{margin-top:16px;padding:16px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg)}
+.hub-open h3{font-size:18px;line-height:24px;font-weight:600;color:var(--text)}
+.hub-open-facts{margin-top:4px;font-size:14px;line-height:1.5;color:var(--t2)}.hub-open-facts b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.hub-route{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.hub-route a{display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:16px;color:var(--t3);font-variant-numeric:tabular-nums}
+.hub-route a i{display:block;height:4px;border-radius:2px;background:var(--ln-fg)}
+.hub-route a:hover{color:var(--text)}.hub-route a:hover i{height:6px;margin-top:-2px}
+.hub-route a:focus-visible{outline:2px solid var(--ln-fg);outline-offset:2px;border-radius:2px}
+.hub-open-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.hub-library{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.hub-packs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:var(--r-lg);background:var(--surface)}
+.hub-packs li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px}.hub-packs li+li{border-top:1px solid var(--hair)}
+.hub-packs img,.hub-pack-img{display:block;width:120px;height:90px;object-fit:cover;border-radius:var(--r);background:var(--stage);border:1px solid var(--hair)}
+.hub-packs li>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.hub-packs strong,.hub-recent strong{font-size:14px;line-height:20px;font-weight:600;color:var(--text)}
+.hub-packs small,.hub-recent small{font-size:13px;color:var(--t2);font-variant-numeric:tabular-nums}
+.hub-recent{border:1px solid var(--rule);border-radius:var(--r-lg);background:var(--surface);padding:10px 12px}
+.hub-recent>p{font-size:13px;color:var(--t2);margin-bottom:4px}
+.hub-recent ul{list-style:none;margin:0;padding:0}.hub-recent li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}.hub-recent li+li{border-top:1px solid var(--hair)}
+.hub-recent li>span{display:flex;flex-direction:column;min-width:0}.hub-recent strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1023px){.hub-library{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hub-route{grid-template-columns:repeat(7,minmax(0,1fr));row-gap:8px}.hub-open-actions .button{width:100%}}
 .hub-joint{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;min-height:44px;padding:8px 16px 8px 0;background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .hub-joint>p{flex:1 1 320px;font-size:14px;color:var(--text)}.hub-joint>p.joint-idle{color:var(--t3)}
 .joint-route{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:40px;align-self:stretch;flex-shrink:0}
@@ -1161,7 +1184,66 @@ dialog::backdrop{background:rgba(16,23,30,.45)}
 .pack-docs a svg{color:var(--t3)}
 .pack-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .teardown-table td strong{font-weight:600;color:var(--text)}
-:root[data-line="teardown"] .line-tabs button{padding:0 10px}
+.teardown-table .saved-more{min-height:24px;padding:0 4px;font-size:12px}
+.teardown-table tr.saved-earlier td{background:var(--surface-2)}.teardown-table tr.saved-earlier td:first-child{padding-left:32px}
+.teardown-table tr.saved-heading th{background:var(--surface-2);color:var(--text);font-size:13px;font-weight:600;text-align:left;position:static;border-top:1px solid var(--rule)}
+:root[data-line="engineering"] .line-tabs button,:root[data-line="supply"] .line-tabs button{padding:0 10px}
+/* The workflow bar, on every step: where you are, the open product's data, Back and Next on one row; under
+   it the steps on one grid (--flow-steps equal columns), the line names spanning their own steps. A step is a
+   4 px bar in its line's ink (solid behind you and at the current step, a hairline ahead, faint where it
+   needs a product that is not open) with its number and name under it. */
+.flow-bar{margin-bottom:16px;padding:14px 16px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg)}
+.flow-row{display:grid;grid-template-columns:minmax(180px,auto) minmax(0,1fr) auto;align-items:center;gap:8px 24px}
+.flow-where{display:flex;flex-direction:column;gap:2px;min-width:0}
+.flow-count{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--accent-text)}
+.flow-title{font-size:16px;line-height:22px;font-weight:600;color:var(--text)}
+.flow-data{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-width:0;font-size:13px;line-height:20px;color:var(--t2)}
+.flow-data>span+span::before{content:'·';margin-right:12px;color:var(--t3)}.flow-data .mono{font-size:13px;color:var(--text)}
+.flow-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.flow-done{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--green)}
+.flow-steps{container:flow-steps/inline-size;display:grid;grid-template-columns:repeat(var(--flow-steps),minmax(0,1fr));column-gap:4px;row-gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
+.flow-line{grid-row:1;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ln-fg);padding-left:2px;border-left:2px solid var(--ln-fg)}
+.flow-step{grid-row:2;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;padding:0;text-align:left;cursor:pointer;color:var(--t3)}
+.flow-step i{display:block;height:4px;border-radius:2px;background:var(--ln-fg)}
+.flow-step.ahead i{background:var(--hair);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ln-fg) 45%,transparent)}
+.flow-step.done i{opacity:.55}
+.flow-step.current i{height:6px;margin-top:-1px}
+.flow-step-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:12px;line-height:16px;overflow:hidden;overflow-wrap:normal;hyphens:none}
+.flow-step-name b{font-family:var(--num);font-weight:600;font-variant-numeric:tabular-nums}
+.flow-step.done{color:var(--t2)}.flow-step.current{color:var(--text);font-weight:600}
+.flow-step.off{cursor:not-allowed;opacity:.45}
+.flow-step:hover:not(:disabled) .flow-step-name{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.flow-step:focus-visible{outline:2px solid var(--ln-fg);outline-offset:2px;border-radius:2px}
+.flow-hint{margin-top:10px;font-size:13px;color:var(--t2)}
+@media (max-width:1023px){.flow-row{grid-template-columns:minmax(0,1fr) auto}.flow-data{grid-column:1/-1;grid-row:2}}
+@media (max-width:767px){.flow-row{grid-template-columns:minmax(0,1fr)}.flow-actions{justify-content:stretch;flex-wrap:wrap}.flow-actions .button{flex:1 1 auto}}
+/* A name too long for its column wraps to a second line (the 14 names fit one line from about 1240 px of stepper).
+   When a column is too narrow even for that, the steps show their numbers (the full name is the step's tooltip,
+   and the current one is the title above); narrower still, the line names give way too, and the bars carry the
+   line colours alone. */
+@container flow-steps (max-width:1023px){.flow-step-label{display:none}}
+@container flow-steps (max-width:920px){.flow-line{display:none}.flow-step{grid-row:1}}
+.export-menu{position:relative}
+.export-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:320px;max-width:calc(100vw - 32px);padding:4px;display:flex;flex-direction:column;background:var(--float);border:1px solid var(--rule);border-radius:var(--r-lg);box-shadow:var(--shadow-2)}
+.export-pop .menu-item{justify-content:space-between}.export-pop .menu-item small{font-weight:400;color:var(--t3)}
+@media (max-width:767px){.flow-actions{width:100%;margin-left:0}.flow-actions .button{flex:1 1 auto}}
+/* Making cost (Supply): the open product's cost from its design data, above the Lab's make view. */
+.making-cost{margin-bottom:16px}.making-cost .panel-heading h2{font-size:16px}
+.mc-qty{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--t2)}.mc-qty input{width:110px;min-height:32px}
+.mc-stats{margin:0;border:0;border-bottom:1px solid var(--hair);border-radius:0}
+.mc-groups{list-style:none;margin:0;padding:8px 16px 12px}
+.mc-groups li{display:grid;grid-template-columns:minmax(160px,1.1fr) minmax(120px,2fr) minmax(90px,auto) 44px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--hair)}
+.mc-groups li:last-child{border-bottom:0}
+.mc-label{display:flex;flex-direction:column;font-size:14px;color:var(--text)}.mc-label small{font-size:12px;color:var(--t3)}
+.mc-bar{height:8px;border-radius:4px;background:rgba(var(--ink),.07);overflow:hidden}.mc-bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.mc-money{font:500 14px var(--mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--text)}.mc-share{font:500 12px var(--mono);text-align:right;color:var(--t3)}
+.mc-note{justify-content:space-between}.mc-note>span{flex:1}
+@media (max-width:767px){.mc-groups li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.mc-bar{grid-column:1/-1;order:3}.mc-share{display:none}.making-cost .panel-heading{flex-wrap:wrap}}
+/* In place of the Lab when there is nothing for a view to show: what is open, or where to start. */
+.lab-note{max-width:880px}.lab-note-body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:8px}
+.lab-note-kicker{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-text)}
+.lab-note h2{font-size:22px;line-height:28px;font-weight:700;color:var(--text)}.lab-note-body>p:not(.lab-note-kicker){font-size:14px;color:var(--t2);max-width:68ch}
+.lab-note-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:8px}
 .lab-panel{border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden;background:var(--stage)}.lab-panel[hidden]{display:none}
 .lab-panel .td-app .app{height:max(560px,calc(100dvh - 176px))}
 @media (max-width:767px){.teardown-pack{grid-template-columns:minmax(0,1fr)}.pack-image{width:100%;height:auto;aspect-ratio:4/3}

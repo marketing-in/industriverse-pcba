@@ -1,5 +1,5 @@
 import React,{lazy,Suspense,useEffect,useId,useMemo,useRef,useState} from 'react';
-import {Bookmark,Factory,CheckCircle2,Calculator,RefreshCw,Trash2,Plus,Upload,FileDown,ArrowRight,ArrowUpRight,TriangleAlert,X,Truck,CircuitBoard,ClipboardList,Replace,Search,ChevronDown,ChevronRight,Columns3,Gavel,ArrowUpDown,ArrowUp,ArrowDown,Info} from 'lucide-react';
+import {Bookmark,CheckCircle2,Calculator,RefreshCw,Trash2,Plus,Upload,FileDown,ArrowRight,ArrowUpRight,TriangleAlert,X,Truck,CircuitBoard,ClipboardList,Replace,Search,ChevronDown,ChevronRight,Columns3,Gavel,ArrowUpDown,ArrowUp,ArrowDown,Info} from 'lucide-react';
 import {priceNote,isAuthorized,cartUnit,MAX_MARGIN,marketLabel,availability,rowCost,sourcingAlerts,pcbEstimate,pcbFieldsFor,pcbSpecText,typicalBoard,purchasePlan,rowsFromParts,rowsFromTable,offerKey,unitAt,marketStock,recommend,allOffers,orderQty,offerLeadDays,supplierShipping,quoteTotals,riskOf,bomSummary,cartAdd,PRICING,PCB_MATERIALS} from './bom.js';
 import {scoreRow,SCORES} from './bomScores.js';
 import {useMoney} from './currency.jsx';
@@ -33,7 +33,7 @@ import {loadLedger,saveLedger,placeOrder} from './ledger.js';
 // BACKUP held the user's own BOM while the old guided demo ran; load() still restores it if a demo was left behind.
 const STORE='semicobot-bom-tool-v1',FROM='semicobot-quote-from-v1',BACKUP='semicobot-bom-backup-v1';
 // The order of the work: the bare board first, then the components, the optional analysis of what the
-// board needs on the floor, and the quotation with Save list and Continue to production.
+// board needs on the floor, and the quotation with Save list.
 const STEPS=['Bare PCB','Components','Analysis','Quotation'];
 // Step indices by name, so the render switch cannot drift from STEPS.
 const STEP={pcb:0,parts:1,analysis:2,quote:3};
@@ -44,7 +44,7 @@ const GUIDE=[
  'Required. Upload the Gerber ZIP: the board size and layers fill the PCB quote, the board opens in Board studio, and its parts (from the BOM, .pos, .kicad_pcb or ibom.html in the ZIP) fill the Components step. No Gerber yet? Set the size by hand. Enter the fab\'s price, or use the estimate.',
  'Required. Check the lines from the Gerber, or upload your BOM: an Excel or CSV sheet (MPN and quantity) or ibom.html. Each line is priced from your own stock first, then authorised distributors, registered vendors and the open market; Ask quote mails a distributor for a quotation.',
  'Optional. What the board needs on the floor: solder paste per board and per job (with step-up, windowpane and pin-in-paste), thermal paste and adhesive, pin count and solder joints, DNP lines, masking for coating and the consumables, which can go into the quotation.',
- 'Check the totals, download the quotation PDF, then Save list to come back later or Continue to send it to production.'];
+ 'Check the totals, download the quotation PDF, then Save list to keep it with its revisions.'];
 const DEFAULT={project:'',customer:'',due:'',listId:null,from:'',boards:100,margin:15,method:'markup',rows:[],pcb:{material:'fr4',choice:'',widthMm:100,heightMm:67,layers:2,spec:{},gerber:null,unit:null,margin:0,vendor:''},
  history:{},purchases:{},hikes:{three:3,nine:9},
  shipping:{deliveryCost:0,note:'',free:false,charge:null},supplierRules:{},cart:[],bids:[],shopping:false,pricedAt:null,cols:{},sort:{key:'',dir:1}};
@@ -104,7 +104,7 @@ export function TipLayer(){
  return <div ref={box} className="tip-layer" aria-hidden="true" style={{width:W,left,...(below?{top:tip.r.bottom+6}:{bottom:innerHeight-tip.r.top+6})}} onMouseEnter={()=>clearTimeout(timer.current)} onMouseLeave={()=>setTip(null)}>{tip.text}</div>;
 }
 
-export default function BomTool({parts=[],boards=[],activeBoardId,boardModel=[],boardTypes=[],knowledge=null,api=null,notify=()=>{},onCompare=()=>{},onContinue=null,onOpenSavedLists=()=>{},onVendors=()=>{},onGerberFiles=null,onBoardFiles=null,onSelectBoard=null}){
+export default function BomTool({parts=[],boards=[],activeBoardId,boardModel=[],boardTypes=[],knowledge=null,api=null,notify=()=>{},onCompare=()=>{},onOpenSavedLists=()=>{},onVendors=()=>{},onGerberFiles=null,onBoardFiles=null,onSelectBoard=null}){
  const money=useMoney();
  const [s,setS]=useState(load),[step,setStep]=useState(0);
  const workflow=useRef(null);
@@ -389,7 +389,7 @@ export default function BomTool({parts=[],boards=[],activeBoardId,boardModel=[],
   set({followed:b.id});
   notify(b.parts?.length?`${b.name} added to Board studio. Your BOM lines are kept; use Load from… in Components to replace them with the board's ${b.parts.length} components.`:`${b.name} added to Board studio. No components were found in the files, so upload the BOM in Components.`)}
   catch(e){notify(e.message||'The board could not be added to Board studio.')}finally{doneUploading()}};
- // --- Quotation outcome: save the list to come back to, or continue to production.
+ // --- Quotation outcome: save the list to come back to.
  const checks=[['Bare PCB',pcbUnit==null?'price not entered (required)':'priced',pcbUnit==null],
   ['Components',empty?'no lines':totals.missing?`${totals.missing} line${totals.missing===1?'':'s'} without a price`:'priced',empty||totals.missing>0]];
  // Step states for the workflow nav: done, blocked (a requirement is not met; the step stays open) or neither.
@@ -401,22 +401,17 @@ export default function BomTool({parts=[],boards=[],activeBoardId,boardModel=[],
   {text:an.a.inQuote?'Consumables in the quote':'Not in the quote'},
   quoteReady?{text:s.listId?'Saved list':'Ready to save'}:{blocked:!empty,text:pcbUnit==null?'Needs the bare PCB price':empty?'Needs the components':'Needs the customer'}];
  const doSave=(status='quoted',jobId=null)=>{const r=saveList(s,totals,{status,jobId});if(!r){notify('Storage full: the list was not saved.');return null}set({listId:r.entry.id});return r.entry};
- const continuing=useRef(false);
- const continueOrder=()=>{if(!onContinue||continuing.current)return;continuing.current=true;setTimeout(()=>{continuing.current=false},1500);const entry=doSave('ordered');if(!entry){continuing.current=false;return}
-  const kit={own:calcs.filter(c=>c.need&&c.useOwn>=c.need).length,mixed:calcs.filter(c=>c.need&&c.useOwn>0&&c.useOwn<c.need).length,buy:calcs.filter(c=>c.need&&c.buy>0).length,lines:calcs.filter(c=>c.need).length};
-  const job=onContinue({kit,customer:s.customer,board:s.project||s.from||'New board',qty:s.boards,components:Math.max(1,rows.reduce((a,r)=>a+(r.dnp?0:n0(r.qty)),0)),due:s.due||null,listId:entry.id,quote:quoteNumber(),setup:setupOf(an.paste),coating:an.a.coating?.on?{keepouts:an.cons.keepouts}:null});
-  if(job){setListJob(entry.id,job.id);notify(`Job created from ${entry.name||job.board} rev ${revLetter(entry.revision)} for ${job.customer}: ${job.notes}.`)}};
- const outcome=<section className="panel quote-outcome-panel" aria-label="Save or continue">
-  <div className="panel-heading"><div className="title-row"><CheckCircle2 size={16}/><h2>Save the list or continue to production</h2></div><div className="panel-actions">{s.listId&&<small className="muted">Saved list · {s.project||'Untitled BOM'}</small>}<button type="button" className="text-button" onClick={onOpenSavedLists}><Bookmark size={16}/>Open saved lists</button></div></div>
+ const outcome=<section className="panel quote-outcome-panel" aria-label="Save the list">
+  <div className="panel-heading"><div className="title-row"><CheckCircle2 size={16}/><h2>Save the list</h2></div><div className="panel-actions">{s.listId&&<small className="muted">Saved list · {s.project||'Untitled BOM'}</small>}<button type="button" className="text-button" onClick={onOpenSavedLists}><Bookmark size={16}/>Open saved lists</button></div></div>
   <div className="quote-outcome">
    <ul className="outcome-checks">{checks.map(([k,v,warn])=><li key={k} className={warn?'warn-text':''}><strong>{k}</strong> {v}</li>)}</ul>
    <div className="form-grid"><label>Customer<input value={s.customer} maxLength="80" placeholder="Company" onChange={e=>set({customer:e.target.value.slice(0,80)})}/></label>
     <label>Requested delivery<input type="date" value={s.due} onChange={e=>set({due:e.target.value})}/></label>
     <label>Boards<input type="number" min="1" step="1" value={s.boards} onChange={e=>set({boards:Math.max(1,Math.round(n0(e.target.value))||1)})}/></label></div>
    <div className="quote-outcome-actions">
-    <button className="button" type="button" disabled={empty&&!pcbOn} onClick={()=>{const e=doSave('quoted');if(e)notify(`${e.name} saved (revision ${e.revision}). Open it again from Saved lists.`)}}><Bookmark size={16}/>{s.listId?'Save changes':'Save list'}</button>
-    <button className="button primary handoff" type="button" disabled={empty||pcbUnit==null||!s.customer.trim()||!onContinue} title={empty?'Continue needs the components':pcbUnit==null?'Continue needs the bare PCB price':!s.customer.trim()?'Continue needs the customer':undefined} onClick={continueOrder}><Factory size={16}/>Continue to production</button></div>
-   <small>Continue saves the list as ordered and books a production job: incoming check, QA, kitting, storing, SMT, PCBA, THT, wave soldering, QA, assembly, testing and final product. {pcbUnit==null?'Enter the bare PCB price (step 1) to continue. ':''}{!s.customer.trim()&&'Enter the customer to continue.'}</small>
+    <button className="button primary" type="button" disabled={empty&&!pcbOn} onClick={()=>{const e=doSave('quoted');if(e)notify(`${e.name} saved (revision ${e.revision}). Open it again from Saved lists.`)}}><Bookmark size={16}/>{s.listId?'Save changes':'Save list'}</button>
+</div>
+   <small>Saving keeps the whole quotation, from the bare PCB to the margin, as a list with revisions. Open it again from Saved lists.</small>
   </div></section>;
 
  const liveRegion=<div className="sr-only" role="status" aria-live="polite">{busy}</div>;

@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 import {ArrowUpRight,ChartNoAxesCombined} from 'lucide-react';
 import {dayKey,partKey} from './bomPlanning.js';
-import {formatDate} from './production.js';
+import {formatDate} from './dates.js';
 import {formatMoney} from './money.js';
 import {pickerList} from './vendors.js';
 

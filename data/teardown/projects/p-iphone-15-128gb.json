@@ -1,0 +1,7740 @@
+{
+ "id": "p-iphone-15-128gb",
+ "title": "iPhone 15 (128 GB)",
+ "createdAt": "2026-12-09T11:30:00.000Z",
+ "updatedAt": "2026-12-09T11:30:00.000Z",
+ "project": {
+  "id": "p-iphone-15-128gb",
+  "mode": "teardown",
+  "prompt": "iPhone 15 with 128 GB storage, as it really is",
+  "phase": "ready",
+  "answers": {},
+  "since": 1796815800000,
+  "error": "",
+  "turns": [],
+  "fromStore": true,
+  "note": "A reference model laid out by hand from Apple's published dimensions and public teardown reports. No AI and no tokens were used. Inside positions are approximate."
+ },
+ "teardown": {
+  "product": {
+   "name": "iPhone 15 (128 GB)",
+   "category": "Smartphone",
+   "summary": "A reference model of the Apple iPhone 15 with 128 GB of storage, laid out by hand from Apple's published dimensions (147.6 x 71.6 x 7.80 mm, 171 g) and from what public teardown reports show: aluminium frame with matte colour-infused back glass, 6.1 inch OLED with the Dynamic Island, 48 MP main and 12 MP Ultra Wide cameras, A16 Bionic, Snapdragon X70 modem, 3349 mAh battery, MagSafe coil, Taptic Engine and USB-C. Nothing here was measured on a unit: inside positions and sizes are approximate, chips are as reported or typical, and costs are rough public estimates. The scale comes from the published outer dimensions.",
+   "dimensionsMm": [
+    71.6,
+    7.8,
+    147.6
+   ],
+   "powerInput": "USB-C (USB 2.0), about 20 W wired; MagSafe and Qi wireless up to 15 W; 3349 mAh Li-ion battery"
+  },
+  "parts": [
+   {
+    "id": "frame",
+    "name": "Aluminium frame (enclosure band and back plate)",
+    "category": "enclosure",
+    "qty": 1,
+    "function": "The structure of the phone: the outer band everything is fixed into, with the antenna segments in it.",
+    "material": "Aluminium, colour-anodised, with insert-moulded plastic antenna breaks",
+    "process": "Extruded, CNC machined, bead-blasted and anodised",
+    "candidates": [],
+    "estCostUsd": 32,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Outer size 147.6 x 71.6 x 7.80 mm; corner radius estimated.",
+    "unknowns": "Wall and plate thickness are estimates: measure with calipers once open.",
+    "parentId": null,
+    "shape": "shell",
+    "size": [
+     71.6,
+     7,
+     147.6
+    ],
+    "open": "-y",
+    "wall": 1.2,
+    "position": [
+     0,
+     -0.4,
+     0
+    ],
+    "explode": [
+     0,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "round": 10.2,
+    "finish": "satin"
+   },
+   {
+    "id": "antenna-breaks-ends",
+    "name": "Antenna breaks in the frame, top and bottom",
+    "category": "antenna",
+    "qty": 4,
+    "function": "Plastic strips that split the metal band into antenna segments for cellular, Wi-Fi and GPS.",
+    "material": "Glass-filled polymer, insert-moulded",
+    "candidates": [],
+    "estCostUsd": 0,
+    "confidence": "inferred",
+    "evidence": "Visible on the outside of every iPhone 15; exact positions estimated.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.3,
+     7.02,
+     1.24
+    ],
+    "position": [
+     -21,
+     -0.4,
+     73.2
+    ],
+    "copies": [
+     [
+      21,
+      -0.4,
+      73.2
+     ],
+     [
+      -21,
+      -0.4,
+      -73.2
+     ],
+     [
+      21,
+      -0.4,
+      -73.2
+     ]
+    ],
+    "explode": [
+     0,
+     0,
+     0
+    ],
+    "color": "#e7edf1",
+    "finish": "matte"
+   },
+   {
+    "id": "antenna-breaks-sides",
+    "name": "Antenna breaks in the frame, sides",
+    "category": "antenna",
+    "qty": 4,
+    "function": "Plastic strips that isolate the corner antenna segments of the band.",
+    "material": "Glass-filled polymer, insert-moulded",
+    "candidates": [],
+    "estCostUsd": 0,
+    "confidence": "inferred",
+    "evidence": "Visible on the outside of every iPhone 15; exact positions estimated.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.24,
+     7.02,
+     1.3
+    ],
+    "position": [
+     -35.2,
+     -0.4,
+     56
+    ],
+    "copies": [
+     [
+      35.2,
+      -0.4,
+      56
+     ],
+     [
+      -35.2,
+      -0.4,
+      -56
+     ],
+     [
+      35.2,
+      -0.4,
+      -56
+     ]
+    ],
+    "explode": [
+     0,
+     0,
+     0
+    ],
+    "color": "#e7edf1",
+    "finish": "matte"
+   },
+   {
+    "id": "back-glass",
+    "name": "Back glass, colour-infused with matte finish",
+    "category": "enclosure",
+    "qty": 1,
+    "function": "The back of the phone; wireless charging and MagSafe work through it.",
+    "material": "Colour-infused glass, textured matte",
+    "process": "Chemically strengthened glass, bonded and clipped to the frame",
+    "candidates": [],
+    "estCostUsd": 9,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     70.6,
+     0.8,
+     146.6
+    ],
+    "position": [
+     0,
+     3.5,
+     0
+    ],
+    "explode": [
+     0,
+     30,
+     0
+    ],
+    "color": "#bfd0db",
+    "round": 9.7,
+    "finish": "matte"
+   },
+   {
+    "id": "camera-plateau",
+    "name": "Camera plateau (raised glass)",
+    "category": "enclosure",
+    "qty": 1,
+    "function": "The raised square of the back glass that carries the two lens rings, the flash and the rear microphone.",
+    "material": "Glass, part of the back glass",
+    "candidates": [],
+    "estCostUsd": 0,
+    "confidence": "inferred",
+    "evidence": "Visible on every iPhone 15; size estimated from photos.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     33,
+     1.3,
+     34
+    ],
+    "position": [
+     16,
+     4.55,
+     53.3
+    ],
+    "explode": [
+     0,
+     38,
+     0
+    ],
+    "color": "#b1c5d2",
+    "round": 9.5,
+    "finish": "gloss"
+   },
+   {
+    "id": "lens-trims",
+    "name": "Rear lens rings with sapphire covers",
+    "category": "other",
+    "qty": 2,
+    "function": "The metal ring and sapphire cover over each rear camera.",
+    "material": "Aluminium ring, sapphire crystal cover",
+    "candidates": [],
+    "estCostUsd": 1.5,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Sapphire lens covers.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     15.8,
+     2.3,
+     15.8
+    ],
+    "position": [
+     23.3,
+     6.35,
+     61.3
+    ],
+    "copies": [
+     [
+      8.7,
+      6.35,
+      45.3
+     ]
+    ],
+    "explode": [
+     0,
+     46,
+     0
+    ],
+    "color": "#b7c6d0",
+    "shapes": [
+     {
+      "shape": "cylinder",
+      "size": [
+       15.8,
+       2.1,
+       15.8
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       -0.1,
+       0
+      ],
+      "color": "#b9c5ce",
+      "finish": "metal"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       13.4,
+       2.2,
+       13.4
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       -0.05,
+       0
+      ],
+      "color": "#0e0f12",
+      "finish": "gloss"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       11.4,
+       2.26,
+       11.4
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       -0.02,
+       0
+      ],
+      "color": "#050608",
+      "finish": "glass"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       6,
+       2.3,
+       6
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#141c33",
+      "finish": "glass"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       2.6,
+       2.34,
+       2.6
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0.02,
+       0
+      ],
+      "color": "#02030a",
+      "finish": "glass"
+     }
+    ]
+   },
+   {
+    "id": "flash",
+    "name": "True Tone flash",
+    "category": "display",
+    "qty": 1,
+    "function": "LED flash for the rear cameras; also the torch.",
+    "candidates": [],
+    "estCostUsd": 0.8,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. True Tone flash.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     6.6,
+     0.5,
+     6.6
+    ],
+    "axis": "y",
+    "position": [
+     8.2,
+     5.4,
+     62
+    ],
+    "explode": [
+     0,
+     46,
+     0
+    ],
+    "color": "#f1ead2",
+    "shapes": [
+     {
+      "shape": "cylinder",
+      "size": [
+       6.6,
+       0.4,
+       6.6
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       -0.05,
+       0
+      ],
+      "color": "#dfe5e9",
+      "finish": "metal"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       5.4,
+       0.5,
+       5.4
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#f3ecd0",
+      "finish": "gloss"
+     }
+    ]
+   },
+   {
+    "id": "rear-mic",
+    "name": "Rear microphone",
+    "category": "sensor",
+    "qty": 1,
+    "function": "Records sound for video and helps noise cancelling.",
+    "package": "MEMS microphone behind a port in the plateau",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "unknowns": "Maker not reported: read the marking.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     1.5,
+     0.3,
+     1.5
+    ],
+    "axis": "y",
+    "position": [
+     23.8,
+     5.3,
+     45
+    ],
+    "explode": [
+     0,
+     46,
+     0
+    ],
+    "color": "#07080a"
+   },
+   {
+    "id": "display",
+    "name": "Super Retina XDR OLED display with Ceramic Shield glass, 6.1 inch",
+    "category": "display",
+    "qty": 1,
+    "function": "The screen and touch surface: 2556 x 1179 OLED, up to 2000 nits, with the Dynamic Island cut-out for the front camera and Face ID.",
+    "material": "Ceramic Shield cover glass over a flexible OLED panel",
+    "package": "6.1 inch OLED, 2556 x 1179, 460 ppi",
+    "candidates": [],
+    "estCostUsd": 70,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Panel maker is reported as Samsung Display or LG Display depending on the unit.",
+    "unknowns": "Panel maker differs between units: read the label on the display flex.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     68.2,
+     1.5,
+     144.2
+    ],
+    "position": [
+     0,
+     -3.15,
+     0
+    ],
+    "explode": [
+     0,
+     -46,
+     0
+    ],
+    "color": "#08090b",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       68.2,
+       1.5,
+       144.2
+      ],
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#08090b",
+      "round": 8.6,
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       65.4,
+       0.1,
+       141.4
+      ],
+      "offset": [
+       0,
+       -0.752,
+       0
+      ],
+      "color": "#0c1016",
+      "round": 7.4,
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       20.6,
+       0.1,
+       6
+      ],
+      "offset": [
+       0,
+       -0.766,
+       62.6
+      ],
+      "color": "#000000",
+      "round": 2.95,
+      "finish": "glass"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       3.4,
+       0.1,
+       3.4
+      ],
+      "axis": "y",
+      "offset": [
+       6.4,
+       -0.78,
+       62.6
+      ],
+      "color": "#131a30",
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       9.5,
+       0.1,
+       0.7
+      ],
+      "offset": [
+       0,
+       -0.766,
+       71.3
+      ],
+      "color": "#1b1c1f",
+      "round": 0.34,
+      "finish": "matte"
+     }
+    ],
+    "round": 8.6,
+    "finish": "glass"
+   },
+   {
+    "id": "btn-side",
+    "name": "Side button",
+    "category": "electromech",
+    "qty": 1,
+    "function": "Wakes and sleeps the phone; held, it calls Siri or powers off with a volume button.",
+    "material": "Aluminium cap over a dome switch on a flex",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "On the right edge of every iPhone 15.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.6,
+     3,
+     14
+    ],
+    "position": [
+     35.5,
+     -0.4,
+     27
+    ],
+    "explode": [
+     12,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "round": 1.4,
+    "finish": "satin"
+   },
+   {
+    "id": "btn-vol-up",
+    "name": "Volume up button",
+    "category": "electromech",
+    "qty": 1,
+    "function": "Raises the volume; also a camera shutter.",
+    "material": "Aluminium cap over a dome switch on a flex",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "On the left edge of every iPhone 15.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.6,
+     3,
+     9.5
+    ],
+    "position": [
+     -35.5,
+     -0.4,
+     33
+    ],
+    "explode": [
+     -12,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "round": 1.4,
+    "finish": "satin"
+   },
+   {
+    "id": "btn-vol-down",
+    "name": "Volume down button",
+    "category": "electromech",
+    "qty": 1,
+    "function": "Lowers the volume.",
+    "material": "Aluminium cap over a dome switch on a flex",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "On the left edge of every iPhone 15.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.6,
+     3,
+     9.5
+    ],
+    "position": [
+     -35.5,
+     -0.4,
+     21.5
+    ],
+    "explode": [
+     -12,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "round": 1.4,
+    "finish": "satin"
+   },
+   {
+    "id": "switch-ring",
+    "name": "Ring / Silent switch",
+    "category": "electromech",
+    "qty": 1,
+    "function": "Slides between ring and silent.",
+    "material": "Aluminium slider on a detent switch",
+    "candidates": [],
+    "estCostUsd": 0.6,
+    "confidence": "inferred",
+    "evidence": "On the left edge of the iPhone 15 (the Pro models have the Action button instead).",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.6,
+     3,
+     5.4
+    ],
+    "position": [
+     -35.5,
+     -0.4,
+     45.5
+    ],
+    "explode": [
+     -12,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "round": 1,
+    "finish": "satin"
+   },
+   {
+    "id": "sim-tray",
+    "name": "nano-SIM tray",
+    "category": "connector",
+    "qty": 1,
+    "function": "Carries the nano-SIM into its reader on the logic board (models sold in the United States have eSIM only and no tray).",
+    "material": "Aluminium with a rubber seal",
+    "candidates": [],
+    "estCostUsd": 0.6,
+    "confidence": "inferred",
+    "evidence": "On the left edge of the iPhone 15 outside the United States.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     14.25,
+     2.4,
+     14.6
+    ],
+    "position": [
+     -28.7,
+     -0.4,
+     4
+    ],
+    "explode": [
+     -24,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       0.6,
+       2.4,
+       14.6
+      ],
+      "offset": [
+       -6.83,
+       0,
+       0
+      ],
+      "color": "#b7c6d0",
+      "round": 1.1,
+      "finish": "satin"
+     },
+     {
+      "shape": "box",
+      "size": [
+       13.6,
+       0.6,
+       12.6
+      ],
+      "offset": [
+       0.32,
+       -0.1,
+       0
+      ],
+      "color": "#a9b1b8",
+      "round": 1,
+      "finish": "satin"
+     }
+    ]
+   },
+   {
+    "id": "screw-pentalobe",
+    "name": "Pentalobe bottom screws",
+    "category": "fastener",
+    "qty": 2,
+    "function": "Hold the display assembly to the frame beside the charge port.",
+    "material": "Stainless steel, pentalobe P2",
+    "candidates": [],
+    "estCostUsd": 0.03,
+    "confidence": "inferred",
+    "evidence": "Either side of the port on every iPhone 15.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     1.9,
+     1.9,
+     3.4
+    ],
+    "axis": "z",
+    "position": [
+     -7.6,
+     0,
+     -72.1
+    ],
+    "copies": [
+     [
+      7.6,
+      0,
+      -72.1
+     ]
+    ],
+    "explode": [
+     0,
+     0,
+     -18
+    ],
+    "color": "#b9c1c7",
+    "finish": "metal"
+   },
+   {
+    "id": "port-opening",
+    "name": "USB-C port opening",
+    "category": "other",
+    "qty": 1,
+    "function": "Opening in the frame for the charge port (a feature of the frame, not a bought part).",
+    "candidates": [],
+    "estCostUsd": 0,
+    "confidence": "inferred",
+    "evidence": "On the bottom edge of every iPhone 15.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     8.4,
+     2.6,
+     0.2
+    ],
+    "position": [
+     0,
+     -0.3,
+     -73.75
+    ],
+    "explode": [
+     0,
+     0,
+     0
+    ],
+    "color": "#050505",
+    "round": 1.28,
+    "finish": "matte"
+   },
+   {
+    "id": "grille-holes",
+    "name": "Speaker and microphone openings",
+    "category": "other",
+    "qty": 7,
+    "function": "Holes in the bottom edge: five for the loudspeaker, two for the microphones (features of the frame, not bought parts).",
+    "candidates": [],
+    "estCostUsd": 0,
+    "confidence": "inferred",
+    "evidence": "On the bottom edge of the iPhone 15; count estimated from photos.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     1.25,
+     1.25,
+     0.2
+    ],
+    "axis": "z",
+    "position": [
+     12,
+     -0.3,
+     -73.75
+    ],
+    "copies": [
+     [
+      15,
+      -0.3,
+      -73.75
+     ],
+     [
+      18,
+      -0.3,
+      -73.75
+     ],
+     [
+      21,
+      -0.3,
+      -73.75
+     ],
+     [
+      24,
+      -0.3,
+      -73.75
+     ],
+     [
+      -14,
+      -0.3,
+      -73.75
+     ],
+     [
+      -18,
+      -0.3,
+      -73.75
+     ]
+    ],
+    "explode": [
+     0,
+     0,
+     0
+    ],
+    "color": "#050505",
+    "finish": "matte"
+   },
+   {
+    "id": "battery",
+    "name": "Li-ion battery, 3349 mAh, 3.87 V (12.98 Wh)",
+    "category": "battery",
+    "qty": 1,
+    "function": "Powers the phone; charged through USB-C or the wireless coil.",
+    "material": "Lithium-ion pouch cell in a black wrap, with its protection circuit on the edge",
+    "package": "Single-cell pouch, about 39 x 86 x 3.4 mm",
+    "candidates": [],
+    "estCostUsd": 9,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Capacity 3349 mAh is widely reported; size estimated.",
+    "unknowns": "Read capacity, voltage and maker from the label.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     39,
+     3.4,
+     86
+    ],
+    "position": [
+     13.5,
+     -0.5,
+     -4
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#1d1e21",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       36.6,
+       3.4,
+       86
+      ],
+      "offset": [
+       1.2,
+       0,
+       0
+      ],
+      "color": "#1d1e21",
+      "round": 3.2,
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       31,
+       0.1,
+       62
+      ],
+      "offset": [
+       1.2,
+       -1.71,
+       -4
+      ],
+      "color": "#2b2d31",
+      "round": 1.5,
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       2.4,
+       2.8,
+       30
+      ],
+      "offset": [
+       -18.3,
+       0,
+       18
+      ],
+      "color": "#b9781f",
+      "finish": "flex"
+     }
+    ],
+    "round": 3.2,
+    "finish": "matte"
+   },
+   {
+    "id": "battery-adhesive",
+    "name": "Stretch-release battery adhesive strips",
+    "category": "other",
+    "qty": 4,
+    "function": "Hold the battery to the back plate; pulled by their tabs to free it.",
+    "material": "Stretch-release adhesive",
+    "candidates": [],
+    "estCostUsd": 0.2,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     8,
+     0.15,
+     80
+    ],
+    "position": [
+     1,
+     1.28,
+     -4
+    ],
+    "copies": [
+     [
+      9.5,
+      1.28,
+      -4
+     ],
+     [
+      18,
+      1.28,
+      -4
+     ],
+     [
+      26.5,
+      1.28,
+      -4
+     ]
+    ],
+    "explode": [
+     0,
+     -4,
+     0
+    ],
+    "color": "#f2f2ee"
+   },
+   {
+    "id": "logic-board",
+    "name": "Logic board",
+    "category": "pcb",
+    "qty": 1,
+    "function": "Carries the processor, storage, the cellular and wireless radios and power management; every flex in the phone plugs into it.",
+    "material": "High-density interconnect board, black solder mask, reported as a stacked (sandwich) board",
+    "process": "HDI, SMT reflow both sides, underfilled BGAs",
+    "candidates": [],
+    "estCostUsd": 12,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "unknowns": "Outline, layer count and which side each chip is on: check against the board itself.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     22.5,
+     1,
+     78
+    ],
+    "position": [
+     -20.75,
+     0.7,
+     -1
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#15171b"
+   },
+   {
+    "id": "soc",
+    "name": "Apple A16 Bionic processor with 6 GB memory stacked on it",
+    "category": "ic",
+    "refDes": "U1",
+    "qty": 1,
+    "function": "The application processor: six CPU cores, five GPU cores and the neural engine, with 6 GB of LPDDR5 memory stacked on top.",
+    "package": "Package-on-package BGA",
+    "candidates": [
+     "APL1W10"
+    ],
+    "estCostUsd": 100,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. A16 Bionic (APL1W10) with 6 GB memory.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     12,
+     1.2,
+     12.5
+    ],
+    "position": [
+     -21.5,
+     -0.39999999999999997,
+     24.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "nand",
+    "name": "128 GB NAND flash storage",
+    "category": "ic",
+    "refDes": "U2",
+    "qty": 1,
+    "function": "The 128 GB of storage (NVMe).",
+    "package": "BGA",
+    "candidates": [
+     "Kioxia 128 GB NAND flash",
+     "SanDisk 128 GB NAND flash"
+    ],
+    "estCostUsd": 9,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Supplier differs between units.",
+    "unknowns": "Read the marking for the maker and part number.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     10.5,
+     1,
+     13
+    ],
+    "position": [
+     -15.25,
+     -0.3,
+     9.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "pmic-main",
+    "name": "Main power management IC (Apple design)",
+    "category": "power",
+    "refDes": "U3",
+    "qty": 1,
+    "function": "Makes the supply rails for the processor, memory and storage from the battery.",
+    "package": "WLCSP / BGA",
+    "candidates": [
+     "Apple APL10xx family"
+    ],
+    "estCostUsd": 5,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Exact part number: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     9,
+     0.8,
+     5
+    ],
+    "position": [
+     -20.5,
+     -0.2,
+     34.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "display-pmic",
+    "name": "Display power IC",
+    "category": "power",
+    "refDes": "U4",
+    "qty": 1,
+    "function": "Makes the positive and negative supplies of the OLED panel.",
+    "package": "WLCSP",
+    "candidates": [],
+    "estCostUsd": 1,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Maker and part number: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     3.2,
+     0.7,
+     3.2
+    ],
+    "position": [
+     -12.5,
+     -0.14999999999999997,
+     26
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "audio-codec",
+    "name": "Audio codec",
+    "category": "ic",
+    "refDes": "U5",
+    "qty": 1,
+    "function": "Converts audio for the speakers and microphones.",
+    "package": "WLCSP",
+    "candidates": [
+     "Cirrus Logic 338S-series codec"
+    ],
+    "estCostUsd": 2,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4.2,
+     0.7,
+     4.2
+    ],
+    "position": [
+     -12.6,
+     -0.14999999999999997,
+     21.3
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "audio-amp",
+    "name": "Speaker and haptic amplifiers",
+    "category": "ic",
+    "refDes": "U6",
+    "qty": 2,
+    "function": "Drive the loudspeaker, the earpiece and the Taptic Engine.",
+    "package": "WLCSP",
+    "candidates": [
+     "Cirrus Logic 338S-series amplifier"
+    ],
+    "estCostUsd": 1,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     3,
+     0.6,
+     3.5
+    ],
+    "position": [
+     -19,
+     -0.09999999999999998,
+     -0.2
+    ],
+    "copies": [
+     [
+      -15,
+      -0.09999999999999998,
+      -0.2
+     ]
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "usb-ctrl",
+    "name": "USB-C port controller (USB 2.0, Power Delivery)",
+    "category": "ic",
+    "refDes": "U7",
+    "qty": 1,
+    "function": "Negotiates charging power and handles USB 2.0 data on the port.",
+    "package": "QFN / WLCSP",
+    "candidates": [],
+    "estCostUsd": 1,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Maker and part number: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     3.5,
+     0.7,
+     3.5
+    ],
+    "position": [
+     -29.3,
+     -0.14999999999999997,
+     14
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "sim-reader",
+    "name": "nano-SIM card reader",
+    "category": "connector",
+    "refDes": "J1",
+    "qty": 1,
+    "function": "Contacts for the nano-SIM tray (absent on eSIM-only models).",
+    "package": "Push-in reader, 6 contacts",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     10.4,
+     1.3,
+     13
+    ],
+    "position": [
+     -26.6,
+     -0.45,
+     4
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#b9bdc2",
+    "finish": "satin"
+   },
+   {
+    "id": "modem",
+    "name": "Qualcomm Snapdragon X70 5G modem",
+    "category": "ic",
+    "refDes": "U8",
+    "qty": 1,
+    "function": "The 5G / LTE cellular modem.",
+    "package": "BGA",
+    "candidates": [
+     "SDX70M"
+    ],
+    "estCostUsd": 22,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Snapdragon X70 (SDX70M).",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     9.5,
+     0.9,
+     10
+    ],
+    "position": [
+     -21.5,
+     -0.25,
+     -9.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "charger-ic",
+    "name": "Battery charger and power path IC",
+    "category": "power",
+    "refDes": "U9",
+    "qty": 1,
+    "function": "Charges the battery from USB-C or the wireless receiver and feeds the system.",
+    "package": "WLCSP",
+    "candidates": [
+     "Texas Instruments SN2012-series charger"
+    ],
+    "estCostUsd": 2,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Exact part number: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4,
+     0.7,
+     4
+    ],
+    "position": [
+     -28.8,
+     -0.14999999999999997,
+     -8
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "wireless-rx",
+    "name": "Wireless charging receiver (Qi, MagSafe)",
+    "category": "power",
+    "refDes": "U10",
+    "qty": 1,
+    "function": "Rectifies the power picked up by the charging coil, up to 15 W.",
+    "package": "WLCSP",
+    "candidates": [
+     "Broadcom BCM5936x family"
+    ],
+    "estCostUsd": 2.5,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4.5,
+     0.7,
+     4.5
+    ],
+    "position": [
+     -14.4,
+     -0.14999999999999997,
+     -9.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "rf-transceiver",
+    "name": "Qualcomm 5G RF transceiver",
+    "category": "ic",
+    "refDes": "U11",
+    "qty": 1,
+    "function": "Converts between the modem and the radio front end.",
+    "package": "BGA",
+    "candidates": [
+     "SDR735"
+    ],
+    "estCostUsd": 6,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. SDR735.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     6.2,
+     0.8,
+     6.2
+    ],
+    "position": [
+     -26.5,
+     -0.2,
+     -19
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "rf-frontend",
+    "name": "5G / LTE RF front-end modules",
+    "category": "ic",
+    "refDes": "U12",
+    "qty": 3,
+    "function": "Power amplifiers, filters and switches between the transceiver and the antennas.",
+    "package": "LGA module",
+    "candidates": [
+     "Skyworks SKY58-series",
+     "Qorvo QM7-series",
+     "Broadcom AFEM-8 series"
+    ],
+    "estCostUsd": 3.5,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Which makers and how many: read the markings.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4.6,
+     0.8,
+     5.5
+    ],
+    "position": [
+     -20,
+     -0.2,
+     -19
+    ],
+    "copies": [
+     [
+      -22.3,
+      -0.2,
+      -28.5
+     ],
+     [
+      -22.3,
+      -0.2,
+      -35.5
+     ]
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#22242a"
+   },
+   {
+    "id": "pmic-modem",
+    "name": "Qualcomm modem power management IC",
+    "category": "power",
+    "refDes": "U13",
+    "qty": 1,
+    "function": "Supplies the modem and transceiver.",
+    "package": "WLCSP",
+    "candidates": [
+     "PMX65"
+    ],
+    "estCostUsd": 3,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. PMX65.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4.5,
+     0.8,
+     4.5
+    ],
+    "position": [
+     -14.6,
+     -0.2,
+     -19
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "wifi-bt",
+    "name": "Wi-Fi 6 and Bluetooth 5.3 module",
+    "category": "ic",
+    "refDes": "U14",
+    "qty": 1,
+    "function": "Wi-Fi 6 and Bluetooth 5.3 radio.",
+    "package": "Shielded module",
+    "candidates": [
+     "Apple / USI 339S-series module"
+    ],
+    "estCostUsd": 6,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Exact module: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     8.5,
+     1.1,
+     9.5
+    ],
+    "position": [
+     -15,
+     -0.35000000000000003,
+     -30.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#b9bdc2",
+    "finish": "satin"
+   },
+   {
+    "id": "uwb",
+    "name": "Ultra Wideband chip (second generation)",
+    "category": "ic",
+    "refDes": "U15",
+    "qty": 1,
+    "function": "Precision finding and ranging.",
+    "package": "WLCSP",
+    "candidates": [
+     "Apple U2"
+    ],
+    "estCostUsd": 3,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Second-generation Ultra Wideband chip.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4.5,
+     0.8,
+     4.5
+    ],
+    "position": [
+     -27.5,
+     -0.2,
+     -28.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "nfc",
+    "name": "NFC controller with secure element",
+    "category": "ic",
+    "refDes": "U16",
+    "qty": 1,
+    "function": "Apple Pay and NFC tag reading.",
+    "package": "WLCSP",
+    "candidates": [
+     "NXP SN2xx family"
+    ],
+    "estCostUsd": 2,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Exact part number: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4,
+     0.7,
+     4
+    ],
+    "position": [
+     -27.5,
+     -0.14999999999999997,
+     -35.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "b2b-long",
+    "name": "Board-to-board flex connectors (display, battery, front sensors, coil)",
+    "category": "connector",
+    "refDes": "J2",
+    "qty": 4,
+    "function": "Where the display, battery, front sensor and charging-coil flexes press onto the board.",
+    "package": "Fine-pitch board-to-board receptacle",
+    "candidates": [],
+    "estCostUsd": 0.15,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     2.6,
+     0.9,
+     7
+    ],
+    "position": [
+     -11.2,
+     -0.25,
+     31.5
+    ],
+    "copies": [
+     [
+      -11.2,
+      -0.25,
+      -2.5
+     ],
+     [
+      -30.5,
+      -0.25,
+      22
+     ],
+     [
+      -10.9,
+      -0.25,
+      -15.8
+     ]
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#d9d2bd"
+   },
+   {
+    "id": "b2b-wide",
+    "name": "Board-to-board flex connectors (rear cameras, charge port)",
+    "category": "connector",
+    "refDes": "J3",
+    "qty": 3,
+    "function": "Where the two rear camera flexes and the charge-port flex press onto the board.",
+    "package": "Fine-pitch board-to-board receptacle",
+    "candidates": [],
+    "estCostUsd": 0.15,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     5,
+     0.9,
+     2.2
+    ],
+    "position": [
+     -12.5,
+     -0.25,
+     36.6
+    ],
+    "copies": [
+     [
+      -27.5,
+      -0.25,
+      36.6
+     ],
+     [
+      -14,
+      -0.25,
+      -38.3
+     ]
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#d9d2bd"
+   },
+   {
+    "id": "connector-cowlings",
+    "name": "Connector cowlings (steel brackets)",
+    "category": "other",
+    "qty": 2,
+    "function": "Screwed-down plates that keep the flex connectors pressed onto the board.",
+    "material": "Stainless steel, stamped",
+    "candidates": [],
+    "estCostUsd": 0.4,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     9,
+     0.3,
+     12
+    ],
+    "position": [
+     -13,
+     -1.25,
+     32
+    ],
+    "copies": [
+     [
+      -13,
+      -1.25,
+      -8
+     ]
+    ],
+    "explode": [
+     0,
+     -30,
+     0
+    ],
+    "color": "#9aa0a6",
+    "round": 1.2,
+    "finish": "satin"
+   },
+   {
+    "id": "cam-main",
+    "name": "Main camera, 48 MP with sensor-shift stabilisation",
+    "category": "sensor",
+    "qty": 1,
+    "function": "The main rear camera: 48 MP, 26 mm, f/1.6, with second-generation sensor-shift stabilisation.",
+    "package": "Camera module on a flex",
+    "candidates": [
+     "Sony 48 MP stacked CMOS sensor"
+    ],
+    "estCostUsd": 22,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Reported in public teardowns of the iPhone 15; not read from a unit here. Sensor reported as Sony.",
+    "unknowns": "Sensor part number: not printed on the module.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     14.5,
+     8.4,
+     14.5
+    ],
+    "position": [
+     23.3,
+     2.3,
+     61.3
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#8f949a",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       14.5,
+       5.4,
+       14.5
+      ],
+      "offset": [
+       0,
+       -1.5,
+       0
+      ],
+      "color": "#8f949a",
+      "round": 1.6,
+      "finish": "satin"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       9.6,
+       2.9,
+       9.6
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       2.65,
+       0
+      ],
+      "color": "#121316",
+      "finish": "matte"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       6.2,
+       0.15,
+       6.2
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       4.12,
+       0
+      ],
+      "color": "#1a2440",
+      "finish": "glass"
+     }
+    ]
+   },
+   {
+    "id": "cam-ultrawide",
+    "name": "Ultra Wide camera, 12 MP",
+    "category": "sensor",
+    "qty": 1,
+    "function": "The second rear camera: 12 MP, 13 mm, f/2.4, 120 degree field of view.",
+    "package": "Camera module on a flex",
+    "candidates": [
+     "Sony 12 MP CMOS sensor"
+    ],
+    "estCostUsd": 9,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     12.5,
+     8.4,
+     12.5
+    ],
+    "position": [
+     8.7,
+     2.3,
+     45.3
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#8f949a",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       12.5,
+       5.4,
+       12.5
+      ],
+      "offset": [
+       0,
+       -1.5,
+       0
+      ],
+      "color": "#8f949a",
+      "round": 1.4,
+      "finish": "satin"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       8.6,
+       2.9,
+       8.6
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       2.65,
+       0
+      ],
+      "color": "#121316",
+      "finish": "matte"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       5.2,
+       0.15,
+       5.2
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       4.12,
+       0
+      ],
+      "color": "#1a2440",
+      "finish": "glass"
+     }
+    ]
+   },
+   {
+    "id": "camera-bracket",
+    "name": "Rear camera bracket",
+    "category": "other",
+    "qty": 1,
+    "function": "Holds both rear cameras in line and shields them.",
+    "material": "Stainless steel, stamped",
+    "candidates": [],
+    "estCostUsd": 0.6,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     30,
+     0.3,
+     31
+    ],
+    "position": [
+     16,
+     -2.05,
+     53.3
+    ],
+    "explode": [
+     0,
+     -26,
+     0
+    ],
+    "color": "#9aa0a6",
+    "round": 2,
+    "finish": "satin"
+   },
+   {
+    "id": "truedepth",
+    "name": "TrueDepth system: front camera, infrared camera, dot projector, flood illuminator",
+    "category": "sensor",
+    "qty": 1,
+    "function": "Behind the Dynamic Island: the 12 MP front camera and the Face ID parts (infrared camera, dot projector and flood illuminator).",
+    "package": "Bracketed module on a flex",
+    "candidates": [],
+    "estCostUsd": 16,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "unknowns": "The order of the parts along the bracket is estimated.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     20,
+     3.4,
+     6.4
+    ],
+    "position": [
+     0,
+     -0.6,
+     62.6
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#6f7479",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       20,
+       1,
+       6.4
+      ],
+      "offset": [
+       0,
+       1.2,
+       0
+      ],
+      "color": "#6f7479",
+      "round": 1,
+      "finish": "satin"
+     },
+     {
+      "shape": "box",
+      "size": [
+       5.5,
+       3.2,
+       5.5
+      ],
+      "offset": [
+       6.4,
+       -0.1,
+       0
+      ],
+      "color": "#1b1c1f"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       3,
+       0.2,
+       3
+      ],
+      "axis": "y",
+      "offset": [
+       6.4,
+       -1.6,
+       0
+      ],
+      "color": "#141c33",
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       4.6,
+       3,
+       4.6
+      ],
+      "offset": [
+       -1.2,
+       0,
+       0
+      ],
+      "color": "#1b1c1f"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       2.4,
+       0.2,
+       2.4
+      ],
+      "axis": "y",
+      "offset": [
+       -1.2,
+       -1.5,
+       0
+      ],
+      "color": "#2a1030",
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       4.2,
+       3,
+       5
+      ],
+      "offset": [
+       -6.8,
+       0,
+       0
+      ],
+      "color": "#2b2d31"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       2.2,
+       0.2,
+       2.2
+      ],
+      "axis": "y",
+      "offset": [
+       -6.8,
+       -1.5,
+       0
+      ],
+      "color": "#3a0f14",
+      "finish": "glass"
+     }
+    ]
+   },
+   {
+    "id": "earpiece",
+    "name": "Earpiece speaker",
+    "category": "electromech",
+    "qty": 1,
+    "function": "The speaker for calls at the top edge; with the bottom speaker it plays stereo.",
+    "candidates": [],
+    "estCostUsd": 1.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     14,
+     3,
+     5.5
+    ],
+    "position": [
+     -20,
+     -0.6,
+     67.5
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#2c2e31",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       14,
+       3,
+       5.5
+      ],
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#2c2e31",
+      "round": 1.2
+     },
+     {
+      "shape": "box",
+      "size": [
+       9,
+       0.1,
+       3.2
+      ],
+      "offset": [
+       0,
+       -1.52,
+       0
+      ],
+      "color": "#8a8f95",
+      "round": 1.2,
+      "finish": "metal"
+     }
+    ],
+    "round": 1.2
+   },
+   {
+    "id": "prox-als",
+    "name": "Proximity and ambient light sensors",
+    "category": "sensor",
+    "qty": 1,
+    "function": "Turn the screen off at the ear and set its brightness.",
+    "package": "On the front sensor flex",
+    "candidates": [],
+    "estCostUsd": 1.2,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Exact position: behind the display near the Dynamic Island.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     4,
+     1,
+     3
+    ],
+    "position": [
+     12.6,
+     -1.7,
+     68.6
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#1b1c1f"
+   },
+   {
+    "id": "taptic",
+    "name": "Taptic Engine",
+    "category": "electromech",
+    "qty": 1,
+    "function": "The linear motor that makes taps and vibrations.",
+    "material": "Steel can with a moving mass on springs",
+    "package": "Linear resonant actuator",
+    "candidates": [],
+    "estCostUsd": 4,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     23,
+     3.6,
+     17.5
+    ],
+    "position": [
+     -20.5,
+     -0.5,
+     -59.5
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#7d8288",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       23,
+       3.6,
+       17.5
+      ],
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#7d8288",
+      "round": 2,
+      "finish": "satin"
+     },
+     {
+      "shape": "box",
+      "size": [
+       17,
+       0.1,
+       5
+      ],
+      "offset": [
+       0,
+       -1.82,
+       2.5
+      ],
+      "color": "#5d6166",
+      "round": 0.6,
+      "finish": "matte"
+     }
+    ],
+    "round": 2,
+    "finish": "satin"
+   },
+   {
+    "id": "speaker",
+    "name": "Loudspeaker module",
+    "category": "electromech",
+    "qty": 1,
+    "function": "The main speaker, firing through the holes in the bottom edge.",
+    "material": "Plastic acoustic chamber with a micro-speaker",
+    "candidates": [],
+    "estCostUsd": 3,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     25,
+     3.6,
+     19
+    ],
+    "position": [
+     19.5,
+     -0.5,
+     -60
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#1f2023",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       25,
+       3.6,
+       19
+      ],
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#1f2023",
+      "round": 2
+     },
+     {
+      "shape": "box",
+      "size": [
+       12,
+       0.1,
+       8.5
+      ],
+      "offset": [
+       -3,
+       -1.83,
+       1
+      ],
+      "color": "#a2a7ad",
+      "round": 1.5,
+      "finish": "metal"
+     }
+    ],
+    "round": 2
+   },
+   {
+    "id": "usbc",
+    "name": "USB-C port on its flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Charging and USB 2.0 data (the iPhone 15 does not have USB 3).",
+    "package": "USB Type-C receptacle, flex-mounted",
+    "candidates": [],
+    "estCostUsd": 2.5,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. USB-C with USB 2.0.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     8.9,
+     3.2,
+     7.3
+    ],
+    "position": [
+     0,
+     -0.3,
+     -68.3
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#b9bec3",
+    "finish": "metal"
+   },
+   {
+    "id": "mic-bottom",
+    "name": "Bottom microphones",
+    "category": "sensor",
+    "qty": 2,
+    "function": "Pick up the voice on calls.",
+    "package": "MEMS microphone",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "unknowns": "Maker: read the marking.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     3.5,
+     1,
+     2.7
+    ],
+    "position": [
+     -10.5,
+     -1.2,
+     -70.6
+    ],
+    "copies": [
+     [
+      -23,
+      -1.2,
+      -70.6
+     ]
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#c9ccd0",
+    "finish": "satin"
+   },
+   {
+    "id": "magsafe-coil",
+    "name": "Wireless charging coil with MagSafe magnet ring",
+    "category": "power",
+    "qty": 1,
+    "function": "Receives wireless charging power; the ring of magnets around it aligns MagSafe chargers and accessories.",
+    "material": "Copper coil on a ferrite sheet, ring of magnets, NFC antenna",
+    "candidates": [],
+    "estCostUsd": 5,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     56,
+     0.55,
+     56
+    ],
+    "axis": "y",
+    "position": [
+     0,
+     1.575,
+     -4
+    ],
+    "explode": [
+     0,
+     14,
+     0
+    ],
+    "color": "#3a3d42",
+    "shapes": [
+     {
+      "shape": "cylinder",
+      "size": [
+       56,
+       0.5,
+       56
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#3a3d42",
+      "finish": "satin"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       47,
+       0.52,
+       47
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#b87333",
+      "finish": "metal"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       20,
+       0.54,
+       20
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#2a2c30",
+      "finish": "matte"
+     }
+    ]
+   },
+   {
+    "id": "screws-internal",
+    "name": "Internal screws",
+    "category": "fastener",
+    "qty": 14,
+    "function": "Hold the board, the cowlings, the camera bracket, the Taptic Engine and the speaker.",
+    "material": "Steel, tri-point and Phillips heads",
+    "candidates": [],
+    "estCostUsd": 0.02,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Count and positions estimated.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     1.6,
+     1.4,
+     1.6
+    ],
+    "axis": "y",
+    "position": [
+     -31,
+     -1.3,
+     37
+    ],
+    "copies": [
+     [
+      -10.5,
+      -1.3,
+      37
+     ],
+     [
+      -31,
+      -1.3,
+      -39
+     ],
+     [
+      -10.5,
+      -1.3,
+      -39
+     ],
+     [
+      -17,
+      -1.3,
+      37.6
+     ],
+     [
+      -9,
+      -1.3,
+      27
+     ],
+     [
+      -9,
+      -1.3,
+      -13
+     ],
+     [
+      2,
+      -1.9,
+      67.5
+     ],
+     [
+      30,
+      -1.9,
+      39.5
+     ],
+     [
+      2,
+      -1.9,
+      39.5
+     ],
+     [
+      -31,
+      -2,
+      -52
+     ],
+     [
+      -10,
+      -2,
+      -67
+     ],
+     [
+      8.5,
+      -2,
+      -52
+     ],
+     [
+      31,
+      -2,
+      -68
+     ]
+    ],
+    "explode": [
+     0,
+     -36,
+     0
+    ],
+    "color": "#8a8d91",
+    "finish": "metal"
+   },
+   {
+    "id": "flex-display",
+    "name": "Display flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Carries the picture (MIPI DSI), touch and power between the logic board and the display.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 2,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     22.2,
+     1.5999999999999999,
+     7
+    ],
+    "position": [
+     -3.5999999999999996,
+     -1.65,
+     31.5
+    ],
+    "explode": [
+     0,
+     -38,
+     0
+    ],
+    "color": "#2a2118",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       7.6,
+       -0.65,
+       0
+      ],
+      [
+       -1.4,
+       -0.65,
+       0
+      ],
+      [
+       -5,
+       -0.35,
+       0
+      ],
+      [
+       -6.6,
+       0.15,
+       0
+      ],
+      [
+       -7.6,
+       0.65,
+       0
+      ]
+     ],
+     "width": 7,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-battery",
+    "name": "Battery flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Connects the battery and its gauge to the logic board.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 0.8,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     10.299999999999999,
+     1.0999999999999999,
+     21
+    ],
+    "position": [
+     -8.3,
+     -1.3,
+     5.75
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       2.9,
+       0.4,
+       8.25
+      ],
+      [
+       0.7,
+       -0.2,
+       7.75
+      ],
+      [
+       0,
+       -0.4,
+       -0.75
+      ],
+      [
+       -0.7,
+       -0.4,
+       -7.25
+      ],
+      [
+       -2.9,
+       0.2,
+       -8.25
+      ]
+     ],
+     "width": 4.5,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-cam-main",
+    "name": "Main camera flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Carries the image data (MIPI CSI-2), control and power of the main camera.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 1.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     48.7,
+     1.05,
+     26.4
+    ],
+    "position": [
+     -5.65,
+     -1.375,
+     47.3
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#2a2118",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       21.85,
+       -0.375,
+       10.7
+      ],
+      [
+       7.65,
+       -0.375,
+       9.2
+      ],
+      [
+       -10.35,
+       -0.375,
+       3.2
+      ],
+      [
+       -21.35,
+       -0.375,
+       -3.8
+      ],
+      [
+       -21.85,
+       -0.225,
+       -8.3
+      ],
+      [
+       -21.85,
+       0.375,
+       -10.7
+      ]
+     ],
+     "width": 5,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-cam-ultrawide",
+    "name": "Ultra Wide camera flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Carries the image data, control and power of the Ultra Wide camera.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 1.2,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     19.6,
+     1.05,
+     12.899999999999999
+    ],
+    "position": [
+     -4.95,
+     -1.375,
+     40.8
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#2a2118",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       7.55,
+       -0.375,
+       4.2
+      ],
+      [
+       1.45,
+       -0.375,
+       3.4
+      ],
+      [
+       -4.55,
+       -0.375,
+       0.7
+      ],
+      [
+       -7.35,
+       -0.225,
+       -1.8
+      ],
+      [
+       -7.55,
+       0.375,
+       -4.2
+      ]
+     ],
+     "width": 4.5,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-truedepth",
+    "name": "Front camera and Face ID flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Connects the TrueDepth parts, the earpiece and the front sensors to the logic board.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 1.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     25.400000000000002,
+     1.05,
+     43.800000000000004
+    ],
+    "position": [
+     -21.1,
+     -1.375,
+     42.3
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       11.1,
+       -0.375,
+       20.3
+      ],
+      [
+       5.1,
+       -0.375,
+       16.7
+      ],
+      [
+       -5.9,
+       -0.375,
+       10.2
+      ],
+      [
+       -11.1,
+       -0.375,
+       1.7
+      ],
+      [
+       -11.1,
+       -0.375,
+       -14.3
+      ],
+      [
+       -10.5,
+       -0.125,
+       -18.3
+      ],
+      [
+       -9.5,
+       0.375,
+       -20.3
+      ]
+     ],
+     "width": 3.2,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-dock",
+    "name": "Charge port flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Carries charging power and USB 2.0 from the port, and the bottom microphones, to the logic board.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 2,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     18.2,
+     1.2,
+     30.499999999999996
+    ],
+    "position": [
+     -7,
+     -1.45,
+     -51.449999999999996
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       7,
+       -0.45,
+       -13.15
+      ],
+      [
+       4.5,
+       -0.45,
+       -6.55
+      ],
+      [
+       2.5,
+       -0.45,
+       0.45
+      ],
+      [
+       -1.6,
+       -0.45,
+       5.95
+      ],
+      [
+       -5.6,
+       -0.25,
+       9.95
+      ],
+      [
+       -7,
+       0.45,
+       13.15
+      ]
+     ],
+     "width": 4.2,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-upper",
+    "name": "Flash, rear microphone and side button flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Links the side button, the flash and the rear microphone; it joins the front sensor flex on its way to the board.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 1,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     27.8,
+     0.4499999999999999,
+     31.999999999999993
+    ],
+    "position": [
+     20.9,
+     -1.675,
+     55.8
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       12.7,
+       -0.075,
+       -14.8
+      ],
+      [
+       11.7,
+       -0.075,
+       -8.8
+      ],
+      [
+       11.7,
+       -0.075,
+       10.2
+      ],
+      [
+       9.5,
+       -0.075,
+       14.8
+      ],
+      [
+       -6.9,
+       -0.075,
+       14.8
+      ],
+      [
+       -11.7,
+       -0.075,
+       11.8
+      ],
+      [
+       -12.7,
+       0.075,
+       7.8
+      ]
+     ],
+     "width": 2.4,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-buttons-left",
+    "name": "Volume and ring switch flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Runs along the left wall behind the ring switch and the volume buttons.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 0.8,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     0.3,
+     2.6,
+     32.6
+    ],
+    "position": [
+     -34.2,
+     -0.4,
+     32.5
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       0,
+       0,
+       15
+      ],
+      [
+       0,
+       0,
+       1.5
+      ],
+      [
+       0,
+       0,
+       -15
+      ]
+     ],
+     "width": 2.6,
+     "thickness": 0.16,
+     "faceAxis": "x"
+    }
+   },
+   {
+    "id": "flex-side-button",
+    "name": "Side button flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Runs along the right wall behind the side button.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 0.6,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     0.3,
+     3.1,
+     22.1
+    ],
+    "position": [
+     34.2,
+     -0.65,
+     30.25
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       0,
+       0.25,
+       -9.75
+      ],
+      [
+       0,
+       0.25,
+       -0.25
+      ],
+      [
+       0,
+       -0.25,
+       9.75
+      ]
+     ],
+     "width": 2.6,
+     "thickness": 0.16,
+     "faceAxis": "x"
+    }
+   },
+   {
+    "id": "flex-coil",
+    "name": "Wireless charging coil flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Brings the charging coil and the NFC antenna round the edge of the logic board to its connector.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 0.8,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     3.4000000000000004,
+     6.300000000000001,
+     4.3999999999999995
+    ],
+    "position": [
+     -9.35,
+     -0.050000000000000044,
+     -15.799999999999999
+    ],
+    "explode": [
+     0,
+     -18,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       1.55,
+       1.55,
+       0.6
+      ],
+      [
+       1.55,
+       0.25,
+       -0.2
+      ],
+      [
+       1.25,
+       -1.25,
+       -0.6
+      ],
+      [
+       -0.05,
+       -1.55,
+       -0.3
+      ],
+      [
+       -1.55,
+       -0.95,
+       0
+      ]
+     ],
+     "width": 3.2,
+     "thickness": 0.16,
+     "faceAxis": "x"
+    }
+   }
+  ],
+  "connections": [
+   {
+    "id": "c1",
+    "from": "usbc",
+    "to": "usb-ctrl",
+    "kind": "signal",
+    "label": "USB 2.0 data and Power Delivery",
+    "medium": "Charge port flex",
+    "protocol": "USB 2.0, USB PD (CC)",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c2",
+    "from": "usbc",
+    "to": "charger-ic",
+    "kind": "power",
+    "label": "Charging power from the port",
+    "medium": "Charge port flex",
+    "voltageV": 9,
+    "currentA": 2.2,
+    "powerW": 20,
+    "confidence": "inferred",
+    "evidence": "Apple: fast charge with a 20 W adapter. Peak value."
+   },
+   {
+    "id": "c3",
+    "from": "magsafe-coil",
+    "to": "wireless-rx",
+    "kind": "power",
+    "label": "Wireless charging power",
+    "medium": "Coil flex",
+    "voltageV": 9,
+    "currentA": 1.7,
+    "powerW": 15,
+    "confidence": "inferred",
+    "evidence": "Apple: MagSafe up to 15 W. Peak value."
+   },
+   {
+    "id": "c4",
+    "from": "wireless-rx",
+    "to": "charger-ic",
+    "kind": "power",
+    "label": "Rectified wireless power",
+    "voltageV": 9,
+    "currentA": 1.5,
+    "powerW": 13.5,
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c5",
+    "from": "charger-ic",
+    "to": "battery",
+    "kind": "power",
+    "label": "Battery charge and discharge",
+    "medium": "Battery flex",
+    "voltageV": 3.87,
+    "currentA": 4.4,
+    "powerW": 17,
+    "confidence": "inferred",
+    "evidence": "Battery 3.87 V nominal; charge current estimated from the 20 W input."
+   },
+   {
+    "id": "c6",
+    "from": "battery",
+    "to": "pmic-main",
+    "kind": "power",
+    "label": "Battery to main power management",
+    "voltageV": 3.87,
+    "currentA": 2.6,
+    "powerW": 10,
+    "confidence": "inferred",
+    "evidence": "Peak system load estimated."
+   },
+   {
+    "id": "c7",
+    "from": "pmic-main",
+    "to": "soc",
+    "kind": "power",
+    "label": "Processor core and memory rails",
+    "voltageV": 0.8,
+    "currentA": 6.5,
+    "powerW": 5.2,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c8",
+    "from": "pmic-main",
+    "to": "nand",
+    "kind": "power",
+    "label": "Storage rails",
+    "voltageV": 1.8,
+    "currentA": 0.25,
+    "powerW": 0.45,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c9",
+    "from": "pmic-main",
+    "to": "display-pmic",
+    "kind": "power",
+    "label": "Display supply",
+    "voltageV": 3.87,
+    "currentA": 0.7,
+    "powerW": 2.7,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c10",
+    "from": "display-pmic",
+    "to": "display",
+    "kind": "power",
+    "label": "OLED panel supplies",
+    "medium": "Display flex",
+    "voltageV": 4.6,
+    "currentA": 0.5,
+    "powerW": 2.3,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c11",
+    "from": "pmic-main",
+    "to": "cam-main",
+    "kind": "power",
+    "label": "Main camera supply",
+    "medium": "Main camera flex",
+    "voltageV": 2.8,
+    "currentA": 0.25,
+    "powerW": 0.7,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c12",
+    "from": "pmic-main",
+    "to": "cam-ultrawide",
+    "kind": "power",
+    "label": "Ultra Wide camera supply",
+    "medium": "Ultra Wide camera flex",
+    "voltageV": 2.8,
+    "currentA": 0.15,
+    "powerW": 0.42,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c13",
+    "from": "pmic-main",
+    "to": "truedepth",
+    "kind": "power",
+    "label": "Front camera and Face ID supply",
+    "medium": "Front camera and Face ID flex",
+    "voltageV": 2.8,
+    "currentA": 0.2,
+    "powerW": 0.56,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c14",
+    "from": "battery",
+    "to": "pmic-modem",
+    "kind": "power",
+    "label": "Battery to modem power management",
+    "voltageV": 3.87,
+    "currentA": 0.7,
+    "powerW": 2.7,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c15",
+    "from": "pmic-modem",
+    "to": "modem",
+    "kind": "power",
+    "label": "Modem rails",
+    "voltageV": 0.9,
+    "currentA": 1.6,
+    "powerW": 1.4,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c16",
+    "from": "pmic-modem",
+    "to": "rf-transceiver",
+    "kind": "power",
+    "label": "Transceiver rails",
+    "voltageV": 1.8,
+    "currentA": 0.3,
+    "powerW": 0.54,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c17",
+    "from": "battery",
+    "to": "rf-frontend",
+    "kind": "power",
+    "label": "Power amplifier supply",
+    "voltageV": 3.87,
+    "currentA": 0.5,
+    "powerW": 1.9,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c18",
+    "from": "pmic-main",
+    "to": "wifi-bt",
+    "kind": "power",
+    "label": "Wi-Fi and Bluetooth supply",
+    "voltageV": 1.8,
+    "currentA": 0.3,
+    "powerW": 0.54,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c19",
+    "from": "battery",
+    "to": "audio-amp",
+    "kind": "power",
+    "label": "Amplifier supply",
+    "voltageV": 3.87,
+    "currentA": 0.6,
+    "powerW": 2.3,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c20",
+    "from": "soc",
+    "to": "display",
+    "kind": "signal",
+    "label": "Picture to the display",
+    "medium": "Display flex",
+    "protocol": "MIPI DSI",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c21",
+    "from": "display",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Touch",
+    "medium": "Display flex",
+    "protocol": "SPI / I2C",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c22",
+    "from": "cam-main",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Main camera image data",
+    "medium": "Main camera flex",
+    "protocol": "MIPI CSI-2",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c23",
+    "from": "cam-ultrawide",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Ultra Wide camera image data",
+    "medium": "Ultra Wide camera flex",
+    "protocol": "MIPI CSI-2",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c24",
+    "from": "truedepth",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Front camera and Face ID data",
+    "medium": "Front camera and Face ID flex",
+    "protocol": "MIPI CSI-2, I2C",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c25",
+    "from": "soc",
+    "to": "nand",
+    "kind": "signal",
+    "label": "Storage",
+    "protocol": "NVMe over PCIe",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c26",
+    "from": "soc",
+    "to": "modem",
+    "kind": "signal",
+    "label": "Cellular data link",
+    "protocol": "PCIe / USB",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c27",
+    "from": "modem",
+    "to": "rf-transceiver",
+    "kind": "signal",
+    "label": "Baseband to transceiver",
+    "protocol": "Digital IQ",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c28",
+    "from": "rf-transceiver",
+    "to": "rf-frontend",
+    "kind": "rf",
+    "label": "Cellular transmit and receive",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c29",
+    "from": "rf-frontend",
+    "to": "antenna-breaks-ends",
+    "kind": "rf",
+    "label": "Cellular antennas in the frame",
+    "medium": "Antenna feeds to the frame segments",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c30",
+    "from": "wifi-bt",
+    "to": "antenna-breaks-sides",
+    "kind": "rf",
+    "label": "Wi-Fi and Bluetooth antennas in the frame",
+    "medium": "Antenna feeds to the frame segments",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c31",
+    "from": "nfc",
+    "to": "magsafe-coil",
+    "kind": "rf",
+    "label": "NFC antenna around the charging coil",
+    "medium": "Coil flex",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c32",
+    "from": "soc",
+    "to": "wifi-bt",
+    "kind": "signal",
+    "label": "Wi-Fi and Bluetooth data",
+    "protocol": "PCIe, UART",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c33",
+    "from": "soc",
+    "to": "uwb",
+    "kind": "signal",
+    "label": "Ultra Wideband",
+    "protocol": "SPI",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c34",
+    "from": "soc",
+    "to": "usb-ctrl",
+    "kind": "signal",
+    "label": "USB data",
+    "protocol": "USB 2.0",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c35",
+    "from": "soc",
+    "to": "audio-codec",
+    "kind": "signal",
+    "label": "Audio",
+    "protocol": "I2S",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c36",
+    "from": "audio-codec",
+    "to": "audio-amp",
+    "kind": "signal",
+    "label": "Audio to the amplifiers",
+    "protocol": "I2S",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c37",
+    "from": "audio-amp",
+    "to": "speaker",
+    "kind": "signal",
+    "label": "Loudspeaker drive",
+    "medium": "Charge port flex",
+    "protocol": "Class-D audio",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c38",
+    "from": "audio-amp",
+    "to": "earpiece",
+    "kind": "signal",
+    "label": "Earpiece drive",
+    "medium": "Front camera and Face ID flex",
+    "protocol": "Class-D audio",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c39",
+    "from": "audio-amp",
+    "to": "taptic",
+    "kind": "signal",
+    "label": "Haptic drive",
+    "medium": "Charge port flex",
+    "protocol": "Class-D drive",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c40",
+    "from": "mic-bottom",
+    "to": "audio-codec",
+    "kind": "signal",
+    "label": "Bottom microphones",
+    "medium": "Charge port flex",
+    "protocol": "PDM",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c41",
+    "from": "rear-mic",
+    "to": "audio-codec",
+    "kind": "signal",
+    "label": "Rear microphone",
+    "medium": "Flash, rear microphone and side button flex",
+    "protocol": "PDM",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c42",
+    "from": "soc",
+    "to": "flash",
+    "kind": "signal",
+    "label": "Flash drive",
+    "medium": "Flash, rear microphone and side button flex",
+    "protocol": "LED driver",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c43",
+    "from": "btn-side",
+    "to": "pmic-main",
+    "kind": "signal",
+    "label": "Side button",
+    "medium": "Side button flex",
+    "protocol": "GPIO",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c44",
+    "from": "btn-vol-up",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Volume up",
+    "medium": "Volume and ring switch flex",
+    "protocol": "GPIO",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c45",
+    "from": "btn-vol-down",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Volume down",
+    "medium": "Volume and ring switch flex",
+    "protocol": "GPIO",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c46",
+    "from": "switch-ring",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Ring / Silent",
+    "medium": "Volume and ring switch flex",
+    "protocol": "GPIO",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c47",
+    "from": "sim-tray",
+    "to": "sim-reader",
+    "kind": "mechanical",
+    "label": "SIM tray slides into its reader",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c48",
+    "from": "sim-reader",
+    "to": "modem",
+    "kind": "signal",
+    "label": "SIM",
+    "protocol": "ISO 7816",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c49",
+    "from": "screw-pentalobe",
+    "to": "frame",
+    "kind": "mechanical",
+    "label": "Bottom screws hold the display assembly",
+    "medium": "Pentalobe P2",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c50",
+    "from": "display",
+    "to": "frame",
+    "kind": "mechanical",
+    "label": "Display bonded and clipped into the frame",
+    "medium": "Perimeter adhesive and clips",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c51",
+    "from": "back-glass",
+    "to": "frame",
+    "kind": "mechanical",
+    "label": "Back glass bonded and clipped to the frame",
+    "medium": "Adhesive and clips",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c52",
+    "from": "screws-internal",
+    "to": "logic-board",
+    "kind": "mechanical",
+    "label": "Board and brackets screwed to the frame",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c53",
+    "from": "battery-adhesive",
+    "to": "battery",
+    "kind": "mechanical",
+    "label": "Battery held by stretch-release strips",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   }
+  ],
+  "controls": [
+   {
+    "partId": "btn-side",
+    "label": "Side button",
+    "effect": "power",
+    "action": "A press wakes the screen or puts the phone to sleep.",
+    "affects": [
+     "display"
+    ]
+   },
+   {
+    "partId": "btn-vol-up",
+    "label": "Volume up",
+    "effect": "level-up",
+    "action": "Raises the volume of the speakers.",
+    "affects": [
+     "speaker",
+     "earpiece"
+    ]
+   },
+   {
+    "partId": "btn-vol-down",
+    "label": "Volume down",
+    "effect": "level-down",
+    "action": "Lowers the volume of the speakers.",
+    "affects": [
+     "speaker",
+     "earpiece"
+    ]
+   },
+   {
+    "partId": "switch-ring",
+    "label": "Ring / Silent",
+    "effect": "toggle",
+    "action": "Switches between ringing aloud and silent with a tap from the Taptic Engine.",
+    "affects": [
+     "speaker",
+     "taptic"
+    ]
+   }
+  ],
+  "unknowns": [
+   "Which side of the phone the logic board and the battery are on, and the exact outline of the board: drawn from teardown photos, to be checked on a unit.",
+   "Exact part numbers of the power, audio, NFC, Wi-Fi and RF front-end chips: read the markings.",
+   "Suppliers of the display, storage and battery differ between units.",
+   "Flex cable routes are drawn approximately; the real ones fold and overlap more.",
+   "Costs are rough public estimates of the bill of materials, not quotes."
+  ],
+  "verifySteps": [
+   "Weigh the phone (171 g) and measure the outside (147.6 x 71.6 x 7.80 mm) to confirm the model.",
+   "Open it from the display side after warming the edge, and photograph the inside before touching anything: compare the layout with this model.",
+   "Read the markings of every chip on the logic board and replace the likely part numbers here.",
+   "Read the battery label for capacity, voltage and maker.",
+   "Measure the board outline and the position of each connector."
+  ],
+  "safety": [
+   "The lithium-ion battery can catch fire if bent or punctured: do not pry under it; pull the adhesive strips.",
+   "The display and back are glass: wear eye protection and tape cracked glass before opening.",
+   "Disconnect the battery flex first, before any other connector.",
+   "The Face ID parts are paired to the logic board: damaging their flex disables Face ID."
+  ],
+  "meta": {
+   "source": "reference",
+   "model": "Laid out by hand from Apple's published dimensions and public teardown reports",
+   "createdAt": "2026-12-09T11:30:00.000Z"
+  }
+ },
+ "original": {
+  "product": {
+   "name": "iPhone 15 (128 GB)",
+   "category": "Smartphone",
+   "summary": "A reference model of the Apple iPhone 15 with 128 GB of storage, laid out by hand from Apple's published dimensions (147.6 x 71.6 x 7.80 mm, 171 g) and from what public teardown reports show: aluminium frame with matte colour-infused back glass, 6.1 inch OLED with the Dynamic Island, 48 MP main and 12 MP Ultra Wide cameras, A16 Bionic, Snapdragon X70 modem, 3349 mAh battery, MagSafe coil, Taptic Engine and USB-C. Nothing here was measured on a unit: inside positions and sizes are approximate, chips are as reported or typical, and costs are rough public estimates. The scale comes from the published outer dimensions.",
+   "dimensionsMm": [
+    71.6,
+    7.8,
+    147.6
+   ],
+   "powerInput": "USB-C (USB 2.0), about 20 W wired; MagSafe and Qi wireless up to 15 W; 3349 mAh Li-ion battery"
+  },
+  "parts": [
+   {
+    "id": "frame",
+    "name": "Aluminium frame (enclosure band and back plate)",
+    "category": "enclosure",
+    "qty": 1,
+    "function": "The structure of the phone: the outer band everything is fixed into, with the antenna segments in it.",
+    "material": "Aluminium, colour-anodised, with insert-moulded plastic antenna breaks",
+    "process": "Extruded, CNC machined, bead-blasted and anodised",
+    "candidates": [],
+    "estCostUsd": 32,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Outer size 147.6 x 71.6 x 7.80 mm; corner radius estimated.",
+    "unknowns": "Wall and plate thickness are estimates: measure with calipers once open.",
+    "parentId": null,
+    "shape": "shell",
+    "size": [
+     71.6,
+     7,
+     147.6
+    ],
+    "open": "-y",
+    "wall": 1.2,
+    "position": [
+     0,
+     -0.4,
+     0
+    ],
+    "explode": [
+     0,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "round": 10.2,
+    "finish": "satin"
+   },
+   {
+    "id": "antenna-breaks-ends",
+    "name": "Antenna breaks in the frame, top and bottom",
+    "category": "antenna",
+    "qty": 4,
+    "function": "Plastic strips that split the metal band into antenna segments for cellular, Wi-Fi and GPS.",
+    "material": "Glass-filled polymer, insert-moulded",
+    "candidates": [],
+    "estCostUsd": 0,
+    "confidence": "inferred",
+    "evidence": "Visible on the outside of every iPhone 15; exact positions estimated.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.3,
+     7.02,
+     1.24
+    ],
+    "position": [
+     -21,
+     -0.4,
+     73.2
+    ],
+    "copies": [
+     [
+      21,
+      -0.4,
+      73.2
+     ],
+     [
+      -21,
+      -0.4,
+      -73.2
+     ],
+     [
+      21,
+      -0.4,
+      -73.2
+     ]
+    ],
+    "explode": [
+     0,
+     0,
+     0
+    ],
+    "color": "#e7edf1",
+    "finish": "matte"
+   },
+   {
+    "id": "antenna-breaks-sides",
+    "name": "Antenna breaks in the frame, sides",
+    "category": "antenna",
+    "qty": 4,
+    "function": "Plastic strips that isolate the corner antenna segments of the band.",
+    "material": "Glass-filled polymer, insert-moulded",
+    "candidates": [],
+    "estCostUsd": 0,
+    "confidence": "inferred",
+    "evidence": "Visible on the outside of every iPhone 15; exact positions estimated.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.24,
+     7.02,
+     1.3
+    ],
+    "position": [
+     -35.2,
+     -0.4,
+     56
+    ],
+    "copies": [
+     [
+      35.2,
+      -0.4,
+      56
+     ],
+     [
+      -35.2,
+      -0.4,
+      -56
+     ],
+     [
+      35.2,
+      -0.4,
+      -56
+     ]
+    ],
+    "explode": [
+     0,
+     0,
+     0
+    ],
+    "color": "#e7edf1",
+    "finish": "matte"
+   },
+   {
+    "id": "back-glass",
+    "name": "Back glass, colour-infused with matte finish",
+    "category": "enclosure",
+    "qty": 1,
+    "function": "The back of the phone; wireless charging and MagSafe work through it.",
+    "material": "Colour-infused glass, textured matte",
+    "process": "Chemically strengthened glass, bonded and clipped to the frame",
+    "candidates": [],
+    "estCostUsd": 9,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     70.6,
+     0.8,
+     146.6
+    ],
+    "position": [
+     0,
+     3.5,
+     0
+    ],
+    "explode": [
+     0,
+     30,
+     0
+    ],
+    "color": "#bfd0db",
+    "round": 9.7,
+    "finish": "matte"
+   },
+   {
+    "id": "camera-plateau",
+    "name": "Camera plateau (raised glass)",
+    "category": "enclosure",
+    "qty": 1,
+    "function": "The raised square of the back glass that carries the two lens rings, the flash and the rear microphone.",
+    "material": "Glass, part of the back glass",
+    "candidates": [],
+    "estCostUsd": 0,
+    "confidence": "inferred",
+    "evidence": "Visible on every iPhone 15; size estimated from photos.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     33,
+     1.3,
+     34
+    ],
+    "position": [
+     16,
+     4.55,
+     53.3
+    ],
+    "explode": [
+     0,
+     38,
+     0
+    ],
+    "color": "#b1c5d2",
+    "round": 9.5,
+    "finish": "gloss"
+   },
+   {
+    "id": "lens-trims",
+    "name": "Rear lens rings with sapphire covers",
+    "category": "other",
+    "qty": 2,
+    "function": "The metal ring and sapphire cover over each rear camera.",
+    "material": "Aluminium ring, sapphire crystal cover",
+    "candidates": [],
+    "estCostUsd": 1.5,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Sapphire lens covers.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     15.8,
+     2.3,
+     15.8
+    ],
+    "position": [
+     23.3,
+     6.35,
+     61.3
+    ],
+    "copies": [
+     [
+      8.7,
+      6.35,
+      45.3
+     ]
+    ],
+    "explode": [
+     0,
+     46,
+     0
+    ],
+    "color": "#b7c6d0",
+    "shapes": [
+     {
+      "shape": "cylinder",
+      "size": [
+       15.8,
+       2.1,
+       15.8
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       -0.1,
+       0
+      ],
+      "color": "#b9c5ce",
+      "finish": "metal"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       13.4,
+       2.2,
+       13.4
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       -0.05,
+       0
+      ],
+      "color": "#0e0f12",
+      "finish": "gloss"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       11.4,
+       2.26,
+       11.4
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       -0.02,
+       0
+      ],
+      "color": "#050608",
+      "finish": "glass"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       6,
+       2.3,
+       6
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#141c33",
+      "finish": "glass"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       2.6,
+       2.34,
+       2.6
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0.02,
+       0
+      ],
+      "color": "#02030a",
+      "finish": "glass"
+     }
+    ]
+   },
+   {
+    "id": "flash",
+    "name": "True Tone flash",
+    "category": "display",
+    "qty": 1,
+    "function": "LED flash for the rear cameras; also the torch.",
+    "candidates": [],
+    "estCostUsd": 0.8,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. True Tone flash.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     6.6,
+     0.5,
+     6.6
+    ],
+    "axis": "y",
+    "position": [
+     8.2,
+     5.4,
+     62
+    ],
+    "explode": [
+     0,
+     46,
+     0
+    ],
+    "color": "#f1ead2",
+    "shapes": [
+     {
+      "shape": "cylinder",
+      "size": [
+       6.6,
+       0.4,
+       6.6
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       -0.05,
+       0
+      ],
+      "color": "#dfe5e9",
+      "finish": "metal"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       5.4,
+       0.5,
+       5.4
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#f3ecd0",
+      "finish": "gloss"
+     }
+    ]
+   },
+   {
+    "id": "rear-mic",
+    "name": "Rear microphone",
+    "category": "sensor",
+    "qty": 1,
+    "function": "Records sound for video and helps noise cancelling.",
+    "package": "MEMS microphone behind a port in the plateau",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "unknowns": "Maker not reported: read the marking.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     1.5,
+     0.3,
+     1.5
+    ],
+    "axis": "y",
+    "position": [
+     23.8,
+     5.3,
+     45
+    ],
+    "explode": [
+     0,
+     46,
+     0
+    ],
+    "color": "#07080a"
+   },
+   {
+    "id": "display",
+    "name": "Super Retina XDR OLED display with Ceramic Shield glass, 6.1 inch",
+    "category": "display",
+    "qty": 1,
+    "function": "The screen and touch surface: 2556 x 1179 OLED, up to 2000 nits, with the Dynamic Island cut-out for the front camera and Face ID.",
+    "material": "Ceramic Shield cover glass over a flexible OLED panel",
+    "package": "6.1 inch OLED, 2556 x 1179, 460 ppi",
+    "candidates": [],
+    "estCostUsd": 70,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Panel maker is reported as Samsung Display or LG Display depending on the unit.",
+    "unknowns": "Panel maker differs between units: read the label on the display flex.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     68.2,
+     1.5,
+     144.2
+    ],
+    "position": [
+     0,
+     -3.15,
+     0
+    ],
+    "explode": [
+     0,
+     -46,
+     0
+    ],
+    "color": "#08090b",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       68.2,
+       1.5,
+       144.2
+      ],
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#08090b",
+      "round": 8.6,
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       65.4,
+       0.1,
+       141.4
+      ],
+      "offset": [
+       0,
+       -0.752,
+       0
+      ],
+      "color": "#0c1016",
+      "round": 7.4,
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       20.6,
+       0.1,
+       6
+      ],
+      "offset": [
+       0,
+       -0.766,
+       62.6
+      ],
+      "color": "#000000",
+      "round": 2.95,
+      "finish": "glass"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       3.4,
+       0.1,
+       3.4
+      ],
+      "axis": "y",
+      "offset": [
+       6.4,
+       -0.78,
+       62.6
+      ],
+      "color": "#131a30",
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       9.5,
+       0.1,
+       0.7
+      ],
+      "offset": [
+       0,
+       -0.766,
+       71.3
+      ],
+      "color": "#1b1c1f",
+      "round": 0.34,
+      "finish": "matte"
+     }
+    ],
+    "round": 8.6,
+    "finish": "glass"
+   },
+   {
+    "id": "btn-side",
+    "name": "Side button",
+    "category": "electromech",
+    "qty": 1,
+    "function": "Wakes and sleeps the phone; held, it calls Siri or powers off with a volume button.",
+    "material": "Aluminium cap over a dome switch on a flex",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "On the right edge of every iPhone 15.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.6,
+     3,
+     14
+    ],
+    "position": [
+     35.5,
+     -0.4,
+     27
+    ],
+    "explode": [
+     12,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "round": 1.4,
+    "finish": "satin"
+   },
+   {
+    "id": "btn-vol-up",
+    "name": "Volume up button",
+    "category": "electromech",
+    "qty": 1,
+    "function": "Raises the volume; also a camera shutter.",
+    "material": "Aluminium cap over a dome switch on a flex",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "On the left edge of every iPhone 15.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.6,
+     3,
+     9.5
+    ],
+    "position": [
+     -35.5,
+     -0.4,
+     33
+    ],
+    "explode": [
+     -12,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "round": 1.4,
+    "finish": "satin"
+   },
+   {
+    "id": "btn-vol-down",
+    "name": "Volume down button",
+    "category": "electromech",
+    "qty": 1,
+    "function": "Lowers the volume.",
+    "material": "Aluminium cap over a dome switch on a flex",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "On the left edge of every iPhone 15.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.6,
+     3,
+     9.5
+    ],
+    "position": [
+     -35.5,
+     -0.4,
+     21.5
+    ],
+    "explode": [
+     -12,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "round": 1.4,
+    "finish": "satin"
+   },
+   {
+    "id": "switch-ring",
+    "name": "Ring / Silent switch",
+    "category": "electromech",
+    "qty": 1,
+    "function": "Slides between ring and silent.",
+    "material": "Aluminium slider on a detent switch",
+    "candidates": [],
+    "estCostUsd": 0.6,
+    "confidence": "inferred",
+    "evidence": "On the left edge of the iPhone 15 (the Pro models have the Action button instead).",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     1.6,
+     3,
+     5.4
+    ],
+    "position": [
+     -35.5,
+     -0.4,
+     45.5
+    ],
+    "explode": [
+     -12,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "round": 1,
+    "finish": "satin"
+   },
+   {
+    "id": "sim-tray",
+    "name": "nano-SIM tray",
+    "category": "connector",
+    "qty": 1,
+    "function": "Carries the nano-SIM into its reader on the logic board (models sold in the United States have eSIM only and no tray).",
+    "material": "Aluminium with a rubber seal",
+    "candidates": [],
+    "estCostUsd": 0.6,
+    "confidence": "inferred",
+    "evidence": "On the left edge of the iPhone 15 outside the United States.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     14.25,
+     2.4,
+     14.6
+    ],
+    "position": [
+     -28.7,
+     -0.4,
+     4
+    ],
+    "explode": [
+     -24,
+     0,
+     0
+    ],
+    "color": "#b7c6d0",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       0.6,
+       2.4,
+       14.6
+      ],
+      "offset": [
+       -6.83,
+       0,
+       0
+      ],
+      "color": "#b7c6d0",
+      "round": 1.1,
+      "finish": "satin"
+     },
+     {
+      "shape": "box",
+      "size": [
+       13.6,
+       0.6,
+       12.6
+      ],
+      "offset": [
+       0.32,
+       -0.1,
+       0
+      ],
+      "color": "#a9b1b8",
+      "round": 1,
+      "finish": "satin"
+     }
+    ]
+   },
+   {
+    "id": "screw-pentalobe",
+    "name": "Pentalobe bottom screws",
+    "category": "fastener",
+    "qty": 2,
+    "function": "Hold the display assembly to the frame beside the charge port.",
+    "material": "Stainless steel, pentalobe P2",
+    "candidates": [],
+    "estCostUsd": 0.03,
+    "confidence": "inferred",
+    "evidence": "Either side of the port on every iPhone 15.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     1.9,
+     1.9,
+     3.4
+    ],
+    "axis": "z",
+    "position": [
+     -7.6,
+     0,
+     -72.1
+    ],
+    "copies": [
+     [
+      7.6,
+      0,
+      -72.1
+     ]
+    ],
+    "explode": [
+     0,
+     0,
+     -18
+    ],
+    "color": "#b9c1c7",
+    "finish": "metal"
+   },
+   {
+    "id": "port-opening",
+    "name": "USB-C port opening",
+    "category": "other",
+    "qty": 1,
+    "function": "Opening in the frame for the charge port (a feature of the frame, not a bought part).",
+    "candidates": [],
+    "estCostUsd": 0,
+    "confidence": "inferred",
+    "evidence": "On the bottom edge of every iPhone 15.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     8.4,
+     2.6,
+     0.2
+    ],
+    "position": [
+     0,
+     -0.3,
+     -73.75
+    ],
+    "explode": [
+     0,
+     0,
+     0
+    ],
+    "color": "#050505",
+    "round": 1.28,
+    "finish": "matte"
+   },
+   {
+    "id": "grille-holes",
+    "name": "Speaker and microphone openings",
+    "category": "other",
+    "qty": 7,
+    "function": "Holes in the bottom edge: five for the loudspeaker, two for the microphones (features of the frame, not bought parts).",
+    "candidates": [],
+    "estCostUsd": 0,
+    "confidence": "inferred",
+    "evidence": "On the bottom edge of the iPhone 15; count estimated from photos.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     1.25,
+     1.25,
+     0.2
+    ],
+    "axis": "z",
+    "position": [
+     12,
+     -0.3,
+     -73.75
+    ],
+    "copies": [
+     [
+      15,
+      -0.3,
+      -73.75
+     ],
+     [
+      18,
+      -0.3,
+      -73.75
+     ],
+     [
+      21,
+      -0.3,
+      -73.75
+     ],
+     [
+      24,
+      -0.3,
+      -73.75
+     ],
+     [
+      -14,
+      -0.3,
+      -73.75
+     ],
+     [
+      -18,
+      -0.3,
+      -73.75
+     ]
+    ],
+    "explode": [
+     0,
+     0,
+     0
+    ],
+    "color": "#050505",
+    "finish": "matte"
+   },
+   {
+    "id": "battery",
+    "name": "Li-ion battery, 3349 mAh, 3.87 V (12.98 Wh)",
+    "category": "battery",
+    "qty": 1,
+    "function": "Powers the phone; charged through USB-C or the wireless coil.",
+    "material": "Lithium-ion pouch cell in a black wrap, with its protection circuit on the edge",
+    "package": "Single-cell pouch, about 39 x 86 x 3.4 mm",
+    "candidates": [],
+    "estCostUsd": 9,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Capacity 3349 mAh is widely reported; size estimated.",
+    "unknowns": "Read capacity, voltage and maker from the label.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     39,
+     3.4,
+     86
+    ],
+    "position": [
+     13.5,
+     -0.5,
+     -4
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#1d1e21",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       36.6,
+       3.4,
+       86
+      ],
+      "offset": [
+       1.2,
+       0,
+       0
+      ],
+      "color": "#1d1e21",
+      "round": 3.2,
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       31,
+       0.1,
+       62
+      ],
+      "offset": [
+       1.2,
+       -1.71,
+       -4
+      ],
+      "color": "#2b2d31",
+      "round": 1.5,
+      "finish": "matte"
+     },
+     {
+      "shape": "box",
+      "size": [
+       2.4,
+       2.8,
+       30
+      ],
+      "offset": [
+       -18.3,
+       0,
+       18
+      ],
+      "color": "#b9781f",
+      "finish": "flex"
+     }
+    ],
+    "round": 3.2,
+    "finish": "matte"
+   },
+   {
+    "id": "battery-adhesive",
+    "name": "Stretch-release battery adhesive strips",
+    "category": "other",
+    "qty": 4,
+    "function": "Hold the battery to the back plate; pulled by their tabs to free it.",
+    "material": "Stretch-release adhesive",
+    "candidates": [],
+    "estCostUsd": 0.2,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     8,
+     0.15,
+     80
+    ],
+    "position": [
+     1,
+     1.28,
+     -4
+    ],
+    "copies": [
+     [
+      9.5,
+      1.28,
+      -4
+     ],
+     [
+      18,
+      1.28,
+      -4
+     ],
+     [
+      26.5,
+      1.28,
+      -4
+     ]
+    ],
+    "explode": [
+     0,
+     -4,
+     0
+    ],
+    "color": "#f2f2ee"
+   },
+   {
+    "id": "logic-board",
+    "name": "Logic board",
+    "category": "pcb",
+    "qty": 1,
+    "function": "Carries the processor, storage, the cellular and wireless radios and power management; every flex in the phone plugs into it.",
+    "material": "High-density interconnect board, black solder mask, reported as a stacked (sandwich) board",
+    "process": "HDI, SMT reflow both sides, underfilled BGAs",
+    "candidates": [],
+    "estCostUsd": 12,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "unknowns": "Outline, layer count and which side each chip is on: check against the board itself.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     22.5,
+     1,
+     78
+    ],
+    "position": [
+     -20.75,
+     0.7,
+     -1
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#15171b"
+   },
+   {
+    "id": "soc",
+    "name": "Apple A16 Bionic processor with 6 GB memory stacked on it",
+    "category": "ic",
+    "refDes": "U1",
+    "qty": 1,
+    "function": "The application processor: six CPU cores, five GPU cores and the neural engine, with 6 GB of LPDDR5 memory stacked on top.",
+    "package": "Package-on-package BGA",
+    "candidates": [
+     "APL1W10"
+    ],
+    "estCostUsd": 100,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. A16 Bionic (APL1W10) with 6 GB memory.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     12,
+     1.2,
+     12.5
+    ],
+    "position": [
+     -21.5,
+     -0.39999999999999997,
+     24.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "nand",
+    "name": "128 GB NAND flash storage",
+    "category": "ic",
+    "refDes": "U2",
+    "qty": 1,
+    "function": "The 128 GB of storage (NVMe).",
+    "package": "BGA",
+    "candidates": [
+     "Kioxia 128 GB NAND flash",
+     "SanDisk 128 GB NAND flash"
+    ],
+    "estCostUsd": 9,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Supplier differs between units.",
+    "unknowns": "Read the marking for the maker and part number.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     10.5,
+     1,
+     13
+    ],
+    "position": [
+     -15.25,
+     -0.3,
+     9.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "pmic-main",
+    "name": "Main power management IC (Apple design)",
+    "category": "power",
+    "refDes": "U3",
+    "qty": 1,
+    "function": "Makes the supply rails for the processor, memory and storage from the battery.",
+    "package": "WLCSP / BGA",
+    "candidates": [
+     "Apple APL10xx family"
+    ],
+    "estCostUsd": 5,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Exact part number: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     9,
+     0.8,
+     5
+    ],
+    "position": [
+     -20.5,
+     -0.2,
+     34.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "display-pmic",
+    "name": "Display power IC",
+    "category": "power",
+    "refDes": "U4",
+    "qty": 1,
+    "function": "Makes the positive and negative supplies of the OLED panel.",
+    "package": "WLCSP",
+    "candidates": [],
+    "estCostUsd": 1,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Maker and part number: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     3.2,
+     0.7,
+     3.2
+    ],
+    "position": [
+     -12.5,
+     -0.14999999999999997,
+     26
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "audio-codec",
+    "name": "Audio codec",
+    "category": "ic",
+    "refDes": "U5",
+    "qty": 1,
+    "function": "Converts audio for the speakers and microphones.",
+    "package": "WLCSP",
+    "candidates": [
+     "Cirrus Logic 338S-series codec"
+    ],
+    "estCostUsd": 2,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4.2,
+     0.7,
+     4.2
+    ],
+    "position": [
+     -12.6,
+     -0.14999999999999997,
+     21.3
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "audio-amp",
+    "name": "Speaker and haptic amplifiers",
+    "category": "ic",
+    "refDes": "U6",
+    "qty": 2,
+    "function": "Drive the loudspeaker, the earpiece and the Taptic Engine.",
+    "package": "WLCSP",
+    "candidates": [
+     "Cirrus Logic 338S-series amplifier"
+    ],
+    "estCostUsd": 1,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     3,
+     0.6,
+     3.5
+    ],
+    "position": [
+     -19,
+     -0.09999999999999998,
+     -0.2
+    ],
+    "copies": [
+     [
+      -15,
+      -0.09999999999999998,
+      -0.2
+     ]
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "usb-ctrl",
+    "name": "USB-C port controller (USB 2.0, Power Delivery)",
+    "category": "ic",
+    "refDes": "U7",
+    "qty": 1,
+    "function": "Negotiates charging power and handles USB 2.0 data on the port.",
+    "package": "QFN / WLCSP",
+    "candidates": [],
+    "estCostUsd": 1,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Maker and part number: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     3.5,
+     0.7,
+     3.5
+    ],
+    "position": [
+     -29.3,
+     -0.14999999999999997,
+     14
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "sim-reader",
+    "name": "nano-SIM card reader",
+    "category": "connector",
+    "refDes": "J1",
+    "qty": 1,
+    "function": "Contacts for the nano-SIM tray (absent on eSIM-only models).",
+    "package": "Push-in reader, 6 contacts",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     10.4,
+     1.3,
+     13
+    ],
+    "position": [
+     -26.6,
+     -0.45,
+     4
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#b9bdc2",
+    "finish": "satin"
+   },
+   {
+    "id": "modem",
+    "name": "Qualcomm Snapdragon X70 5G modem",
+    "category": "ic",
+    "refDes": "U8",
+    "qty": 1,
+    "function": "The 5G / LTE cellular modem.",
+    "package": "BGA",
+    "candidates": [
+     "SDX70M"
+    ],
+    "estCostUsd": 22,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Snapdragon X70 (SDX70M).",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     9.5,
+     0.9,
+     10
+    ],
+    "position": [
+     -21.5,
+     -0.25,
+     -9.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "charger-ic",
+    "name": "Battery charger and power path IC",
+    "category": "power",
+    "refDes": "U9",
+    "qty": 1,
+    "function": "Charges the battery from USB-C or the wireless receiver and feeds the system.",
+    "package": "WLCSP",
+    "candidates": [
+     "Texas Instruments SN2012-series charger"
+    ],
+    "estCostUsd": 2,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Exact part number: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4,
+     0.7,
+     4
+    ],
+    "position": [
+     -28.8,
+     -0.14999999999999997,
+     -8
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "wireless-rx",
+    "name": "Wireless charging receiver (Qi, MagSafe)",
+    "category": "power",
+    "refDes": "U10",
+    "qty": 1,
+    "function": "Rectifies the power picked up by the charging coil, up to 15 W.",
+    "package": "WLCSP",
+    "candidates": [
+     "Broadcom BCM5936x family"
+    ],
+    "estCostUsd": 2.5,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4.5,
+     0.7,
+     4.5
+    ],
+    "position": [
+     -14.4,
+     -0.14999999999999997,
+     -9.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "rf-transceiver",
+    "name": "Qualcomm 5G RF transceiver",
+    "category": "ic",
+    "refDes": "U11",
+    "qty": 1,
+    "function": "Converts between the modem and the radio front end.",
+    "package": "BGA",
+    "candidates": [
+     "SDR735"
+    ],
+    "estCostUsd": 6,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. SDR735.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     6.2,
+     0.8,
+     6.2
+    ],
+    "position": [
+     -26.5,
+     -0.2,
+     -19
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "rf-frontend",
+    "name": "5G / LTE RF front-end modules",
+    "category": "ic",
+    "refDes": "U12",
+    "qty": 3,
+    "function": "Power amplifiers, filters and switches between the transceiver and the antennas.",
+    "package": "LGA module",
+    "candidates": [
+     "Skyworks SKY58-series",
+     "Qorvo QM7-series",
+     "Broadcom AFEM-8 series"
+    ],
+    "estCostUsd": 3.5,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Which makers and how many: read the markings.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4.6,
+     0.8,
+     5.5
+    ],
+    "position": [
+     -20,
+     -0.2,
+     -19
+    ],
+    "copies": [
+     [
+      -22.3,
+      -0.2,
+      -28.5
+     ],
+     [
+      -22.3,
+      -0.2,
+      -35.5
+     ]
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#22242a"
+   },
+   {
+    "id": "pmic-modem",
+    "name": "Qualcomm modem power management IC",
+    "category": "power",
+    "refDes": "U13",
+    "qty": 1,
+    "function": "Supplies the modem and transceiver.",
+    "package": "WLCSP",
+    "candidates": [
+     "PMX65"
+    ],
+    "estCostUsd": 3,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. PMX65.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4.5,
+     0.8,
+     4.5
+    ],
+    "position": [
+     -14.6,
+     -0.2,
+     -19
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "wifi-bt",
+    "name": "Wi-Fi 6 and Bluetooth 5.3 module",
+    "category": "ic",
+    "refDes": "U14",
+    "qty": 1,
+    "function": "Wi-Fi 6 and Bluetooth 5.3 radio.",
+    "package": "Shielded module",
+    "candidates": [
+     "Apple / USI 339S-series module"
+    ],
+    "estCostUsd": 6,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Exact module: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     8.5,
+     1.1,
+     9.5
+    ],
+    "position": [
+     -15,
+     -0.35000000000000003,
+     -30.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#b9bdc2",
+    "finish": "satin"
+   },
+   {
+    "id": "uwb",
+    "name": "Ultra Wideband chip (second generation)",
+    "category": "ic",
+    "refDes": "U15",
+    "qty": 1,
+    "function": "Precision finding and ranging.",
+    "package": "WLCSP",
+    "candidates": [
+     "Apple U2"
+    ],
+    "estCostUsd": 3,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Second-generation Ultra Wideband chip.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4.5,
+     0.8,
+     4.5
+    ],
+    "position": [
+     -27.5,
+     -0.2,
+     -28.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "nfc",
+    "name": "NFC controller with secure element",
+    "category": "ic",
+    "refDes": "U16",
+    "qty": 1,
+    "function": "Apple Pay and NFC tag reading.",
+    "package": "WLCSP",
+    "candidates": [
+     "NXP SN2xx family"
+    ],
+    "estCostUsd": 2,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Exact part number: read the marking.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     4,
+     0.7,
+     4
+    ],
+    "position": [
+     -27.5,
+     -0.14999999999999997,
+     -35.5
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#17181a"
+   },
+   {
+    "id": "b2b-long",
+    "name": "Board-to-board flex connectors (display, battery, front sensors, coil)",
+    "category": "connector",
+    "refDes": "J2",
+    "qty": 4,
+    "function": "Where the display, battery, front sensor and charging-coil flexes press onto the board.",
+    "package": "Fine-pitch board-to-board receptacle",
+    "candidates": [],
+    "estCostUsd": 0.15,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     2.6,
+     0.9,
+     7
+    ],
+    "position": [
+     -11.2,
+     -0.25,
+     31.5
+    ],
+    "copies": [
+     [
+      -11.2,
+      -0.25,
+      -2.5
+     ],
+     [
+      -30.5,
+      -0.25,
+      22
+     ],
+     [
+      -10.9,
+      -0.25,
+      -15.8
+     ]
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#d9d2bd"
+   },
+   {
+    "id": "b2b-wide",
+    "name": "Board-to-board flex connectors (rear cameras, charge port)",
+    "category": "connector",
+    "refDes": "J3",
+    "qty": 3,
+    "function": "Where the two rear camera flexes and the charge-port flex press onto the board.",
+    "package": "Fine-pitch board-to-board receptacle",
+    "candidates": [],
+    "estCostUsd": 0.15,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": "logic-board",
+    "shape": "box",
+    "size": [
+     5,
+     0.9,
+     2.2
+    ],
+    "position": [
+     -12.5,
+     -0.25,
+     36.6
+    ],
+    "copies": [
+     [
+      -27.5,
+      -0.25,
+      36.6
+     ],
+     [
+      -14,
+      -0.25,
+      -38.3
+     ]
+    ],
+    "explode": [
+     0,
+     -22,
+     0
+    ],
+    "color": "#d9d2bd"
+   },
+   {
+    "id": "connector-cowlings",
+    "name": "Connector cowlings (steel brackets)",
+    "category": "other",
+    "qty": 2,
+    "function": "Screwed-down plates that keep the flex connectors pressed onto the board.",
+    "material": "Stainless steel, stamped",
+    "candidates": [],
+    "estCostUsd": 0.4,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     9,
+     0.3,
+     12
+    ],
+    "position": [
+     -13,
+     -1.25,
+     32
+    ],
+    "copies": [
+     [
+      -13,
+      -1.25,
+      -8
+     ]
+    ],
+    "explode": [
+     0,
+     -30,
+     0
+    ],
+    "color": "#9aa0a6",
+    "round": 1.2,
+    "finish": "satin"
+   },
+   {
+    "id": "cam-main",
+    "name": "Main camera, 48 MP with sensor-shift stabilisation",
+    "category": "sensor",
+    "qty": 1,
+    "function": "The main rear camera: 48 MP, 26 mm, f/1.6, with second-generation sensor-shift stabilisation.",
+    "package": "Camera module on a flex",
+    "candidates": [
+     "Sony 48 MP stacked CMOS sensor"
+    ],
+    "estCostUsd": 22,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Reported in public teardowns of the iPhone 15; not read from a unit here. Sensor reported as Sony.",
+    "unknowns": "Sensor part number: not printed on the module.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     14.5,
+     8.4,
+     14.5
+    ],
+    "position": [
+     23.3,
+     2.3,
+     61.3
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#8f949a",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       14.5,
+       5.4,
+       14.5
+      ],
+      "offset": [
+       0,
+       -1.5,
+       0
+      ],
+      "color": "#8f949a",
+      "round": 1.6,
+      "finish": "satin"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       9.6,
+       2.9,
+       9.6
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       2.65,
+       0
+      ],
+      "color": "#121316",
+      "finish": "matte"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       6.2,
+       0.15,
+       6.2
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       4.12,
+       0
+      ],
+      "color": "#1a2440",
+      "finish": "glass"
+     }
+    ]
+   },
+   {
+    "id": "cam-ultrawide",
+    "name": "Ultra Wide camera, 12 MP",
+    "category": "sensor",
+    "qty": 1,
+    "function": "The second rear camera: 12 MP, 13 mm, f/2.4, 120 degree field of view.",
+    "package": "Camera module on a flex",
+    "candidates": [
+     "Sony 12 MP CMOS sensor"
+    ],
+    "estCostUsd": 9,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     12.5,
+     8.4,
+     12.5
+    ],
+    "position": [
+     8.7,
+     2.3,
+     45.3
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#8f949a",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       12.5,
+       5.4,
+       12.5
+      ],
+      "offset": [
+       0,
+       -1.5,
+       0
+      ],
+      "color": "#8f949a",
+      "round": 1.4,
+      "finish": "satin"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       8.6,
+       2.9,
+       8.6
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       2.65,
+       0
+      ],
+      "color": "#121316",
+      "finish": "matte"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       5.2,
+       0.15,
+       5.2
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       4.12,
+       0
+      ],
+      "color": "#1a2440",
+      "finish": "glass"
+     }
+    ]
+   },
+   {
+    "id": "camera-bracket",
+    "name": "Rear camera bracket",
+    "category": "other",
+    "qty": 1,
+    "function": "Holds both rear cameras in line and shields them.",
+    "material": "Stainless steel, stamped",
+    "candidates": [],
+    "estCostUsd": 0.6,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     30,
+     0.3,
+     31
+    ],
+    "position": [
+     16,
+     -2.05,
+     53.3
+    ],
+    "explode": [
+     0,
+     -26,
+     0
+    ],
+    "color": "#9aa0a6",
+    "round": 2,
+    "finish": "satin"
+   },
+   {
+    "id": "truedepth",
+    "name": "TrueDepth system: front camera, infrared camera, dot projector, flood illuminator",
+    "category": "sensor",
+    "qty": 1,
+    "function": "Behind the Dynamic Island: the 12 MP front camera and the Face ID parts (infrared camera, dot projector and flood illuminator).",
+    "package": "Bracketed module on a flex",
+    "candidates": [],
+    "estCostUsd": 16,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "unknowns": "The order of the parts along the bracket is estimated.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     20,
+     3.4,
+     6.4
+    ],
+    "position": [
+     0,
+     -0.6,
+     62.6
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#6f7479",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       20,
+       1,
+       6.4
+      ],
+      "offset": [
+       0,
+       1.2,
+       0
+      ],
+      "color": "#6f7479",
+      "round": 1,
+      "finish": "satin"
+     },
+     {
+      "shape": "box",
+      "size": [
+       5.5,
+       3.2,
+       5.5
+      ],
+      "offset": [
+       6.4,
+       -0.1,
+       0
+      ],
+      "color": "#1b1c1f"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       3,
+       0.2,
+       3
+      ],
+      "axis": "y",
+      "offset": [
+       6.4,
+       -1.6,
+       0
+      ],
+      "color": "#141c33",
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       4.6,
+       3,
+       4.6
+      ],
+      "offset": [
+       -1.2,
+       0,
+       0
+      ],
+      "color": "#1b1c1f"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       2.4,
+       0.2,
+       2.4
+      ],
+      "axis": "y",
+      "offset": [
+       -1.2,
+       -1.5,
+       0
+      ],
+      "color": "#2a1030",
+      "finish": "glass"
+     },
+     {
+      "shape": "box",
+      "size": [
+       4.2,
+       3,
+       5
+      ],
+      "offset": [
+       -6.8,
+       0,
+       0
+      ],
+      "color": "#2b2d31"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       2.2,
+       0.2,
+       2.2
+      ],
+      "axis": "y",
+      "offset": [
+       -6.8,
+       -1.5,
+       0
+      ],
+      "color": "#3a0f14",
+      "finish": "glass"
+     }
+    ]
+   },
+   {
+    "id": "earpiece",
+    "name": "Earpiece speaker",
+    "category": "electromech",
+    "qty": 1,
+    "function": "The speaker for calls at the top edge; with the bottom speaker it plays stereo.",
+    "candidates": [],
+    "estCostUsd": 1.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     14,
+     3,
+     5.5
+    ],
+    "position": [
+     -20,
+     -0.6,
+     67.5
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#2c2e31",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       14,
+       3,
+       5.5
+      ],
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#2c2e31",
+      "round": 1.2
+     },
+     {
+      "shape": "box",
+      "size": [
+       9,
+       0.1,
+       3.2
+      ],
+      "offset": [
+       0,
+       -1.52,
+       0
+      ],
+      "color": "#8a8f95",
+      "round": 1.2,
+      "finish": "metal"
+     }
+    ],
+    "round": 1.2
+   },
+   {
+    "id": "prox-als",
+    "name": "Proximity and ambient light sensors",
+    "category": "sensor",
+    "qty": 1,
+    "function": "Turn the screen off at the ear and set its brightness.",
+    "package": "On the front sensor flex",
+    "candidates": [],
+    "estCostUsd": 1.2,
+    "confidence": "assumed",
+    "evidence": "Typical for this iPhone generation; not confirmed for this model.",
+    "unknowns": "Exact position: behind the display near the Dynamic Island.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     4,
+     1,
+     3
+    ],
+    "position": [
+     12.6,
+     -1.7,
+     68.6
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#1b1c1f"
+   },
+   {
+    "id": "taptic",
+    "name": "Taptic Engine",
+    "category": "electromech",
+    "qty": 1,
+    "function": "The linear motor that makes taps and vibrations.",
+    "material": "Steel can with a moving mass on springs",
+    "package": "Linear resonant actuator",
+    "candidates": [],
+    "estCostUsd": 4,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     23,
+     3.6,
+     17.5
+    ],
+    "position": [
+     -20.5,
+     -0.5,
+     -59.5
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#7d8288",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       23,
+       3.6,
+       17.5
+      ],
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#7d8288",
+      "round": 2,
+      "finish": "satin"
+     },
+     {
+      "shape": "box",
+      "size": [
+       17,
+       0.1,
+       5
+      ],
+      "offset": [
+       0,
+       -1.82,
+       2.5
+      ],
+      "color": "#5d6166",
+      "round": 0.6,
+      "finish": "matte"
+     }
+    ],
+    "round": 2,
+    "finish": "satin"
+   },
+   {
+    "id": "speaker",
+    "name": "Loudspeaker module",
+    "category": "electromech",
+    "qty": 1,
+    "function": "The main speaker, firing through the holes in the bottom edge.",
+    "material": "Plastic acoustic chamber with a micro-speaker",
+    "candidates": [],
+    "estCostUsd": 3,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     25,
+     3.6,
+     19
+    ],
+    "position": [
+     19.5,
+     -0.5,
+     -60
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#1f2023",
+    "shapes": [
+     {
+      "shape": "box",
+      "size": [
+       25,
+       3.6,
+       19
+      ],
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#1f2023",
+      "round": 2
+     },
+     {
+      "shape": "box",
+      "size": [
+       12,
+       0.1,
+       8.5
+      ],
+      "offset": [
+       -3,
+       -1.83,
+       1
+      ],
+      "color": "#a2a7ad",
+      "round": 1.5,
+      "finish": "metal"
+     }
+    ],
+    "round": 2
+   },
+   {
+    "id": "usbc",
+    "name": "USB-C port on its flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Charging and USB 2.0 data (the iPhone 15 does not have USB 3).",
+    "package": "USB Type-C receptacle, flex-mounted",
+    "candidates": [],
+    "estCostUsd": 2.5,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. USB-C with USB 2.0.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     8.9,
+     3.2,
+     7.3
+    ],
+    "position": [
+     0,
+     -0.3,
+     -68.3
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#b9bec3",
+    "finish": "metal"
+   },
+   {
+    "id": "mic-bottom",
+    "name": "Bottom microphones",
+    "category": "sensor",
+    "qty": 2,
+    "function": "Pick up the voice on calls.",
+    "package": "MEMS microphone",
+    "candidates": [],
+    "estCostUsd": 0.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Position and size are approximate, laid out from teardown photos.",
+    "unknowns": "Maker: read the marking.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     3.5,
+     1,
+     2.7
+    ],
+    "position": [
+     -10.5,
+     -1.2,
+     -70.6
+    ],
+    "copies": [
+     [
+      -23,
+      -1.2,
+      -70.6
+     ]
+    ],
+    "explode": [
+     0,
+     -12,
+     0
+    ],
+    "color": "#c9ccd0",
+    "finish": "satin"
+   },
+   {
+    "id": "magsafe-coil",
+    "name": "Wireless charging coil with MagSafe magnet ring",
+    "category": "power",
+    "qty": 1,
+    "function": "Receives wireless charging power; the ring of magnets around it aligns MagSafe chargers and accessories.",
+    "material": "Copper coil on a ferrite sheet, ring of magnets, NFC antenna",
+    "candidates": [],
+    "estCostUsd": 5,
+    "confidence": "inferred",
+    "evidence": "Apple technical specifications for the iPhone 15. Reported in public teardowns of the iPhone 15; not read from a unit here.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     56,
+     0.55,
+     56
+    ],
+    "axis": "y",
+    "position": [
+     0,
+     1.575,
+     -4
+    ],
+    "explode": [
+     0,
+     14,
+     0
+    ],
+    "color": "#3a3d42",
+    "shapes": [
+     {
+      "shape": "cylinder",
+      "size": [
+       56,
+       0.5,
+       56
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#3a3d42",
+      "finish": "satin"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       47,
+       0.52,
+       47
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#b87333",
+      "finish": "metal"
+     },
+     {
+      "shape": "cylinder",
+      "size": [
+       20,
+       0.54,
+       20
+      ],
+      "axis": "y",
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "color": "#2a2c30",
+      "finish": "matte"
+     }
+    ]
+   },
+   {
+    "id": "screws-internal",
+    "name": "Internal screws",
+    "category": "fastener",
+    "qty": 14,
+    "function": "Hold the board, the cowlings, the camera bracket, the Taptic Engine and the speaker.",
+    "material": "Steel, tri-point and Phillips heads",
+    "candidates": [],
+    "estCostUsd": 0.02,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. Count and positions estimated.",
+    "parentId": null,
+    "shape": "cylinder",
+    "size": [
+     1.6,
+     1.4,
+     1.6
+    ],
+    "axis": "y",
+    "position": [
+     -31,
+     -1.3,
+     37
+    ],
+    "copies": [
+     [
+      -10.5,
+      -1.3,
+      37
+     ],
+     [
+      -31,
+      -1.3,
+      -39
+     ],
+     [
+      -10.5,
+      -1.3,
+      -39
+     ],
+     [
+      -17,
+      -1.3,
+      37.6
+     ],
+     [
+      -9,
+      -1.3,
+      27
+     ],
+     [
+      -9,
+      -1.3,
+      -13
+     ],
+     [
+      2,
+      -1.9,
+      67.5
+     ],
+     [
+      30,
+      -1.9,
+      39.5
+     ],
+     [
+      2,
+      -1.9,
+      39.5
+     ],
+     [
+      -31,
+      -2,
+      -52
+     ],
+     [
+      -10,
+      -2,
+      -67
+     ],
+     [
+      8.5,
+      -2,
+      -52
+     ],
+     [
+      31,
+      -2,
+      -68
+     ]
+    ],
+    "explode": [
+     0,
+     -36,
+     0
+    ],
+    "color": "#8a8d91",
+    "finish": "metal"
+   },
+   {
+    "id": "flex-display",
+    "name": "Display flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Carries the picture (MIPI DSI), touch and power between the logic board and the display.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 2,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     22.2,
+     1.5999999999999999,
+     7
+    ],
+    "position": [
+     -3.5999999999999996,
+     -1.65,
+     31.5
+    ],
+    "explode": [
+     0,
+     -38,
+     0
+    ],
+    "color": "#2a2118",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       7.6,
+       -0.65,
+       0
+      ],
+      [
+       -1.4,
+       -0.65,
+       0
+      ],
+      [
+       -5,
+       -0.35,
+       0
+      ],
+      [
+       -6.6,
+       0.15,
+       0
+      ],
+      [
+       -7.6,
+       0.65,
+       0
+      ]
+     ],
+     "width": 7,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-battery",
+    "name": "Battery flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Connects the battery and its gauge to the logic board.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 0.8,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     10.299999999999999,
+     1.0999999999999999,
+     21
+    ],
+    "position": [
+     -8.3,
+     -1.3,
+     5.75
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       2.9,
+       0.4,
+       8.25
+      ],
+      [
+       0.7,
+       -0.2,
+       7.75
+      ],
+      [
+       0,
+       -0.4,
+       -0.75
+      ],
+      [
+       -0.7,
+       -0.4,
+       -7.25
+      ],
+      [
+       -2.9,
+       0.2,
+       -8.25
+      ]
+     ],
+     "width": 4.5,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-cam-main",
+    "name": "Main camera flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Carries the image data (MIPI CSI-2), control and power of the main camera.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 1.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     48.7,
+     1.05,
+     26.4
+    ],
+    "position": [
+     -5.65,
+     -1.375,
+     47.3
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#2a2118",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       21.85,
+       -0.375,
+       10.7
+      ],
+      [
+       7.65,
+       -0.375,
+       9.2
+      ],
+      [
+       -10.35,
+       -0.375,
+       3.2
+      ],
+      [
+       -21.35,
+       -0.375,
+       -3.8
+      ],
+      [
+       -21.85,
+       -0.225,
+       -8.3
+      ],
+      [
+       -21.85,
+       0.375,
+       -10.7
+      ]
+     ],
+     "width": 5,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-cam-ultrawide",
+    "name": "Ultra Wide camera flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Carries the image data, control and power of the Ultra Wide camera.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 1.2,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     19.6,
+     1.05,
+     12.899999999999999
+    ],
+    "position": [
+     -4.95,
+     -1.375,
+     40.8
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#2a2118",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       7.55,
+       -0.375,
+       4.2
+      ],
+      [
+       1.45,
+       -0.375,
+       3.4
+      ],
+      [
+       -4.55,
+       -0.375,
+       0.7
+      ],
+      [
+       -7.35,
+       -0.225,
+       -1.8
+      ],
+      [
+       -7.55,
+       0.375,
+       -4.2
+      ]
+     ],
+     "width": 4.5,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-truedepth",
+    "name": "Front camera and Face ID flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Connects the TrueDepth parts, the earpiece and the front sensors to the logic board.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 1.5,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     25.400000000000002,
+     1.05,
+     43.800000000000004
+    ],
+    "position": [
+     -21.1,
+     -1.375,
+     42.3
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       11.1,
+       -0.375,
+       20.3
+      ],
+      [
+       5.1,
+       -0.375,
+       16.7
+      ],
+      [
+       -5.9,
+       -0.375,
+       10.2
+      ],
+      [
+       -11.1,
+       -0.375,
+       1.7
+      ],
+      [
+       -11.1,
+       -0.375,
+       -14.3
+      ],
+      [
+       -10.5,
+       -0.125,
+       -18.3
+      ],
+      [
+       -9.5,
+       0.375,
+       -20.3
+      ]
+     ],
+     "width": 3.2,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-dock",
+    "name": "Charge port flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Carries charging power and USB 2.0 from the port, and the bottom microphones, to the logic board.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 2,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     18.2,
+     1.2,
+     30.499999999999996
+    ],
+    "position": [
+     -7,
+     -1.45,
+     -51.449999999999996
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       7,
+       -0.45,
+       -13.15
+      ],
+      [
+       4.5,
+       -0.45,
+       -6.55
+      ],
+      [
+       2.5,
+       -0.45,
+       0.45
+      ],
+      [
+       -1.6,
+       -0.45,
+       5.95
+      ],
+      [
+       -5.6,
+       -0.25,
+       9.95
+      ],
+      [
+       -7,
+       0.45,
+       13.15
+      ]
+     ],
+     "width": 4.2,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-upper",
+    "name": "Flash, rear microphone and side button flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Links the side button, the flash and the rear microphone; it joins the front sensor flex on its way to the board.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 1,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     27.8,
+     0.4499999999999999,
+     31.999999999999993
+    ],
+    "position": [
+     20.9,
+     -1.675,
+     55.8
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       12.7,
+       -0.075,
+       -14.8
+      ],
+      [
+       11.7,
+       -0.075,
+       -8.8
+      ],
+      [
+       11.7,
+       -0.075,
+       10.2
+      ],
+      [
+       9.5,
+       -0.075,
+       14.8
+      ],
+      [
+       -6.9,
+       -0.075,
+       14.8
+      ],
+      [
+       -11.7,
+       -0.075,
+       11.8
+      ],
+      [
+       -12.7,
+       0.075,
+       7.8
+      ]
+     ],
+     "width": 2.4,
+     "thickness": 0.16,
+     "faceAxis": "y"
+    }
+   },
+   {
+    "id": "flex-buttons-left",
+    "name": "Volume and ring switch flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Runs along the left wall behind the ring switch and the volume buttons.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 0.8,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     0.3,
+     2.6,
+     32.6
+    ],
+    "position": [
+     -34.2,
+     -0.4,
+     32.5
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       0,
+       0,
+       15
+      ],
+      [
+       0,
+       0,
+       1.5
+      ],
+      [
+       0,
+       0,
+       -15
+      ]
+     ],
+     "width": 2.6,
+     "thickness": 0.16,
+     "faceAxis": "x"
+    }
+   },
+   {
+    "id": "flex-side-button",
+    "name": "Side button flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Runs along the right wall behind the side button.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 0.6,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     0.3,
+     3.1,
+     22.1
+    ],
+    "position": [
+     34.2,
+     -0.65,
+     30.25
+    ],
+    "explode": [
+     0,
+     -24,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       0,
+       0.25,
+       -9.75
+      ],
+      [
+       0,
+       0.25,
+       -0.25
+      ],
+      [
+       0,
+       -0.25,
+       9.75
+      ]
+     ],
+     "width": 2.6,
+     "thickness": 0.16,
+     "faceAxis": "x"
+    }
+   },
+   {
+    "id": "flex-coil",
+    "name": "Wireless charging coil flex",
+    "category": "connector",
+    "qty": 1,
+    "function": "Brings the charging coil and the NFC antenna round the edge of the logic board to its connector.",
+    "material": "Polyimide flex circuit",
+    "process": "Flexible printed circuit with a pressed-on board connector",
+    "candidates": [],
+    "estCostUsd": 0.8,
+    "confidence": "inferred",
+    "evidence": "Reported in public teardowns of the iPhone 15; not read from a unit here. The route is drawn approximately.",
+    "parentId": null,
+    "shape": "box",
+    "size": [
+     3.4000000000000004,
+     6.300000000000001,
+     4.3999999999999995
+    ],
+    "position": [
+     -9.35,
+     -0.050000000000000044,
+     -15.799999999999999
+    ],
+    "explode": [
+     0,
+     -18,
+     0
+    ],
+    "color": "#b9781f",
+    "finish": "flex",
+    "flex": {
+     "points": [
+      [
+       1.55,
+       1.55,
+       0.6
+      ],
+      [
+       1.55,
+       0.25,
+       -0.2
+      ],
+      [
+       1.25,
+       -1.25,
+       -0.6
+      ],
+      [
+       -0.05,
+       -1.55,
+       -0.3
+      ],
+      [
+       -1.55,
+       -0.95,
+       0
+      ]
+     ],
+     "width": 3.2,
+     "thickness": 0.16,
+     "faceAxis": "x"
+    }
+   }
+  ],
+  "connections": [
+   {
+    "id": "c1",
+    "from": "usbc",
+    "to": "usb-ctrl",
+    "kind": "signal",
+    "label": "USB 2.0 data and Power Delivery",
+    "medium": "Charge port flex",
+    "protocol": "USB 2.0, USB PD (CC)",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c2",
+    "from": "usbc",
+    "to": "charger-ic",
+    "kind": "power",
+    "label": "Charging power from the port",
+    "medium": "Charge port flex",
+    "voltageV": 9,
+    "currentA": 2.2,
+    "powerW": 20,
+    "confidence": "inferred",
+    "evidence": "Apple: fast charge with a 20 W adapter. Peak value."
+   },
+   {
+    "id": "c3",
+    "from": "magsafe-coil",
+    "to": "wireless-rx",
+    "kind": "power",
+    "label": "Wireless charging power",
+    "medium": "Coil flex",
+    "voltageV": 9,
+    "currentA": 1.7,
+    "powerW": 15,
+    "confidence": "inferred",
+    "evidence": "Apple: MagSafe up to 15 W. Peak value."
+   },
+   {
+    "id": "c4",
+    "from": "wireless-rx",
+    "to": "charger-ic",
+    "kind": "power",
+    "label": "Rectified wireless power",
+    "voltageV": 9,
+    "currentA": 1.5,
+    "powerW": 13.5,
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c5",
+    "from": "charger-ic",
+    "to": "battery",
+    "kind": "power",
+    "label": "Battery charge and discharge",
+    "medium": "Battery flex",
+    "voltageV": 3.87,
+    "currentA": 4.4,
+    "powerW": 17,
+    "confidence": "inferred",
+    "evidence": "Battery 3.87 V nominal; charge current estimated from the 20 W input."
+   },
+   {
+    "id": "c6",
+    "from": "battery",
+    "to": "pmic-main",
+    "kind": "power",
+    "label": "Battery to main power management",
+    "voltageV": 3.87,
+    "currentA": 2.6,
+    "powerW": 10,
+    "confidence": "inferred",
+    "evidence": "Peak system load estimated."
+   },
+   {
+    "id": "c7",
+    "from": "pmic-main",
+    "to": "soc",
+    "kind": "power",
+    "label": "Processor core and memory rails",
+    "voltageV": 0.8,
+    "currentA": 6.5,
+    "powerW": 5.2,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c8",
+    "from": "pmic-main",
+    "to": "nand",
+    "kind": "power",
+    "label": "Storage rails",
+    "voltageV": 1.8,
+    "currentA": 0.25,
+    "powerW": 0.45,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c9",
+    "from": "pmic-main",
+    "to": "display-pmic",
+    "kind": "power",
+    "label": "Display supply",
+    "voltageV": 3.87,
+    "currentA": 0.7,
+    "powerW": 2.7,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c10",
+    "from": "display-pmic",
+    "to": "display",
+    "kind": "power",
+    "label": "OLED panel supplies",
+    "medium": "Display flex",
+    "voltageV": 4.6,
+    "currentA": 0.5,
+    "powerW": 2.3,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c11",
+    "from": "pmic-main",
+    "to": "cam-main",
+    "kind": "power",
+    "label": "Main camera supply",
+    "medium": "Main camera flex",
+    "voltageV": 2.8,
+    "currentA": 0.25,
+    "powerW": 0.7,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c12",
+    "from": "pmic-main",
+    "to": "cam-ultrawide",
+    "kind": "power",
+    "label": "Ultra Wide camera supply",
+    "medium": "Ultra Wide camera flex",
+    "voltageV": 2.8,
+    "currentA": 0.15,
+    "powerW": 0.42,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c13",
+    "from": "pmic-main",
+    "to": "truedepth",
+    "kind": "power",
+    "label": "Front camera and Face ID supply",
+    "medium": "Front camera and Face ID flex",
+    "voltageV": 2.8,
+    "currentA": 0.2,
+    "powerW": 0.56,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c14",
+    "from": "battery",
+    "to": "pmic-modem",
+    "kind": "power",
+    "label": "Battery to modem power management",
+    "voltageV": 3.87,
+    "currentA": 0.7,
+    "powerW": 2.7,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c15",
+    "from": "pmic-modem",
+    "to": "modem",
+    "kind": "power",
+    "label": "Modem rails",
+    "voltageV": 0.9,
+    "currentA": 1.6,
+    "powerW": 1.4,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c16",
+    "from": "pmic-modem",
+    "to": "rf-transceiver",
+    "kind": "power",
+    "label": "Transceiver rails",
+    "voltageV": 1.8,
+    "currentA": 0.3,
+    "powerW": 0.54,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c17",
+    "from": "battery",
+    "to": "rf-frontend",
+    "kind": "power",
+    "label": "Power amplifier supply",
+    "voltageV": 3.87,
+    "currentA": 0.5,
+    "powerW": 1.9,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c18",
+    "from": "pmic-main",
+    "to": "wifi-bt",
+    "kind": "power",
+    "label": "Wi-Fi and Bluetooth supply",
+    "voltageV": 1.8,
+    "currentA": 0.3,
+    "powerW": 0.54,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c19",
+    "from": "battery",
+    "to": "audio-amp",
+    "kind": "power",
+    "label": "Amplifier supply",
+    "voltageV": 3.87,
+    "currentA": 0.6,
+    "powerW": 2.3,
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c20",
+    "from": "soc",
+    "to": "display",
+    "kind": "signal",
+    "label": "Picture to the display",
+    "medium": "Display flex",
+    "protocol": "MIPI DSI",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c21",
+    "from": "display",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Touch",
+    "medium": "Display flex",
+    "protocol": "SPI / I2C",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c22",
+    "from": "cam-main",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Main camera image data",
+    "medium": "Main camera flex",
+    "protocol": "MIPI CSI-2",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c23",
+    "from": "cam-ultrawide",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Ultra Wide camera image data",
+    "medium": "Ultra Wide camera flex",
+    "protocol": "MIPI CSI-2",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c24",
+    "from": "truedepth",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Front camera and Face ID data",
+    "medium": "Front camera and Face ID flex",
+    "protocol": "MIPI CSI-2, I2C",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c25",
+    "from": "soc",
+    "to": "nand",
+    "kind": "signal",
+    "label": "Storage",
+    "protocol": "NVMe over PCIe",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c26",
+    "from": "soc",
+    "to": "modem",
+    "kind": "signal",
+    "label": "Cellular data link",
+    "protocol": "PCIe / USB",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c27",
+    "from": "modem",
+    "to": "rf-transceiver",
+    "kind": "signal",
+    "label": "Baseband to transceiver",
+    "protocol": "Digital IQ",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c28",
+    "from": "rf-transceiver",
+    "to": "rf-frontend",
+    "kind": "rf",
+    "label": "Cellular transmit and receive",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c29",
+    "from": "rf-frontend",
+    "to": "antenna-breaks-ends",
+    "kind": "rf",
+    "label": "Cellular antennas in the frame",
+    "medium": "Antenna feeds to the frame segments",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c30",
+    "from": "wifi-bt",
+    "to": "antenna-breaks-sides",
+    "kind": "rf",
+    "label": "Wi-Fi and Bluetooth antennas in the frame",
+    "medium": "Antenna feeds to the frame segments",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c31",
+    "from": "nfc",
+    "to": "magsafe-coil",
+    "kind": "rf",
+    "label": "NFC antenna around the charging coil",
+    "medium": "Coil flex",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c32",
+    "from": "soc",
+    "to": "wifi-bt",
+    "kind": "signal",
+    "label": "Wi-Fi and Bluetooth data",
+    "protocol": "PCIe, UART",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c33",
+    "from": "soc",
+    "to": "uwb",
+    "kind": "signal",
+    "label": "Ultra Wideband",
+    "protocol": "SPI",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c34",
+    "from": "soc",
+    "to": "usb-ctrl",
+    "kind": "signal",
+    "label": "USB data",
+    "protocol": "USB 2.0",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c35",
+    "from": "soc",
+    "to": "audio-codec",
+    "kind": "signal",
+    "label": "Audio",
+    "protocol": "I2S",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c36",
+    "from": "audio-codec",
+    "to": "audio-amp",
+    "kind": "signal",
+    "label": "Audio to the amplifiers",
+    "protocol": "I2S",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c37",
+    "from": "audio-amp",
+    "to": "speaker",
+    "kind": "signal",
+    "label": "Loudspeaker drive",
+    "medium": "Charge port flex",
+    "protocol": "Class-D audio",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c38",
+    "from": "audio-amp",
+    "to": "earpiece",
+    "kind": "signal",
+    "label": "Earpiece drive",
+    "medium": "Front camera and Face ID flex",
+    "protocol": "Class-D audio",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c39",
+    "from": "audio-amp",
+    "to": "taptic",
+    "kind": "signal",
+    "label": "Haptic drive",
+    "medium": "Charge port flex",
+    "protocol": "Class-D drive",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c40",
+    "from": "mic-bottom",
+    "to": "audio-codec",
+    "kind": "signal",
+    "label": "Bottom microphones",
+    "medium": "Charge port flex",
+    "protocol": "PDM",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c41",
+    "from": "rear-mic",
+    "to": "audio-codec",
+    "kind": "signal",
+    "label": "Rear microphone",
+    "medium": "Flash, rear microphone and side button flex",
+    "protocol": "PDM",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c42",
+    "from": "soc",
+    "to": "flash",
+    "kind": "signal",
+    "label": "Flash drive",
+    "medium": "Flash, rear microphone and side button flex",
+    "protocol": "LED driver",
+    "confidence": "assumed",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c43",
+    "from": "btn-side",
+    "to": "pmic-main",
+    "kind": "signal",
+    "label": "Side button",
+    "medium": "Side button flex",
+    "protocol": "GPIO",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c44",
+    "from": "btn-vol-up",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Volume up",
+    "medium": "Volume and ring switch flex",
+    "protocol": "GPIO",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c45",
+    "from": "btn-vol-down",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Volume down",
+    "medium": "Volume and ring switch flex",
+    "protocol": "GPIO",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c46",
+    "from": "switch-ring",
+    "to": "soc",
+    "kind": "signal",
+    "label": "Ring / Silent",
+    "medium": "Volume and ring switch flex",
+    "protocol": "GPIO",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c47",
+    "from": "sim-tray",
+    "to": "sim-reader",
+    "kind": "mechanical",
+    "label": "SIM tray slides into its reader",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c48",
+    "from": "sim-reader",
+    "to": "modem",
+    "kind": "signal",
+    "label": "SIM",
+    "protocol": "ISO 7816",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c49",
+    "from": "screw-pentalobe",
+    "to": "frame",
+    "kind": "mechanical",
+    "label": "Bottom screws hold the display assembly",
+    "medium": "Pentalobe P2",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c50",
+    "from": "display",
+    "to": "frame",
+    "kind": "mechanical",
+    "label": "Display bonded and clipped into the frame",
+    "medium": "Perimeter adhesive and clips",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c51",
+    "from": "back-glass",
+    "to": "frame",
+    "kind": "mechanical",
+    "label": "Back glass bonded and clipped to the frame",
+    "medium": "Adhesive and clips",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c52",
+    "from": "screws-internal",
+    "to": "logic-board",
+    "kind": "mechanical",
+    "label": "Board and brackets screwed to the frame",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   },
+   {
+    "id": "c53",
+    "from": "battery-adhesive",
+    "to": "battery",
+    "kind": "mechanical",
+    "label": "Battery held by stretch-release strips",
+    "confidence": "inferred",
+    "evidence": "Follows from the published architecture of the iPhone 15; values are estimates."
+   }
+  ],
+  "controls": [
+   {
+    "partId": "btn-side",
+    "label": "Side button",
+    "effect": "power",
+    "action": "A press wakes the screen or puts the phone to sleep.",
+    "affects": [
+     "display"
+    ]
+   },
+   {
+    "partId": "btn-vol-up",
+    "label": "Volume up",
+    "effect": "level-up",
+    "action": "Raises the volume of the speakers.",
+    "affects": [
+     "speaker",
+     "earpiece"
+    ]
+   },
+   {
+    "partId": "btn-vol-down",
+    "label": "Volume down",
+    "effect": "level-down",
+    "action": "Lowers the volume of the speakers.",
+    "affects": [
+     "speaker",
+     "earpiece"
+    ]
+   },
+   {
+    "partId": "switch-ring",
+    "label": "Ring / Silent",
+    "effect": "toggle",
+    "action": "Switches between ringing aloud and silent with a tap from the Taptic Engine.",
+    "affects": [
+     "speaker",
+     "taptic"
+    ]
+   }
+  ],
+  "unknowns": [
+   "Which side of the phone the logic board and the battery are on, and the exact outline of the board: drawn from teardown photos, to be checked on a unit.",
+   "Exact part numbers of the power, audio, NFC, Wi-Fi and RF front-end chips: read the markings.",
+   "Suppliers of the display, storage and battery differ between units.",
+   "Flex cable routes are drawn approximately; the real ones fold and overlap more.",
+   "Costs are rough public estimates of the bill of materials, not quotes."
+  ],
+  "verifySteps": [
+   "Weigh the phone (171 g) and measure the outside (147.6 x 71.6 x 7.80 mm) to confirm the model.",
+   "Open it from the display side after warming the edge, and photograph the inside before touching anything: compare the layout with this model.",
+   "Read the markings of every chip on the logic board and replace the likely part numbers here.",
+   "Read the battery label for capacity, voltage and maker.",
+   "Measure the board outline and the position of each connector."
+  ],
+  "safety": [
+   "The lithium-ion battery can catch fire if bent or punctured: do not pry under it; pull the adhesive strips.",
+   "The display and back are glass: wear eye protection and tape cracked glass before opening.",
+   "Disconnect the battery flex first, before any other connector.",
+   "The Face ID parts are paired to the logic board: damaging their flex disables Face ID."
+  ],
+  "meta": {
+   "source": "reference",
+   "model": "Laid out by hand from Apple's published dimensions and public teardown reports",
+   "createdAt": "2026-12-09T11:30:00.000Z"
+  }
+ }
+}

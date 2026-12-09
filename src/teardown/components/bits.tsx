@@ -1,3 +1,7 @@
+import { useMemo } from 'react';
+
+// The site's display currency (INR or USD, the switch in the top bar). The Lab's data is in US dollars.
+import { useMoney } from '../../currency.jsx';
 import { CONFIDENCE_LABEL, type Confidence } from '../lib/types';
 
 /** Confidence is coded by shape, not colour: full, half or empty disc. */
@@ -16,6 +20,13 @@ export function Conf({ level, showLabel = false }: { level: Confidence; showLabe
 
 export function Swatch({ color }: { color: string }) {
   return <span className="swatch" style={{ background: color }} aria-hidden="true" />;
+}
+
+/** Money as the rest of the site shows it: in the currency picked in the top bar, from the Lab's US dollars.
+ *  Files written for others (the report, the BOM sheets) keep US dollars and say so. */
+export function useLabMoney(): { fmt: (usd?: number | null) => string; symbol: string; currency: string } {
+  const m = useMoney() as { fmt: (n: number) => string; symbol: string; currency: string };
+  return useMemo(() => ({ fmt: (n?: number | null) => (n == null || !Number.isFinite(n) ? '' : m.fmt(n)), symbol: m.symbol, currency: m.currency }), [m]);
 }
 
 export function usd(n?: number): string {

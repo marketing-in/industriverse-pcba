@@ -29,6 +29,10 @@ export type Shape = 'box' | 'cylinder' | 'shell';
 export type Axis = 'x' | 'y' | 'z';
 export type OpenFace = '+x' | '-x' | '+y' | '-y' | '+z' | '-z';
 
+/** How a surface takes the light, when the material note does not say it: cover and lens glass, polished or
+ *  satin metal, glossy or matte plastic, the amber film of a flex cable. */
+export type Finish = 'glass' | 'metal' | 'satin' | 'gloss' | 'matte' | 'flex';
+
 /** One solid of a part that is built from several. */
 export interface PartShape {
   shape: 'box' | 'cylinder';
@@ -37,6 +41,21 @@ export interface PartShape {
   /** Centre relative to the centre of the part. */
   offset: Vec3;
   color?: string;
+  /** Box only: corner radius in mm, seen along the thinnest side (a phone body, a camera plateau, a pill). */
+  round?: number;
+  finish?: Finish;
+}
+
+/** A flat flex cable: a ribbon that runs through these points (relative to the part centre), bending as it goes. */
+export interface FlexPath {
+  points: Vec3[];
+  /** Width of the ribbon in mm. */
+  width: number;
+  /** Thickness in mm (about 0.15 for a single-layer flex). */
+  thickness?: number;
+  /** The axis the flat of the ribbon faces where it lies flat (a flex lying on a board that faces Y: "y").
+   *  Left out, it is the axis the path moves along least. */
+  faceAxis?: Axis;
 }
 
 export interface Part {
@@ -73,6 +92,11 @@ export interface Part {
   color: string;
   /** The form of the part as several solids. When present it replaces the plain shape; size stays the bounding box. */
   shapes?: PartShape[];
+  /** Box or shell: corner radius in mm, seen along the thinnest side (for a shell, along its open side). */
+  round?: number;
+  finish?: Finish;
+  /** A flex cable drawn as a bent ribbon instead of its bounding box. */
+  flex?: FlexPath;
   /** Real copper pads from an uploaded board, on the board plane, relative to the part centre. */
   pads?: { x: number; y: number; w: number; h: number }[];
   /** A board read from a file: its drill hits, in board coordinates (mm from the lower-left corner). */
@@ -144,14 +168,15 @@ export interface Teardown {
   /** Firmware written for this design, when the user has asked for it. */
   firmware?: FirmwareBundle;
   meta: {
-    source: 'claude' | 'sample' | 'board';
+    /** reference: laid out by hand from published data (no AI), e.g. scripts/teardown-iphone15.mjs. */
+    source: 'claude' | 'sample' | 'board' | 'reference';
     model?: string;
     createdAt: string;
   };
 }
 
 export const CATEGORY_LABEL: Record<PartCategory, string> = {
-  enclosure: 'Enclosure and mouldings',
+  enclosure: 'Housing',
   pcb: 'Circuit boards',
   ic: 'Integrated circuits',
   passive: 'Passives',

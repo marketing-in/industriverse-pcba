@@ -1,5 +1,5 @@
 // Help and tours: every page has help, every tour is short and points at pages that exist, and the
-// four lines hold the pages they should (the factory floor is in Production, no price sources page).
+// three lines hold the pages they should (Teardown, Engineering, Supply; no Production, no price sources page).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,rmSync} from 'node:fs';
@@ -26,18 +26,18 @@ test('every page of every line, and Home, has help with what it is for and how t
  assert.deepEqual(Object.keys(PAGE_HELP).sort(),entries.map(e=>e.leaf).sort(),'no help for a page that does not exist');
 });
 
-test('the lines: Teardown comes first, Engineering is the board work, the factory floor is in Production, no price sources page',()=>{
+test('the lines: Teardown is the first step, Engineering holds the design and the boards, Supply the cost; no Production',()=>{
  const byLine=l=>helpEntries().filter(e=>e.line===l).map(e=>e.label);
- assert.deepEqual(brand.LINES.map(l=>l.id),['teardown','engineering','supply','production']);
- assert.deepEqual(byLine('teardown'),['Teardowns','Model','Design','Operate','Blocks','Board','Fit','Power','Params','BOM','Code','Make'],'Teardowns, then the views of the open teardown');
- assert.deepEqual(byLine('engineering'),['Board studio','Board types']);
- assert.deepEqual(byLine('supply'),['BOM tool','Saved lists','Part master','Inventory','Purchases','Vendors']);
- assert.deepEqual(byLine('production'),['Jobs','SMT line','Machines','Dispatch']);
+ assert.deepEqual(brand.LINES.map(l=>l.id),['teardown','engineering','supply']);
+ assert.deepEqual(byLine('teardown'),['Describe','Teardowns'],'describe and add pictures first, then the library');
+ assert.deepEqual(byLine('engineering'),['Model','Design','Operate','Blocks','Power','Params','Fit','Firmware','Board studio','Board types'],'the full design, then the boards in Board studio');
+ assert.deepEqual(byLine('supply'),['Making cost','Product BOM','BOM tool','Saved lists','Part master','Inventory','Purchases','Vendors'],'the making cost from the design first');
+ assert.equal(helpEntries().some(e=>/^(Jobs|SMT line|Machines|Dispatch)$/.test(e.label)),false,'Production is gone');
  assert.equal(helpEntries().some(e=>/price sources|integrations/i.test(e.label)),false);
 });
 
 test('tours: one for the whole flow and one per line, seven steps or fewer, each step on a real page with a target',()=>{
- assert.deepEqual(TOURS.map(t=>t.id),['flow','teardown','engineering','supply','production']);
+ assert.deepEqual(TOURS.map(t=>t.id),['flow','teardown','engineering','supply']);
  const pages=new Set(helpEntries().map(e=>e.leaf));
  for(const t of TOURS){
   assert.ok(t.steps.length>=3&&t.steps.length<=7,`${t.id} has 3 to 7 steps`);
@@ -54,8 +54,8 @@ test('tours: one for the whole flow and one per line, seven steps or fewer, each
 
 test('help search finds pages by task words and names the shortcuts',()=>{
  assert.deepEqual(searchHelp('gerber').map(e=>e.label).slice(0,2),['Board studio','BOM tool']);
- assert.ok(searchHelp('dispatch').some(e=>e.label==='Dispatch'));
- assert.ok(searchHelp('production stations').some(e=>e.label==='SMT line'),'line names are searchable');
+ assert.ok(searchHelp('pictures').some(e=>e.label==='Describe'),'the first step is found by what it takes');
+ assert.ok(searchHelp('supply cost').some(e=>e.label==='Making cost'),'line names are searchable');
  assert.equal(searchHelp('zzzz').length,0);
  assert.equal(searchHelp('').length,helpEntries().length);
  assert.ok(SHORTCUTS.some(([k])=>k==='?'));
@@ -74,18 +74,18 @@ test('finished and closed tours are kept per account',()=>{
   store.set(TOURS_KEY+':a@example.test','not json');assert.deepEqual(loadTourState(a),{});
  }finally{delete globalThis.localStorage}
 });
-test('links: moved pages keep their old addresses, the removed page opens Home',()=>{
+test('links: moved pages keep their old addresses, removed pages open Home',()=>{
  const {pageFromHash,hashOf,resolveLeaf,HOME}=brand;
- assert.equal(hashOf('SMT line'),'#/production/smt-line');assert.equal(hashOf('Machines'),'#/production/machines');
- assert.equal(pageFromHash('#/production/smt-line'),'SMT line');
- assert.equal(pageFromHash('#/engineering/smt-line'),'SMT line','an old Engineering link still opens the SMT line');
- assert.equal(pageFromHash('#/engineering/machines'),'Machines');
+ assert.equal(hashOf('Describe'),'#/teardown/describe');assert.equal(hashOf('Model'),'#/engineering/model');assert.equal(hashOf('Making cost'),'#/supply/making-cost');
+ assert.equal(hashOf('Product BOM'),'#/supply/product-bom');assert.equal(pageFromHash('#/engineering/bare-board'),'Board studio','the bare board view is Board studio now');
+ assert.equal(pageFromHash('#/teardown/model'),'Model','an old Teardown view link opens the view in Engineering');
+ assert.equal(pageFromHash('#/teardown/make'),'Making cost');assert.equal(pageFromHash('#/teardown/bom'),'Product BOM');
+ assert.equal(resolveLeaf('Teardown code'),'Firmware');assert.equal(resolveLeaf('Teardown board'),'Board studio');assert.equal(pageFromHash('#/teardown/board'),'Board studio');assert.equal(resolveLeaf('Teardown lab'),'Model');
+ assert.equal(pageFromHash('#/production/smt-line'),HOME,'Production is gone: its links open Home');assert.equal(pageFromHash('#/production'),HOME);
+ assert.equal(resolveLeaf('SMT line'),HOME);assert.equal(resolveLeaf('Jobs'),HOME);assert.equal(resolveLeaf('Dispatch'),HOME);
  assert.equal(pageFromHash('#/supply/price-sources',{supply:'Inventory'}),'Inventory','the removed page opens the line\'s last page');
  assert.equal(resolveLeaf('Integrations'),HOME);assert.equal(resolveLeaf('Price sources'),HOME);
- assert.equal(pageFromHash('#3D line'),'SMT line');
- assert.equal(hashOf('Teardowns'),'#/teardown/teardowns');assert.equal(hashOf('Teardown bom'),'#/teardown/bom');assert.equal(hashOf('Teardown model'),'#/teardown/model');
- assert.equal(pageFromHash('#/teardown/power'),'Teardown power');assert.equal(pageFromHash('#/teardown'),'Teardowns','a line address opens its first page');
- assert.equal(pageFromHash('#/teardown',{teardown:'Teardown fit'}),'Teardown fit','or the page last used on it');
- assert.equal(pageFromHash('#/teardown/lab',{teardown:'Teardown bom'}),'Teardown bom','the old Lab address opens the view last used');
- assert.equal(pageFromHash('#/engineering/board-studio'),'Board studio','Teardown\'s Board view does not take Board studio\'s address');
+ assert.equal(pageFromHash('#/teardown'),'Describe','a line address opens its first page');
+ assert.equal(pageFromHash('#/engineering',{engineering:'Fit'}),'Fit','or the page last used on it');
+ assert.equal(pageFromHash('#/engineering/board-studio'),'Board studio');
 });

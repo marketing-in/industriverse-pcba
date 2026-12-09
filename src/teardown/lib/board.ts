@@ -35,8 +35,10 @@ export interface BoardModel {
   height: number;
   thickness: number;
   normal: Axis;
-  /** Indices into a 3D vector: the board normal, then the two in-plane axes (x and y on the board). */
-  axes: { n: 0 | 1 | 2; u: 0 | 1 | 2; v: 0 | 1 | 2 };
+  /** Indices into a 3D vector: the board normal, then the two in-plane axes (x and y on the board). sv is the
+   *  direction of board y along v: −1 when (u, v, n) is left-handed, so the board seen from its top side is
+   *  never a mirror image. */
+  axes: { n: 0 | 1 | 2; u: 0 | 1 | 2; v: 0 | 1 | 2; sv: 1 | -1 };
   footprints: Footprint[];
   holes: Hole[];
   nets: Net[];
@@ -100,11 +102,13 @@ function padsFor(category: Part['category'], w: number, h: number, round: boolea
 export function boards(td: Teardown): BoardModel[] {
   return td.parts.filter((p) => p.category === 'pcb').map((board) => {
     const { n, u, v } = planeOf(board.size);
+    // Seen from the top side (+n), x runs along u; y runs along v when (u, v, n) is right-handed, else along −v.
+    const sv: 1 | -1 = (v - u + 3) % 3 === 1 ? 1 : -1;
     const width = board.size[u];
     const height = board.size[v];
     const toBoard = (c: Vec3) => ({
       x: round2(c[u] - board.position[u] + width / 2),
-      y: round2(c[v] - board.position[v] + height / 2),
+      y: round2(sv * (c[v] - board.position[v]) + height / 2),
     });
 
     const footprints: Footprint[] = [];
@@ -123,7 +127,7 @@ export function boards(td: Teardown): BoardModel[] {
           side: c[n] >= board.position[n] ? 'top' : 'bottom',
           ...toBoard(c),
           w, h, round,
-          pads: p.pads ?? (p.category === 'antenna' ? [] : padsFor(p.category, w, h, round)),
+          pads: p.pads ? (sv > 0 ? p.pads : p.pads.map((d) => ({ ...d, y: -d.y }))) : p.category === 'antenna' ? [] : padsFor(p.category, w, h, round),
         });
       });
     }
@@ -149,6 +153,6 @@ export function boards(td: Teardown): BoardModel[] {
       .filter((c) => c.kind !== 'mechanical' && onBoard.has(c.from) && onBoard.has(c.to))
       .map((c) => ({ id: c.id, label: c.label, kind: c.kind, from: c.from, to: c.to, values: connValues(c) }));
 
-    return { part: board, width: round2(width), height: round2(height), thickness: board.size[n], normal: AX[n], axes: { n, u, v }, footprints, holes, nets };
+    return { part: board, width: round2(width), height: round2(height), thickness: board.size[n], normal: AX[n], axes: { n, u, v, sv }, footprints, holes, nets };
   });
 }

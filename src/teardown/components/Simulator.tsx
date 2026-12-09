@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { createPortal } from 'react-dom';
 
 import { abilities, rest, type Motion } from '../lib/abilities';
+import DeviceScreen from './DeviceScreen';
 import { controls as findControls, live, outputs, press, START, type Control, type SimState } from '../lib/behaviour';
 import { fmtW } from '../lib/power';
 import { MODE_LABEL, SoundEngine, soundProfile, type SoundMode } from '../lib/sound';
@@ -114,6 +115,12 @@ export default function Simulator({ td, selectedId, onSelect, toolSlot }: Props)
   const [trip, setTrip] = useState({ metres: 0, speed: 0 });
   const stateRef = useRef(START);
   const canMove = Boolean(able.drive) || able.spinners.length > 0;
+  // A product used through a touchscreen gets its working screen; its torch lights the flash LED on the model.
+  const [torch, setTorch] = useState(false);
+  const [screenMount, setScreenMount] = useState<HTMLElement | null>(null);
+  // Sound that the user started (a phone's player, a camera's beeper): it does not start just because the power is on.
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => { setTorch(false); setPlaying(false); }, [td.product.name]);
   useEffect(() => { motion.current = rest(able.drive?.floorZ ?? NaN); setTrip({ metres: 0, speed: 0 }); }, [able]);
 
   // Drive loop: turns held keys into speed, speed into position and wheel rotation.
@@ -196,7 +203,13 @@ export default function Simulator({ td, selectedId, onSelect, toolSlot }: Props)
   stateRef.current = state;
 
   // The product is audible when it is on, the level is up and a sound-making part is running.
-  const audible = Boolean(profile && mode && state.on && state.level > 0 && profile.sources.some((p) => now.active.has(p.id)));
+  // A product made to play sound (a speaker, a radio, a sound machine) or one whose motor hums plays as soon as
+  // it is on. Any other product with a speaker (a phone, a camera with a beeper) is silent until something on it
+  // is told to play.
+  const madeForSound = /speaker|radio|soundbar|sound ?bar|boombox|audio|music|headphone|earbud|sound machine|white noise/i.test(`${td.product.name} ${td.product.category}`);
+  const autoSound = Boolean(profile) && !able.screen && (profile!.kind !== 'speaker' || madeForSound);
+  useEffect(() => { if (!state.on) setPlaying(false); }, [state.on]);
+  const audible = Boolean(profile && mode && state.on && state.level > 0 && (autoSound ? profile.sources.some((p) => now.active.has(p.id)) : playing));
   useEffect(() => {
     if (!engine.current && !audible) return;
     if (audible && !muted && mode) sound().play(mode, state.level);
@@ -243,6 +256,8 @@ export default function Simulator({ td, selectedId, onSelect, toolSlot }: Props)
   };
 
   const hasPower = ctrls.some((c) => c.effect === 'power');
+  const torchId = able.screen?.torch?.id;
+  const lit = useMemo(() => (torch && state.on && torchId ? new Set([...now.active, torchId]) : now.active), [now.active, torch, state.on, torchId]);
 
   return (
     <div className="design">
@@ -255,13 +270,33 @@ export default function Simulator({ td, selectedId, onSelect, toolSlot }: Props)
           onPick={onPick}
           kinds={WIRES}
           showValues={false}
-          xray
+          studioBoards
+          xray={!able.screen}
           resetSignal={0}
           keepView
-          activeIds={now.active}
+          screenFace={able.screen ? { partId: able.screen.part.id, width: able.screen.width, height: able.screen.height } : undefined}
+          onScreenMount={setScreenMount}
+          activeIds={lit}
           liveWires={now.wires}
           motion={canMove ? motion : undefined}
         />
+        {able.screen && screenMount && createPortal(
+          <DeviceScreen
+            td={td}
+            screen={able.screen}
+            on={state.on}
+            level={state.level}
+            drawW={state.on ? now.drawW : 0}
+            torch={torch && state.on}
+            playing={playing && state.on}
+            canPlay={Boolean(profile && mode)}
+            onPower={(v) => { setState((st) => ({ ...st, on: v })); if (!muted) sound().chime(v); }}
+            onLevel={(v) => setState((st) => ({ ...st, level: v }))}
+            onTorch={setTorch}
+            onPlay={setPlaying}
+          />,
+          screenMount,
+        )}
         <div className="design-bar">
           <span className={`tag ${state.on ? 'tag-inside' : ''}`}>{state.on ? 'Running' : 'Off'}</span>
           <span className="td-num">{state.on ? `${fmtW(now.drawW)} drawn` : '0 W'}</span>
@@ -322,13 +357,14 @@ export default function Simulator({ td, selectedId, onSelect, toolSlot }: Props)
           </section>
         )}
 
-        {able.cameras.length > 0 && <CameraView on={state.on} name={able.cameras[0].refDes ?? able.cameras[0].name} />}
+        {/* A product with its own screen shows its camera in its Camera app, not as a panel that is always on. */}
+        {able.cameras.length > 0 && !able.screen && <CameraView on={state.on} name={able.cameras[0].refDes ?? able.cameras[0].name} />}
 
         {profile && mode && (
           <section className={`now-playing${audible && !muted ? ' is-live' : ''}`} aria-label="Sound">
             <div className="now-head">
               <h3>{profile.kind === 'sound-machine' ? 'Sound machine' : profile.kind === 'buzzer' ? 'Buzzer' : profile.kind === 'motor' ? 'Motor' : 'Speaker'}</h3>
-              <span className="td-num">{!state.on ? 'off' : muted ? 'td-muted' : state.level === 0 ? 'volume 0' : `playing · ${MODE_LABEL[mode].toLowerCase()}`}</span>
+              <span className="td-num">{!state.on ? 'off' : muted ? 'muted' : state.level === 0 ? 'volume 0' : audible ? `playing · ${MODE_LABEL[mode].toLowerCase()}` : 'silent'}</span>
             </div>
             <div className="meter" ref={meter} aria-hidden="true">
               {Array.from({ length: 16 }, (_, i) => <span key={i} />)}
@@ -347,7 +383,10 @@ export default function Simulator({ td, selectedId, onSelect, toolSlot }: Props)
               <button type="button" className="btn" onClick={() => setState((x) => ({ ...x, level: Math.max(0, Math.round((x.level - 0.1) * 10) / 10) }))} aria-label="Volume down">−</button>
               <button type="button" className="btn" onClick={() => setState((x) => ({ ...x, level: Math.min(1, Math.round((x.level + 0.1) * 10) / 10) }))} aria-label="Volume up">+</button>
             </div>
-            <p className="hint">{state.on ? 'Or use the product’s own buttons below.' : 'Switch it on to hear it.'}</p>
+            {!autoSound && (
+              <button type="button" className="btn" disabled={!state.on} aria-pressed={playing} onClick={() => setPlaying((v) => !v)}>{playing ? 'Stop the sound' : 'Play a sound'}</button>
+            )}
+            <p className="hint">{!state.on ? 'Switch it on to hear it.' : autoSound ? 'Or use the product’s own buttons below.' : able.screen ? 'It is silent until something plays: here, or in the Sound app on its screen.' : 'It is silent until it is told to play.'}</p>
           </section>
         )}
 

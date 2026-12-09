@@ -4,6 +4,7 @@ import { tally, type Brief, type Check, type ImportedBoard } from '../lib/valida
 import type { Teardown } from '../lib/types';
 import { Checks } from './Make';
 import type { TabId } from './Guide';
+import { useLabMoney } from './bits';
 import Intake from './Intake';
 
 export type Phase = 'briefing' | 'plan' | 'designing' | 'ready' | 'error';
@@ -81,6 +82,7 @@ function DesignProgress({ since }: { since: number }) {
 }
 
 export default function Agent({ project, td, checks, busy, canAnalyse, onAnswer, onBuild, onRefine, onOpen, onRetry }: Props) {
+  const money = useLabMoney();
   const end = useRef<HTMLDivElement>(null);
   const phase = project?.phase;
   const turns = project?.turns.length ?? 0;
@@ -123,7 +125,7 @@ export default function Agent({ project, td, checks, busy, canAnalyse, onAnswer,
               <>
                 <p className="msg-meta">A few choices. I picked one for each. Change any you like.</p>
                 {b.questions.map((q) => (
-                  <fieldset key={q.id} className="question" disabled={phase !== 'plan'}>
+                  <fieldset key={q.id} className="question" disabled={phase !== 'plan' && phase !== 'error'}>
                     <legend>{q.question}</legend>
                     <div className="kinds">
                       {q.options.map((o) => (
@@ -141,10 +143,10 @@ export default function Agent({ project, td, checks, busy, canAnalyse, onAnswer,
               <>
                 <p>
                   The plan has {b.requirements.length} requirements and {b.blocks.length} blocks
-                  {b.costLowUsd != null && b.costHighUsd != null ? `, about $${Math.round(b.costLowUsd)} to $${Math.round(b.costHighUsd)} in parts` : ''}. It is on the right.
+                  {b.costLowUsd != null && b.costHighUsd != null ? `, about ${money.fmt(b.costLowUsd)} to ${money.fmt(b.costHighUsd)} in parts` : ''}. It is on the right.
                 </p>
-                {phase === 'plan' && (
-                  <button type="button" className="btn btn-primary" onClick={onBuild} disabled={!canAnalyse}>Build the design</button>
+                {(phase === 'plan' || phase === 'error') && (
+                  <button type="button" className="btn btn-primary" onClick={onBuild} disabled={!canAnalyse}>{phase === 'error' ? 'Build it again' : 'Build the design'}</button>
                 )}
               </>
             ) : (
@@ -215,7 +217,7 @@ export default function Agent({ project, td, checks, busy, canAnalyse, onAnswer,
             <p>
               <strong>{project ? 'The design is ready.' : td.product.name}</strong>{' '}
               {td.parts.length} part lines, {td.connections.length} connections
-              {td.parts.some((p) => p.estCostUsd != null) ? `, about $${td.parts.reduce((s, p) => s + (p.estCostUsd ?? 0) * p.qty, 0).toFixed(2)} in materials` : ''}.
+              {td.parts.some((p) => p.estCostUsd != null) ? `, about ${money.fmt(td.parts.reduce((s, p) => s + (p.estCostUsd ?? 0) * p.qty, 0))} in materials` : ''}.
             </p>
             <p>
               <strong>Checked:</strong> {t.pass} of {t.scored} pass{problems.length ? `, ${problems.length} to look at.` : '.'}

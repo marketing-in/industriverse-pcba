@@ -7,6 +7,7 @@ test('each package family gets its own 3D model',()=>{
  const k=raw=>modelKind(makePart(raw));
  assert.equal(k({ref:'U1',package:'LQFP-100'}),'ic');assert.equal(k({ref:'U2',package:'DIP-28'}),'dip');assert.equal(k({ref:'U3',package:'SOT-223'}),'sot223');
  assert.equal(k({ref:'J1',package:'USB-C'}),'usb');assert.equal(k({ref:'J2',package:'Header 1x8, 2.54 mm pitch'}),'header');assert.equal(k({ref:'J3',package:'DC barrel jack'}),'jack');
+ assert.equal(k({ref:'J4',package:'TeardownLab:J4',value:'Board-to-board flex connectors (display, battery)'}),'smdconn','a flex connector is a low surface-mount body, no pins through the board');assert.equal(k({ref:'J5',package:'FPC 0.5 mm 24-pin SMD'}),'smdconn');assert.equal(k({ref:'J6',package:'Header 1x8, SMD'}),'header','a header stays a header');
  assert.equal(k({ref:'C5',package:'Radial, 2.5 mm lead pitch',leads:'tht'}),'electrolytic');assert.equal(k({ref:'C1',package:'0603'}),'passive');
  assert.equal(k({ref:'Y1',package:'HC-49'}),'can');assert.equal(k({ref:'Y2',package:'3225'}),'smdcrystal');
  assert.equal(k({ref:'Q1',package:'TO-220'}),'to220');assert.equal(k({ref:'Q2',package:'TO-92'}),'to92');assert.equal(k({ref:'Q3',package:'SOT-23'}),'sot');

@@ -23,8 +23,10 @@ const CAMERAS={overview:[10,13,12],top:[0,19,.6],side:[15,4.5,7],assembly:[8,15,
 // What each camera is called on screen ('overview' is only the key).
 const VIEW_NAMES={overview:'Angled',top:'Top',side:'Side',assembly:'Assembly'};
 const THICK=.18;
-// Builds every mesh of a board into `group`. Returns the pickable component meshes.
-function buildBoard(group,board,parts,s,models={}){
+// Builds every mesh of a board into `group`. Returns the pickable component meshes. Also used by the Teardown
+// Lab's 3D model (src/teardown/components/Viewer3D.tsx), so a product's boards look as they do here.
+export const BOARD_THICK=.18;
+export function buildBoard(group,board,parts,s,models={}){
  const clickable=[];const mat=(color,metalness=.1,roughness=.6)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
  // A board imported as a 3D model (.glb): the model itself is added once it has loaded (see the effect);
  // here each component it names gets an invisible box at its place, so hover and click still work.
@@ -44,7 +46,9 @@ function buildBoard(group,board,parts,s,models={}){
   }
   return new THREE.BoxGeometry(W,depth,H);
  };
- const slabMat=mat(0x216658,.1,.6);let slab;
+ // The solder mask is green unless the board says otherwise (board.maskColor, e.g. a phone's black logic board).
+ const maskHex=(k,fallback)=>board.maskColor?new THREE.Color(board.maskColor).multiplyScalar(k).getHex():fallback;
+ const slabMat=mat(maskHex(1,0x216658),.1,.6);let slab;
  if(board.surface?.top&&board.outline){
   // Gerber boards: the fabrication layers (mask, copper finish, legend, holes) rendered onto each face.
   const shape=new THREE.Shape(board.outline.map(([x,y])=>new THREE.Vector2(x*s,-y*s)));
@@ -58,11 +62,11 @@ function buildBoard(group,board,parts,s,models={}){
   // Picture blueprints: the page itself is the board surface, cropped to the detected board area.
   const tex=new THREE.TextureLoader().load(board.image.dataUrl);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
   const crop=board.imageCrop&&board.imageCrop.w>0?board.imageCrop:{x:0,y:0,w:1,h:1};tex.offset.set(crop.x,1-crop.y-crop.h);tex.repeat.set(crop.w,crop.h);
-  const top=new THREE.MeshStandardMaterial({map:tex,roughness:.75,metalness:.05});const side=mat(0x1d4f45,.1,.6);
+  const top=new THREE.MeshStandardMaterial({map:tex,roughness:.75,metalness:.05});const side=mat(maskHex(.85,0x1d4f45),.1,.6);
   slab=new THREE.Mesh(slabGeometry(THICK),[side,side,top,mat(0xbbaa64,.5,.5),side,side]);
  }else slab=new THREE.Mesh(slabGeometry(THICK),slabMat);
  slab.castShadow=slab.receiveShadow=true;slab.userData.layer='core';slab.userData.isCore=true;group.add(slab);
- if(!board.surface){const mask=new THREE.Mesh(slabGeometry(.04),mat(0x1a5c45,.1,.55));mask.position.y=-THICK/2+.01;mask.userData.layer='mask-bottom';group.add(mask)}
+ if(!board.surface){const mask=new THREE.Mesh(slabGeometry(.04),mat(maskHex(.9,0x1a5c45),.1,.55));mask.position.y=-THICK/2+.01;mask.userData.layer='mask-bottom';group.add(mask)}
  {const edges=new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry,20),new THREE.LineBasicMaterial({color:0x163d36,transparent:true,opacity:.6}));edges.userData.layer='core';group.add(edges)}
  const decorStart=group.children.length;
  if(board.decor){

@@ -21,3 +21,6 @@ deliverables/*.mkv
 
 # The Teardown Lab's rea tool (npm run setup:rea) keeps its own Node and packages here
 tools/rea/node_modules
+
+# macOS folder metadata
+.DS_Store

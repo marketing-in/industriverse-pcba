@@ -1,9 +1,8 @@
 import React,{useState} from 'react';
 import {GitCompare} from 'lucide-react';
-import {FolderOpen,Copy,Trash2,Factory} from 'lucide-react';
+import {FolderOpen,Copy,Trash2} from 'lucide-react';
 import {loadLists,removeList,duplicateList,openList,setListStatus,LIST_STATUSES,revLetter,revisionsOf,compareRevisions} from './savedLists.js';
 import {useMoney} from './currency.jsx';
-import {stageInfo} from './production.js';
 
 const when=iso=>iso?new Date(iso).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
 // Badge tones (DESIGN.md "Status"): Draft neutral, Quoted line, Ordered green, Archived neutral.
@@ -27,8 +26,8 @@ function Compare({list,money}){
 
 // Saved lists: BOMs saved from the BOM tool's quotation step, with everything they held (bare PCB from
 // the Gerber, components, analysis, shipping, pricing). Open puts one back in the BOM tool exactly
-// as it was; an ordered list shows the production job it became.
-export default function SavedLists({jobs=[],notify=()=>{},onOpen=()=>{},onOpenJob=()=>{},openList:openFn=openList}){
+// as it was.
+export default function SavedLists({notify=()=>{},onOpen=()=>{},openList:openFn=openList}){
  const money=useMoney();
  const [lists,setLists]=useState(loadLists),[filter,setFilter]=useState('all'),[cmp,setCmp]=useState(null);
  const shown=lists.filter(l=>filter==='all'||l.status===filter);
@@ -38,9 +37,9 @@ export default function SavedLists({jobs=[],notify=()=>{},onOpen=()=>{},onOpenJo
   {lists.length===0?<section className="panel"><div className="empty"><p>No saved lists yet. A list is saved from the Quotation step of the BOM tool.</p><button className="button primary" onClick={onOpen}>Open BOM tool</button></div></section>
   :<section className="panel" aria-label="Saved lists"><div className="table-scroll"><table className="saved-table">
    <thead><tr><th>List</th><th>Customer</th><th className="numeric">Boards</th><th className="numeric">Lines</th><th>Bare PCB</th><th className="numeric">Customer total</th><th>Status</th><th>Saved</th><th/></tr></thead>
-   <tbody>{shown.map(l=>{const job=l.jobId?jobs.find(j=>j.id===l.jobId):null,info=job?stageInfo(job):null,stage=info?.stages[info.current];
+   <tbody>{shown.map(l=>{
     return <React.Fragment key={l.id}><tr>
-     <td><strong>{l.name}</strong><small className="muted"> Rev {revLetter(l.revision)}{l.history?.length?` · ${l.history.length+1} revisions`:''}</small>{job&&<button className="text-button job-link handoff" onClick={()=>onOpenJob(job)}><Factory size={16}/>{job.finished?'Finished':stage?stage.name:'In production'} · {job.board}</button>}</td>
+     <td><strong>{l.name}</strong><small className="muted"> Rev {revLetter(l.revision)}{l.history?.length?` · ${l.history.length+1} revisions`:''}</small></td>
      <td>{l.customer||<em className="na">{NA}</em>}</td><td className="numeric">{Number(l.boards||0).toLocaleString('en-IN')}</td><td className="numeric">{l.lines}</td>
      <td>{l.pcb?'Included':<em className="na">Price not entered</em>}</td>
      <td className="numeric">{l.total==null?<em className="na">Not priced</em>:money.fmt(l.total)}</td>

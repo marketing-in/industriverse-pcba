@@ -1,5 +1,5 @@
 import { ImagePlus, X } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
 const MAX_IMAGES = 6;
 const MAX_EDGE = 1600;
@@ -23,9 +23,13 @@ interface Props {
   onSubmit: (text: string, images: string[]) => void;
   /** Wording for a different use of the same form. */
   labels?: { field?: string; placeholder?: string; submit?: string; busy?: string; hint?: string | null };
+  /** Why the agent is off, shown above the buttons while it is (no key, no access code, no server). */
+  offReason?: ReactNode;
+  /** Pressed while the agent is off: ask the server again. */
+  onAgentOff?: () => void;
 }
 
-export default function Intake({ variant, busy, canAnalyse, onSubmit, labels }: Props) {
+export default function Intake({ variant, busy, canAnalyse, onSubmit, labels, offReason, onAgentOff }: Props) {
   const [text, setText] = useState('');
   const [images, setImages] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -67,13 +71,25 @@ export default function Intake({ variant, busy, canAnalyse, onSubmit, labels }: 
   }, [start, addFiles]);
 
   const ready = canAnalyse && !busy && (text.trim().length > 0 || images.length > 0);
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  const offRef = useRef<HTMLParagraphElement>(null);
 
   return (
     <form
       className={`intake intake-${variant}${dragging ? ' is-dragging' : ''}`}
       onSubmit={(ev) => {
         ev.preventDefault();
-        if (!ready) return;
+        if (!ready) {
+          // The button always answers: an empty box asks for the idea; an agent that is off asks the server again
+          // and points at why it is off, just above the buttons.
+          if (!canAnalyse && !busy) {
+            onAgentOff?.();
+            const off = offRef.current;
+            if (off) { off.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); off.classList.remove('is-flash'); void off.offsetWidth; off.classList.add('is-flash'); }
+          } else if (!busy) { setNote(start ? 'Write the idea first (a sentence is enough), or add a photo.' : 'Write something first, or add a photo.'); textRef.current?.focus(); }
+          return;
+        }
+        setNote('');
         onSubmit(text.trim(), images);
         if (!start) {
           setText('');
@@ -92,10 +108,11 @@ export default function Intake({ variant, busy, canAnalyse, onSubmit, labels }: 
         {labels?.field ?? (start ? 'Describe the product' : 'Add what you know')}
       </label>
       <textarea
+        ref={textRef}
         id={`intake-text-${variant}`}
         rows={start ? 4 : 3}
         value={text}
-        onChange={(ev) => setText(ev.target.value)}
+        onChange={(ev) => { setText(ev.target.value); if (note && ev.target.value.trim()) setNote(''); }}
         placeholder={
           labels?.placeholder ?? (start
             ? 'For example: a 20 W USB-C wall charger, white, about 45 × 40 × 28 mm, folding plug.'
@@ -129,6 +146,7 @@ export default function Intake({ variant, busy, canAnalyse, onSubmit, labels }: 
         </ul>
       )}
 
+      {!canAnalyse && offReason && <p className="callout intake-off" id={`intake-off-${variant}`} role="status" ref={offRef}>{offReason}</p>}
       <div className="intake-actions">
         <input
           ref={fileRef}
@@ -145,7 +163,7 @@ export default function Intake({ variant, busy, canAnalyse, onSubmit, labels }: 
           <ImagePlus size={15} />
           {start ? 'Add photos' : 'Photos'}
         </button>
-        <button type="submit" className="btn btn-primary" disabled={!ready}>
+        <button type="submit" className="btn btn-primary" disabled={busy} aria-disabled={!canAnalyse || undefined} aria-describedby={!canAnalyse && offReason ? `intake-off-${variant}` : undefined}>
           {busy ? (labels?.busy ?? 'Analysing…') : (labels?.submit ?? (start ? 'Take it apart' : 'Update teardown'))}
         </button>
       </div>

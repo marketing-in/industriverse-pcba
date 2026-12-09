@@ -1,6 +1,12 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { CSS3DObject, CSS3DRenderer } from 'three/examples/jsm/renderers/CSS3DRenderer.js';
+// Board studio's own board builder and KiCad reader (src/Board.jsx, src/blueprint.js): the product's circuit
+// boards are drawn exactly as Board studio draws them.
+import { buildBoard } from '../../Board.jsx';
+import { parseBlueprint } from '../../blueprint.js';
+import { boardFiles } from '../lib/handoff';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
@@ -10,7 +16,9 @@ import { routeBoard } from '../lib/route';
 
 import { add, instances, partPrims, scale, sceneRadius } from '../lib/geometry';
 import { connPower, connValues } from '../lib/power';
-import type { Connection, ConnectionKind, Part, Teardown, Vec3 } from '../lib/types';
+import type { Connection, ConnectionKind, Finish, Part, Teardown, Vec3 } from '../lib/types';
+import { CATEGORY_LABEL } from '../lib/types';
+import { useLabMoney } from './bits';
 
 export const KIND_COLOR: Record<ConnectionKind, string> = {
   power: '#c4421c',
@@ -145,10 +153,10 @@ export function boardFace(b: BoardModel, side: 'top' | 'bottom'): THREE.Group | 
   }
 
   // Quads just above the board face, in the board's own axes, one per layer.
-  const { n, u, v } = b.axes;
+  const { n, u, v, sv } = b.axes;
   const sign = side === 'top' ? 1 : -1;
   const quadGeo = (lift: number) => {
-    const corner = (cu: number, cv: number) => { const p = [0, 0, 0]; p[u] = cu * b.width / 2; p[v] = cv * b.height / 2; p[n] = sign * (b.thickness / 2 + lift); return p; };
+    const corner = (cu: number, cv: number) => { const p = [0, 0, 0]; p[u] = cu * b.width / 2; p[v] = sv * cv * b.height / 2; p[n] = sign * (b.thickness / 2 + lift); return p; };
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)].flat(), 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
@@ -202,6 +210,11 @@ interface Props {
   onPick?: (id: string, index: number) => void;
   /** Keep the camera where it is when the teardown is edited. */
   keepView?: boolean;
+  /** Simulator: a live screen drawn on the product itself. The glass of this part (its outward face, `width` by
+   *  `height` mm) carries a DOM element that follows the model as it turns; `onScreenMount` hands that element
+   *  over so the caller can render the working screen into it (and null when it goes away). */
+  screenFace?: { partId: string; width: number; height: number };
+  onScreenMount?: (el: HTMLElement | null) => void;
   /** Simulator: where the product has driven to and how its wheels and fans stand. Read every frame. */
   motion?: { current: Motion };
   /** Live build: one cursor per agent, moving over the place it is working on. */
@@ -210,6 +223,10 @@ interface Props {
   onMovePart?: (id: string, delta: Vec3) => void;
   /** Board view: which board layers show and how far apart they are pulled. */
   layers?: LayerView;
+  /** Draw the connections as 3D wires with flowing dots and value labels. Off by default. */
+  wires?: boolean;
+  /** Draw each circuit board, with its components, the way Board studio draws it. */
+  studioBoards?: boolean;
 }
 
 export interface AgentCursor {
@@ -234,6 +251,8 @@ interface PartObj {
   /** Extra materials for solids with their own colour. They follow the main one. */
   tints: THREE.MeshPhysicalMaterial[];
   edges: THREE.LineBasicMaterial;
+  /** On a Board studio board: the materials of Board studio's body for this part, lit with it. */
+  studio?: THREE.MeshStandardMaterial[];
 }
 
 interface WireObj {
@@ -255,6 +274,8 @@ interface Stage {
   root: THREE.Group;
   parts: Map<string, PartObj>;
   wires: WireObj[];
+  /** Board studio's boards stand in for the Lab's own boards (the Lab's layer view does not apply). */
+  studio: boolean;
   userMoved: boolean;
   partLabel: HTMLDivElement;
   hoverLabel: HTMLDivElement;
@@ -272,25 +293,166 @@ interface Stage {
   restyle: () => void;
 }
 
+/** A rounded rectangle outline, centred. */
+function roundRect(w: number, h: number, r: number): THREE.Shape {
+  const rr = Math.max(0.01, Math.min(r, w / 2 - 0.005, h / 2 - 0.005));
+  const s = new THREE.Shape();
+  s.moveTo(-w / 2 + rr, -h / 2);
+  s.lineTo(w / 2 - rr, -h / 2);
+  s.absarc(w / 2 - rr, -h / 2 + rr, rr, -Math.PI / 2, 0, false);
+  s.lineTo(w / 2, h / 2 - rr);
+  s.absarc(w / 2 - rr, h / 2 - rr, rr, 0, Math.PI / 2, false);
+  s.lineTo(-w / 2 + rr, h / 2);
+  s.absarc(-w / 2 + rr, h / 2 - rr, rr, Math.PI / 2, Math.PI, false);
+  s.lineTo(-w / 2, -h / 2 + rr);
+  s.absarc(-w / 2 + rr, -h / 2 + rr, rr, Math.PI, Math.PI * 1.5, false);
+  return s;
+}
+/** Turn a solid extruded along +z so that its extrusion runs along the given axis. */
+function alongAxis(g: THREE.BufferGeometry, thin: number): THREE.BufferGeometry {
+  if (thin === 1) g.rotateX(-Math.PI / 2);
+  else if (thin === 0) g.rotateY(Math.PI / 2);
+  return g;
+}
+/** The two in-plane sizes of a plate whose thin side is `thin`, as the extrusion sees them. */
+const plateSides = (size: Vec3, thin: number): [number, number] => (thin === 2 ? [size[0], size[1]] : thin === 1 ? [size[0], size[2]] : [size[2], size[1]]);
+
+/** A plate with rounded corners (a phone body, a battery, a camera plateau, a pill), its edges eased. */
+function roundedPlate(size: Vec3, r: number, thinAxis?: number): THREE.BufferGeometry {
+  const thin = thinAxis ?? size.indexOf(Math.min(...size));
+  const [w, h] = plateSides(size, thin), t = size[thin];
+  const rr = Math.min(r, w / 2 - 0.01, h / 2 - 0.01);
+  const bevel = Math.max(0, Math.min(0.4, t * 0.24, rr * 0.5));
+  const depth = Math.max(0.01, t - 2 * bevel);
+  const g = new THREE.ExtrudeGeometry(roundRect(w - 2 * bevel, h - 2 * bevel, rr - bevel), { depth, bevelEnabled: bevel > 0.02, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 12 });
+  g.translate(0, 0, -depth / 2);
+  return alongAxis(g, thin);
+}
+
+/** A housing tub with rounded corners: a rounded floor and a rounded wall ring, open on one side. */
+function roundedTub(part: Part): THREE.BufferGeometry[] {
+  const open = part.open ?? '+z';
+  const ai = AXES.indexOf(open[1] as 'x' | 'y' | 'z');
+  const sign = open[0] === '+' ? 1 : -1;
+  const [w, h] = plateSides(part.size, ai), deep = part.size[ai];
+  const wall = Math.max(0.4, Math.min(part.wall ?? 2, Math.min(w, h) / 3, deep * 0.8));
+  const r = Math.min(part.round ?? 0, w / 2 - 0.01, h / 2 - 0.01);
+  const shift = (g: THREE.BufferGeometry, d: number) => { const v: Vec3 = [0, 0, 0]; v[ai] = d; return g.translate(v[0], v[1], v[2]); };
+  const floorSize: Vec3 = [...part.size];
+  floorSize[ai] = wall;
+  const floor = shift(roundedPlate(floorSize, r, ai), -sign * (deep / 2 - wall / 2));
+  const ringShape = roundRect(w, h, r);
+  ringShape.holes.push(roundRect(w - 2 * wall, h - 2 * wall, Math.max(0.05, r - wall)));
+  const len = Math.max(0.01, deep - wall);
+  const ring = new THREE.ExtrudeGeometry(ringShape, { depth: len, bevelEnabled: false, curveSegments: 12 });
+  ring.translate(0, 0, -len / 2);
+  return [floor, shift(alongAxis(ring, ai), (sign * wall) / 2)];
+}
+
+/** A flex cable: a thin flat ribbon swept through the points, bending smoothly as a real flex does. */
+function ribbon(flex: NonNullable<Part['flex']>): THREE.BufferGeometry {
+  const pts = flex.points.map((q) => new THREE.Vector3(q[0], q[1], q[2]));
+  const width = Math.max(0.2, flex.width), thick = Math.max(0.08, flex.thickness ?? 0.15);
+  // The ribbon lies flat facing one axis: the given one, else the axis the path moves along least. Its width
+  // runs across the path in that plane, so it turns corners flat and steps up or down like a real flex.
+  let fi = flex.faceAxis ? AXES.indexOf(flex.faceAxis) : -1;
+  if (fi < 0) {
+    const ext = [0, 1, 2].map((i) => Math.max(...pts.map((q) => q.getComponent(i))) - Math.min(...pts.map((q) => q.getComponent(i))));
+    fi = [1, 0, 2].reduce((best, i) => (ext[i] < ext[best] - 1e-6 ? i : best), 1);
+  }
+  const face = new THREE.Vector3(fi === 0 ? 1 : 0, fi === 1 ? 1 : 0, fi === 2 ? 1 : 0);
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.18);
+  const n = Math.max(2, (pts.length - 1) * 10);
+  const pos: number[] = [];
+  let lastW = new THREE.Vector3(fi === 0 ? 0 : 1, 0, fi === 0 ? 1 : 0);
+  const ring = (t: number) => {
+    const c = curve.getPoint(t), T = curve.getTangent(t);
+    const W = new THREE.Vector3().crossVectors(face, T);
+    if (W.lengthSq() < 1e-4) W.copy(lastW); else { W.normalize(); if (W.dot(lastW) < 0) W.negate(); lastW = W.clone(); }
+    const N = new THREE.Vector3().crossVectors(T, W).normalize();
+    const a = W.clone().multiplyScalar(width / 2), b = N.multiplyScalar(thick / 2);
+    return [c.clone().add(a).add(b), c.clone().sub(a).add(b), c.clone().sub(a).sub(b), c.clone().add(a).sub(b)];
+  };
+  const quad = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3) => { for (const v of [a, b, c, a, c, d]) pos.push(v.x, v.y, v.z); };
+  let prev = ring(0);
+  quad(prev[3], prev[2], prev[1], prev[0]);
+  for (let i = 1; i <= n; i++) {
+    const cur = ring(i / n);
+    for (let k = 0; k < 4; k++) quad(prev[k], cur[k], cur[(k + 1) % 4], prev[(k + 1) % 4]);
+    prev = cur;
+  }
+  quad(prev[0], prev[1], prev[2], prev[3]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
 function primGeometry(part: Part): THREE.BufferGeometry[] {
+  if (part.flex && part.flex.points.length >= 2) {
+    const g = ribbon(part.flex);
+    g.userData.finish = part.finish ?? 'flex';
+    g.userData.doubleSide = true;
+    return [g];
+  }
+  const hr = housingRound(part);
+  if (part.shape === 'shell' && hr > 0.2 && !(part.shapes && part.shapes.length >= 2)) return roundedTub({ ...part, round: hr });
   return partPrims(part).map((prim) => {
     const tint = prim.color;
     let g: THREE.BufferGeometry;
-    if (prim.kind === 'box') {
+    const plain = !(part.shapes && part.shapes.length >= 2);
+    const pr = prim.kind === 'box' ? ((prim.round ?? 0) > 0.2 ? (prim.round as number) : plain && part.shape === 'box' ? hr : 0) : 0;
+    if (prim.kind === 'box' && pr > 0.2) {
+      g = roundedPlate(prim.size, pr);
+    } else if (prim.kind === 'box') {
       // Real parts have eased edges. A small radius is enough to catch the light.
       const r = Math.min(0.9, Math.min(...prim.size) * 0.16);
       g = r > 0.04 && part.category !== 'pcb'
         ? new RoundedBoxGeometry(prim.size[0], prim.size[1], prim.size[2], 2, r)
         : new THREE.BoxGeometry(prim.size[0], prim.size[1], prim.size[2]);
     } else {
-      g = new THREE.CylinderGeometry(prim.radius, prim.radius, prim.length, 40);
+      g = new THREE.CylinderGeometry(prim.radius, prim.radius, prim.length, 48);
       if (prim.axis === 'x') g.rotateZ(-Math.PI / 2);
       if (prim.axis === 'z') g.rotateX(Math.PI / 2);
     }
     g.translate(prim.center[0], prim.center[1], prim.center[2]);
     g.userData.tint = tint;
+    g.userData.finish = prim.finish;
     return g;
   });
+}
+
+/** The finish to draw when the data names none: from the material note, the part's name, or what kind of part it is. */
+function finishOf(part: Part): Finish | undefined {
+  if (part.finish) return part.finish;
+  const t = `${part.material ?? ''} ${part.name}`.toLowerCase();
+  if (part.flex || /\b(flex|fpc|ffc)\b/.test(t)) return 'flex';
+  if (/glass|sapphire|\blens\b|acrylic window/.test(t) || part.category === 'display') return 'glass';
+  if (/anodi[sz]ed|brushed|bead.?blast|satin/.test(t)) return 'satin';
+  if (/polished|chrome|mirror|stainless/.test(t)) return 'metal';
+  return undefined;
+}
+/** The corner radius to draw for a housing part the data left square: real mouldings and covers have eased corners. */
+function housingRound(part: Part): number {
+  if (part.category !== 'enclosure' || (part.round ?? 0) > 0) return part.round ?? 0;
+  const thin = part.shape === 'shell' ? AXES.indexOf((part.open ?? '+z')[1] as 'x' | 'y' | 'z') : part.size.indexOf(Math.min(...part.size));
+  const [w, h] = plateSides(part.size, thin);
+  const small = Math.min(w, h);
+  return small >= 12 ? Math.max(1.2, Math.min(5, small * 0.07)) : 0;
+}
+
+/** A finish named in the data: how glass, polished and satin metal, glossy and matte plastic and flex film take the light. */
+function applyFinish(m: THREE.MeshPhysicalMaterial, finish?: Finish): THREE.MeshPhysicalMaterial {
+  switch (finish) {
+    case 'glass': m.metalness = 0; m.roughness = 0.05; m.clearcoat = 1; m.clearcoatRoughness = 0.02; m.envMapIntensity = 1.5; break;
+    case 'metal': m.metalness = 1; m.roughness = 0.2; m.clearcoat = 0; m.envMapIntensity = 1.3; break;
+    case 'satin': m.metalness = 0.55; m.roughness = 0.46; m.clearcoat = 0; break;
+    case 'gloss': m.metalness = 0; m.roughness = 0.16; m.clearcoat = 0.7; m.clearcoatRoughness = 0.1; break;
+    case 'matte': m.metalness = 0; m.roughness = 0.9; m.clearcoat = 0; break;
+    case 'flex': m.metalness = 0.1; m.roughness = 0.42; m.clearcoat = 0.4; m.clearcoatRoughness = 0.3; break;
+    default: break;
+  }
+  return m;
 }
 
 const AXES = ['x', 'y', 'z'] as const;
@@ -374,16 +536,25 @@ function hash(s: string): number {
 }
 
 export default function Viewer3D(props: Props) {
-  const { td, explode, selectedId, onSelect, kinds, showValues, xray, resetSignal, autoRotate = false, activeIds, liveWires, keepView = false, cursors } = props;
+  const { td, explode, selectedId, onSelect, kinds, showValues, xray, resetSignal, autoRotate = false, wires: showWires = false, studioBoards = false, activeIds, liveWires, keepView = false, cursors } = props;
   const motionRef = useRef(props.motion);
   motionRef.current = props.motion;
   const moves = Boolean(props.motion);
   const onPickRef = useRef(props.onPick);
   onPickRef.current = props.onPick;
+  const screenFaceRef = useRef(props.screenFace);
+  screenFaceRef.current = props.screenFace;
+  const onScreenMountRef = useRef(props.onScreenMount);
+  onScreenMountRef.current = props.onScreenMount;
+  const screenPart = props.screenFace?.partId ?? '';
   const onMoveRef = useRef(props.onMovePart);
   onMoveRef.current = props.onMovePart;
   const hostRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  // The hover card shows money in the site's currency.
+  const labMoney = useLabMoney();
+  const moneyRef = useRef(labMoney.fmt);
+  moneyRef.current = labMoney.fmt;
   const stageRef = useRef<Stage | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
@@ -397,8 +568,8 @@ export default function Viewer3D(props: Props) {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    // Lit like Board studio's 3D board: no filmic tone mapping (it greys the part colours), bright and even.
+    renderer.toneMapping = THREE.NoToneMapping;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     host.appendChild(renderer.domElement);
@@ -412,15 +583,19 @@ export default function Viewer3D(props: Props) {
     controls.zoomSpeed = 0.9;
     controls.autoRotate = autoRotate && !reduceMotion;
     controls.autoRotateSpeed = 0.6;
+    // As in Board studio, the camera stays above the floor.
+    controls.maxPolarAngle = Math.PI * 0.5;
 
-    // A soft studio: reflections from a room environment, one shadow-casting key light, a cool fill.
+    // Board studio's light: a bright ambient, one shadow-casting key from above, a cool rim and a soft light
+    // from below, plus a faint room environment so metal still reads as metal.
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
-    scene.environmentIntensity = 0.6;
+    scene.environmentIntensity = 0.3;
     pmrem.dispose();
     const reachR = sceneRadius(td, 1) * 1.3;
-    const key = new THREE.DirectionalLight(0xfff4e6, 1.8);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+    const key = new THREE.DirectionalLight(0xffffff, 3.2);
     key.position.set(0.55, 1, 0.65).multiplyScalar(reachR * 3);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
@@ -432,9 +607,12 @@ export default function Viewer3D(props: Props) {
     key.shadow.normalBias = 0.4;
     key.shadow.radius = 5;
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0xdfe8ff, 0.55);
-    fill.position.set(-0.8, 0.35, -0.6);
+    const fill = new THREE.DirectionalLight(0xcfe8dd, 1.6);
+    fill.position.set(-0.8, 0.5, -0.6).multiplyScalar(reachR * 3);
     scene.add(fill);
+    const under = new THREE.DirectionalLight(0xdfe9e3, 0.9);
+    under.position.set(0.2, -0.9, -0.4).multiplyScalar(reachR * 3);
+    scene.add(under);
 
     // The teardown is Z-up; three.js is Y-up.
     const root = new THREE.Group();
@@ -447,10 +625,23 @@ export default function Viewer3D(props: Props) {
     let floor: THREE.GridHelper | null = null;
     if (moves) {
       const span = Math.max(2000, sceneRadius(td, 0) * 40);
-      floor = new THREE.GridHelper(span, Math.round(span / 50), 0x6f7785, 0x343a44);
+      floor = new THREE.GridHelper(span, Math.round(span / 50), 0x9aa6b1, 0xc3ccd4);
       (floor.material as THREE.Material).transparent = true;
       (floor.material as THREE.Material).opacity = 0.55;
       scene.add(floor);
+    }
+    // A contact shadow on an invisible floor under the lowest point of the product, assembled or exploded,
+    // as under the board in Board studio.
+    {
+      let low = Infinity;
+      for (const part of td.parts) for (const c of instances(part)) for (const t of [0, 1]) low = Math.min(low, c[2] + part.explode[2] * t - part.size[2] / 2);
+      if (Number.isFinite(low) && !moves) {
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(reachR * 8, reachR * 8), new THREE.ShadowMaterial({ opacity: 0.1 }));
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = low - reachR * 0.01;
+        ground.receiveShadow = true;
+        scene.add(ground);
+      }
     }
     const keyBase = key.position.clone();
     const lastRig = new THREE.Vector3();
@@ -475,26 +666,30 @@ export default function Viewer3D(props: Props) {
         clearcoat: look.clearcoat,
         clearcoatRoughness: 0.25,
       });
-      const edges = new THREE.LineBasicMaterial({ color: EDGE_COLOR, transparent: true, opacity: 0 });
+      applyFinish(material, finishOf(part));
+      const edges = new THREE.LineBasicMaterial({ color: EDGE_COLOR, transparent: true, opacity: 0.16 });
       const face = boardModels.get(part.id);
       const geos = primGeometry(part);
       const extra = part.shapes?.length ? { metal: [], dark: [], light: [] } : detail(part, part.parentId ? partById.get(part.parentId) : undefined);
       const tintMats = new Map<string, THREE.MeshPhysicalMaterial>();
-      const tintFor = (c: string) => {
-        if (!tintMats.has(c)) { const m = material.clone(); m.color.set(c); tintMats.set(c, m); }
-        return tintMats.get(c)!;
+      // One material per colour and finish among the part's solids (a black glass lens in a steel ring).
+      const tintFor = (c: string | undefined, f: Finish | undefined, both: boolean) => {
+        const key = `${c ?? ''}|${f ?? ''}|${both ? 2 : 1}`;
+        if (!tintMats.has(key)) { const m = material.clone(); if (c) m.color.set(c); applyFinish(m, f); if (both) m.side = THREE.DoubleSide; tintMats.set(key, m); }
+        return tintMats.get(key)!;
       };
       const groups = instances(part).map((_c, index) => {
         const g = new THREE.Group();
         for (const geo of geos) {
-          const mesh = new THREE.Mesh(geo, geo.userData.tint ? tintFor(geo.userData.tint as string) : material);
+          const ud = geo.userData as { tint?: string; finish?: Finish; doubleSide?: boolean };
+          const mesh = new THREE.Mesh(geo, ud.tint || ud.finish || ud.doubleSide ? tintFor(ud.tint, ud.finish, Boolean(ud.doubleSide)) : material);
           mesh.userData.partId = part.id;
           mesh.userData.index = index;
           mesh.castShadow = part.category !== 'enclosure';
           mesh.receiveShadow = true;
           g.add(mesh);
           const outline = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 50), edges);
-          outline.visible = false;
+          outline.visible = true;
           outline.userData.outline = true;
           g.add(outline);
         }
@@ -523,9 +718,71 @@ export default function Viewer3D(props: Props) {
       parts.set(part.id, { part, groups, material, tints: [...tintMats.values()], edges });
     }
 
+    // Board studio's boards: each circuit board is written as KiCad (the Lab's writer), read back with Board
+    // studio's reader and built with its builder, then set on the product's board. The writer draws the board
+    // as seen from its top side (+n): KiCad x along u, KiCad y (down) along −sv·v, both centred on the board,
+    // and Board studio keeps those axes (x, then y down as its z, its up the top side). So the board's own
+    // axes, scaled back from Board studio's units, put every component where the product has it, never
+    // mirrored. The Lab's own board and its components stay in the scene, hidden, so clicks still find them.
+    let studio = false;
+    // Components on a Board studio board, with that board: they stay seated on it when the product explodes.
+    const seatedOn = new Map<string, Part>();
+    if (studioBoards) {
+      const files = new Map(boardFiles(td).map((f) => [f.id, f]));
+      const axis = (i: number, k: number) => new THREE.Vector3(i === 0 ? k : 0, i === 1 ? k : 0, i === 2 ? k : 0);
+      for (const [id, b] of boardModels) {
+        const f = files.get(id), obj = parts.get(id);
+        if (!f || !obj) continue;
+        let model: { width: number; height: number; parts: unknown[] };
+        try { model = parseBlueprint(f.text, f.fileName); } catch { continue; }
+        if (!model?.parts?.length || !(model.width > 0) || !(model.height > 0)) continue;
+        const sc = Math.min(10 / model.width, 6.7 / model.height);
+        const holder = new THREE.Group();
+        // Board studio draws a bare board green; a board whose data says it is dark (a phone's black logic board)
+        // is drawn in that colour instead.
+        const hsl = { h: 0, s: 0, l: 0 };
+        new THREE.Color(b.part.color).getHSL(hsl);
+        if (hsl.l < 0.16) (model as { maskColor?: string }).maskColor = b.part.color;
+        try { buildBoard(holder, model, model.parts, sc, {}); } catch { continue; }
+        const { n, u, v, sv } = b.axes;
+        const kids = td.parts.filter((p) => p.parentId === id);
+        const m = new THREE.Matrix4().makeBasis(axis(u, 1 / sc), axis(n, 1 / sc), axis(v, -sv / sc));
+        holder.matrixAutoUpdate = false;
+        holder.matrix.copy(m);
+        holder.traverse((c) => { if ((c as THREE.Mesh).isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+        const hide = (g: THREE.Group) => g.children.forEach((c) => { c.visible = false; c.userData.studioHidden = true; });
+        obj.groups.forEach(hide);
+        for (const k of kids) {
+          const o = parts.get(k.id);
+          if (!o) continue;
+          seatedOn.set(k.id, b.part);
+          // The Lab's copy shows only as the selection outline, drawn over Board studio's body.
+          o.edges.depthTest = false;
+          o.groups.forEach((g) => {
+            g.visible = false; g.userData.studioHidden = true; g.userData.studioKid = true;
+            g.children.forEach((c) => { if (c.userData.outline) c.renderOrder = 10; });
+          });
+        }
+        // Board studio's body of each component (the writer names copies U1, U1.2, …), lit as the part is.
+        const byRef = new Map(kids.filter((k) => k.refDes).map((k) => [k.refDes as string, k.id]));
+        for (const c of holder.children) {
+          const ref = String((c.userData.part as { ref?: string } | undefined)?.ref ?? '');
+          const o = parts.get(byRef.get(ref) ?? byRef.get(ref.replace(/\.\d+$/, '')) ?? '');
+          if (!o) continue;
+          const mats = (o.studio ??= []);
+          c.traverse((m) => {
+            const mm = (m as THREE.Mesh).material;
+            for (const x of mm ? (Array.isArray(mm) ? mm : [mm]) : []) if ((x as THREE.MeshStandardMaterial).emissive && !mats.includes(x as THREE.MeshStandardMaterial)) mats.push(x as THREE.MeshStandardMaterial);
+          });
+        }
+        obj.groups[0].add(holder);
+        studio = true;
+      }
+    }
+
     const dotGeo = new THREE.SphereGeometry(1, 10, 8);
     const wires: WireObj[] = [];
-    for (const conn of td.connections) {
+    for (const conn of showWires ? td.connections : []) {
       if (!parts.has(conn.from) || !parts.has(conn.to)) continue;
       const w = connPower(conn) ?? 0;
       const radius =
@@ -594,7 +851,7 @@ export default function Viewer3D(props: Props) {
     };
 
     const stage: Stage = {
-      renderer, scene, camera, controls, root, parts, wires,
+      renderer, scene, camera, controls, root, parts, wires, studio,
       userMoved: false, partLabel, hoverLabel,
       explode: 0, selectedId: null,
       kinds: { power: true, ground: true, signal: true, rf: true, mechanical: false },
@@ -652,8 +909,9 @@ export default function Viewer3D(props: Props) {
       layout: () => {
         const t = stage.explode;
         for (const { part, groups } of parts.values()) {
+          const explode = seatedOn.get(part.id)?.explode ?? part.explode;
           instances(part).forEach((c, i) => {
-            const q = add(c, scale(part.explode, t));
+            const q = add(c, scale(explode, t));
             groups[i].position.set(q[0], q[1], q[2]);
           });
         }
@@ -679,7 +937,7 @@ export default function Viewer3D(props: Props) {
       },
       restyle: () => {
         const sel = stage.selectedId;
-        for (const { part, material, tints, edges } of parts.values()) {
+        for (const { part, material, tints, edges, studio: lit } of parts.values()) {
           const isSel = part.id === sel;
           const isOn = stage.active.has(part.id);
           if (isSel) {
@@ -693,10 +951,18 @@ export default function Viewer3D(props: Props) {
             material.emissive.setHex(0x000000);
             material.emissiveIntensity = 0;
           }
-          for (const t of tints) { t.emissive.copy(material.emissive); t.emissiveIntensity = material.emissiveIntensity; }
-          edges.color.setHex(SELECT_COLOR);
-          edges.opacity = isSel ? 1 : 0;
-          parts.get(part.id)!.groups.forEach((g) => g.children.forEach((c) => { if (c.userData.outline) c.visible = isSel; }));
+          for (const t of [...tints, ...(lit ?? [])]) { t.emissive.copy(material.emissive); t.emissiveIntensity = material.emissiveIntensity; }
+          // Every part keeps a faint outline (crisp edges, as on Board studio's boards); the selected one is violet.
+          edges.color.setHex(isSel ? SELECT_COLOR : EDGE_COLOR);
+          edges.opacity = isSel ? 1 : 0.16;
+          parts.get(part.id)!.groups.forEach((g) => g.children.forEach((c) => { if (c.userData.outline && !c.userData.studioHidden) c.visible = true; }));
+          // A component on a Board studio board: Board studio's body takes the glow above; the Lab's own copy
+          // shows only its violet outline, when selected.
+          for (const g of parts.get(part.id)!.groups) {
+            if (!g.userData.studioKid) continue;
+            g.visible = isSel;
+            g.children.forEach((c) => { c.visible = Boolean(c.userData.outline); });
+          }
         }
         for (const w of wires) {
           const visible = stage.kinds[w.conn.kind];
@@ -724,6 +990,42 @@ export default function Viewer3D(props: Props) {
     // Development builds only: the tour recorder (docs/lab/video) turns the camera through this.
     if (import.meta.env.DEV) (window as unknown as { __tdStage?: Stage }).__tdStage = stage;
 
+    // The live screen on the product's own glass: a DOM element placed on the display's outward face with CSS 3D
+    // transforms that follow the camera, so it is the device's screen, not a panel beside it. It is hidden from
+    // behind (backface) and takes clicks itself; the rest of the layer lets them through to the model.
+    let css: CSS3DRenderer | null = null;
+    let cssObj: CSS3DObject | null = null;
+    let cssGroup: THREE.Group | null = null;
+    const face = screenFaceRef.current;
+    const faceObj = face ? parts.get(face.partId) : undefined;
+    if (face && faceObj) {
+      const SCREEN_PX = 320;
+      const part = faceObj.part;
+      const thin = part.size.indexOf(Math.min(...part.size)) as 0 | 1 | 2;
+      // Outward: away from the middle of the product; a part on the centre plane faces the front (-Y).
+      const sign = Math.abs(part.position[thin]) < 1e-6 ? -1 : Math.sign(part.position[thin]);
+      const normal = new THREE.Vector3(thin === 0 ? sign : 0, thin === 1 ? sign : 0, thin === 2 ? sign : 0);
+      const up = thin === 2 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+      const right = new THREE.Vector3().crossVectors(up, normal);
+      const mount = document.createElement('div');
+      mount.className = 'viewer-screen';
+      mount.style.width = `${SCREEN_PX}px`;
+      mount.style.height = `${Math.round((SCREEN_PX * face.height) / face.width)}px`;
+      mount.style.backfaceVisibility = 'hidden';
+      cssObj = new CSS3DObject(mount);
+      cssObj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up, normal));
+      cssObj.position.copy(normal).multiplyScalar(part.size[thin] / 2 + 0.06);
+      cssObj.scale.setScalar(face.width / SCREEN_PX);
+      cssGroup = faceObj.groups[0];
+      cssGroup.add(cssObj);
+      css = new CSS3DRenderer();
+      css.domElement.className = 'viewer-css3d';
+      host.appendChild(css.domElement);
+      css.setSize(host.clientWidth || 1, host.clientHeight || 1);
+      onScreenMountRef.current?.(mount);
+    }
+
+
     controls.addEventListener('start', () => {
       stage.userMoved = true;
       controls.autoRotate = false;
@@ -733,6 +1035,7 @@ export default function Viewer3D(props: Props) {
       const w = host.clientWidth || 1;
       const h = host.clientHeight || 1;
       renderer.setSize(w, h, false);
+      css?.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       if (!stage.userMoved) stage.fit();
@@ -853,9 +1156,21 @@ export default function Viewer3D(props: Props) {
         renderer.domElement.style.cursor = p ? 'pointer' : 'grab';
         if (p && id !== stage.selectedId) {
           const rect = host.getBoundingClientRect();
-          hoverLabel.textContent = p.refDes ? `${p.refDes} · ${p.name}` : p.name;
-          hoverLabel.style.transform = `translate(${ev.clientX - rect.left + 14}px, ${ev.clientY - rect.top + 14}px)`;
+          // Board studio's "Identify a component": what it is, the part it is bought as, and what it costs.
+          const pn = (p.candidates ?? []).map((c) => String(c).trim()).find(Boolean) ?? '';
+          const pieces = Math.max(1, p.qty || 1);
+          const lines = [
+            p.refDes ? `${p.refDes} · ${p.name}` : p.name,
+            [pn || p.package, CATEGORY_LABEL[p.category]].filter(Boolean).join(' · '),
+            [p.estCostUsd != null ? `${moneyRef.current(p.estCostUsd * pieces)}${pieces > 1 ? ` for ${pieces}` : ''}` : '', p.parentId ? `on ${parts.get(p.parentId)?.part.name ?? 'its board'}` : ''].filter(Boolean).join(' · '),
+          ].filter(Boolean);
+          hoverLabel.replaceChildren(...lines.map((t, i) => { const el = document.createElement(i ? 'span' : 'strong'); el.textContent = t; return el; }));
           hoverLabel.dataset.show = '1';
+          // Beside the cursor, flipped to the other side near the right or bottom edge so it stays in the view.
+          const cx = ev.clientX - rect.left, cy = ev.clientY - rect.top;
+          const x = cx + 14 + hoverLabel.offsetWidth > rect.width ? cx - 14 - hoverLabel.offsetWidth : cx + 14;
+          const y = cy + 14 + hoverLabel.offsetHeight > rect.height ? cy - 14 - hoverLabel.offsetHeight : cy + 14;
+          hoverLabel.style.transform = `translate(${Math.max(4, x)}px, ${Math.max(4, y)}px)`;
         } else {
           hoverLabel.dataset.show = '';
         }
@@ -1030,6 +1345,7 @@ export default function Viewer3D(props: Props) {
         }
       }
       renderer.render(scene, camera);
+      if (css && cssObj && cssGroup) { cssObj.visible = cssGroup.visible; css.render(scene, camera); }
     };
     tick();
 
@@ -1051,12 +1367,13 @@ export default function Viewer3D(props: Props) {
         else mat?.dispose();
       });
       envTex.dispose();
+      if (css) { onScreenMountRef.current?.(null); cssObj?.removeFromParent(); css.domElement.remove(); }
       renderer.dispose();
       renderer.domElement.remove();
       overlay.replaceChildren();
       stageRef.current = null;
     };
-  }, [td, autoRotate, keepView, moves]);
+  }, [td, autoRotate, keepView, moves, showWires, studioBoards, screenPart]);
 
   useEffect(() => {
     const s = stageRef.current;
@@ -1097,7 +1414,7 @@ export default function Viewer3D(props: Props) {
   const layers = props.layers;
   useEffect(() => {
     const s = stageRef.current;
-    if (!s) return;
+    if (!s || s.studio) return;
     const pcb = [...s.parts.values()].find((o) => o.part.category === 'pcb');
     if (!pcb) return;
     const size = pcb.part.size;

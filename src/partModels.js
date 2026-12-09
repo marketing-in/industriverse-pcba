@@ -8,6 +8,8 @@ export function modelKind(p){
  if(type==='capacitor'&&p.body)return p.body==='tantalum'?'tantalum':p.body==='film'?'film':p.body==='smd-electrolytic'?'smdcan':'electrolytic';
  if(/usb/i.test(both))return 'usb';
  if(type==='connector'&&/jack|barrel|\bdc\b|power.?in/i.test(both))return 'jack';
+ // Surface-mount connectors (board-to-board, flex, SIM and card readers) are low bodies with no pins through the board.
+ if(type==='connector'&&!tht&&!/header|pin.?socket/i.test(pkg)&&/board.to.board|\bb2b\b|\bfpc\b|\bffc\b|flex|mezzanine|\bsim\b|card reader|smd|smt|surface.mount/i.test(both))return 'smdconn';
  if(type==='connector'||/header|pin.?header|pin.?socket|\b[12]x\d+\b/i.test(pkg))return 'header';
  if(/to-?220|to-?247|dpak|d2pak|to-?263/i.test(pkg))return 'to220';
  if(/to-?92/i.test(pkg)||(type==='transistor'&&tht))return 'to92';
@@ -55,6 +57,7 @@ export function buildBody(THREE,p,s,{mat,partPads}){
   case 'smdcrystal':{geo=new THREE.BoxGeometry(w,h,d);material=metal;break}
   case 'usb':case 'jack':{geo=new THREE.BoxGeometry(w,h,d);material=kind==='usb'?metal:black;break}
   case 'header':{h=Math.min(h,2.5*s);geo=new THREE.BoxGeometry(w,h,d);material=black;break}
+  case 'smdconn':{h=Math.min(h,1.2*s);geo=new THREE.BoxGeometry(w,h,d);material=mat(0xd9d2bd,.1,.55);break}
   case 'to220':{geo=new THREE.BoxGeometry(w,h,d);material=marked('#1b1d20',label);break}
   case 'module':{h=Math.max(h,.8*s);geo=new THREE.BoxGeometry(w,h*.25,d);material=mat(0x1f5c3e,.1,.6);break}
   case 'switch':{geo=new THREE.BoxGeometry(w,h,d);material=black;break}

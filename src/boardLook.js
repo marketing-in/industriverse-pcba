@@ -17,7 +17,7 @@ export function boardTexture(THREE,b,pads,stage,f,{size=512}={}){
  const x=c.getContext('2d'),sx=c.width/W,sy=c.height/H,tex=new THREE.CanvasTexture(c);
  tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;tex.repeat.set(1/(W*f),1/(H*f));tex.offset.set(.5,.5);
  const art=b.surfaceTop?{url:b.surfaceTop,crop:null}:b.image?{url:b.image.url,crop:b.image.crop}:null;
- const paint=img=>{x.fillStyle='#1f6b45';x.fillRect(0,0,c.width,c.height);
+ const paint=img=>{x.fillStyle=b.maskColor||'#1f6b45';x.fillRect(0,0,c.width,c.height);
   if(img){const k=img.crop;if(k&&k.w>0)x.drawImage(img.el,k.x*img.el.width,k.y*img.el.height,k.w*img.el.width,k.h*img.el.height,0,0,c.width,c.height);else x.drawImage(img.el,0,0,c.width,c.height)}
   // Artwork already shows bare copper; paste and solder are drawn over it.
   if(!img||stage!=='bare'){x.fillStyle=PAD[stage]||PAD.bare;for(const p of pads)x.fillRect((p.x+W/2-p.w/2)*sx,(p.y+H/2-p.h/2)*sy,Math.max(1,p.w*sx),Math.max(1,p.h*sy))}

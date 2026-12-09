@@ -62,6 +62,39 @@ export interface Brief {
 const names = (list: { name: string; refDes?: string }[], n = 3) =>
   list.slice(0, n).map((p) => p.refDes ?? p.name).join(', ') + (list.length > n ? ` and ${list.length - n} more` : '');
 
+const CABLE = /\b(flex|fpc|ffc|ribbon|cable|wire|wires|lead|leads|harness)\b/i;
+
+/** What a detailed model has: cables between its parts, a housing with its real outline, surfaces with a finish,
+ *  enough part lines for what it is. Says what is missing, so the agent can be asked for exactly that. */
+export function detailLevel(td: Teardown) {
+  const parts = td.parts;
+  const boards = parts.filter((p) => p.category === 'pcb');
+  const onBoard = new Set(boards.map((b) => b.id));
+  const cables = parts.filter((p) => p.flex || CABLE.test(p.name));
+  const flexes = parts.filter((p) => p.flex);
+  // Electrical parts that are not on a board need something to reach it.
+  const offBoard = parts.filter((p) => ['display', 'battery', 'sensor', 'electromech', 'antenna'].includes(p.category) && !(p.parentId && onBoard.has(p.parentId)) && !CABLE.test(p.name));
+  const housings = parts.filter((p) => p.category === 'enclosure');
+  const shaped = housings.filter((p) => (p.round ?? 0) > 0 || (p.shapes?.length ?? 0) >= 2 || p.shape === 'cylinder');
+  const finished = parts.filter((p) => p.finish || p.shapes?.some((x) => x.finish)).length;
+  const formed = parts.filter((p) => (p.shapes?.length ?? 0) >= 2 || p.flex || (p.round ?? 0) > 0).length;
+  const missing: string[] = [];
+  if (boards.length && offBoard.length >= 2 && cables.length === 0) missing.push(`no cables: ${offBoard.length} parts off the board have nothing joining them to it`);
+  else if (boards.length && offBoard.length >= 3 && flexes.length === 0 && cables.length < 2) missing.push('the cables are plain boxes, not routed');
+  if (housings.length && shaped.length === 0) missing.push('the housing has square corners and no form');
+  if (parts.length >= 10 && finished === 0) missing.push('no surface has a finish (glass, metal, satin, gloss, matte)');
+  if (parts.length >= 10 && formed < Math.max(2, Math.round(parts.length * 0.08))) missing.push('most parts are plain boxes');
+  if (parts.length < 20 && boards.length > 0) missing.push(`only ${parts.length} part lines`);
+  return { cables: cables.length, flexes: flexes.length, shapedHousings: shaped.length, housings: housings.length, finished, formed, missing };
+}
+
+function detailCheck(td: Teardown): Check {
+  const d = detailLevel(td);
+  return d.missing.length
+    ? { id: 'detail', title: 'Level of detail', status: 'warn', detail: `Below the standard: ${d.missing.join('; ')}. Ask the agent: "Bring it up to the level of detail: add the flex cables and wires, rounded corners, finishes and missing parts."`, tab: 'view' }
+    : { id: 'detail', title: 'Level of detail', status: 'pass', detail: `${td.parts.length} part lines, ${d.cables} cable${d.cables === 1 ? '' : 's'} (${d.flexes} routed as flex), ${d.formed} parts with a real form, ${d.finished} with a finish.`, tab: 'view' };
+}
+
 export function validate(td: Teardown): Check[] {
   const list: Check[] = [];
   const fit = fitReport(td);
@@ -139,6 +172,9 @@ export function validate(td: Teardown): Check[] {
       ? { id: 'board', title: 'Board layout', status: 'warn', detail: `${names(empty.map((b) => b.part))} has no parts placed on it.`, tab: 'board' }
       : { id: 'board', title: 'Board layout', status: 'pass', detail: `${brds.length} board${brds.length === 1 ? '' : 's'}, ${brds.reduce((s, b) => s + b.footprints.length, 0)} placements. Gerber files generate and parse.`, tab: 'board' });
   }
+
+  // Level of detail: does the model look like the real thing and show what joins its parts?
+  if (td.meta.source !== 'board') list.push(detailCheck(td));
 
   // Behaviour.
   list.push(td.controls?.length

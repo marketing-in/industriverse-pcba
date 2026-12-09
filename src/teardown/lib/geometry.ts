@@ -1,12 +1,12 @@
-import type { Axis, Part, Teardown, Vec3 } from './types';
+import type { Axis, Finish, Part, Teardown, Vec3 } from './types';
 
 // One part becomes one or more primitives, given relative to the part centre.
 // The 3D viewer, the STEP writer and the Blender script all build from these,
 // so the three always agree.
 
 export type Prim =
-  | { kind: 'box'; size: Vec3; center: Vec3; color?: string }
-  | { kind: 'cyl'; radius: number; length: number; axis: Axis; center: Vec3; color?: string };
+  | { kind: 'box'; size: Vec3; center: Vec3; color?: string; round?: number; finish?: Finish }
+  | { kind: 'cyl'; radius: number; length: number; axis: Axis; center: Vec3; color?: string; finish?: Finish };
 
 const AXIS_INDEX: Record<Axis, 0 | 1 | 2> = { x: 0, y: 1, z: 2 };
 
@@ -19,9 +19,9 @@ export function partPrims(p: Part): Prim[] {
         const axis = s.axis ?? 'z';
         const ai = AXIS_INDEX[axis];
         const o = [0, 1, 2].filter((i) => i !== ai) as (0 | 1 | 2)[];
-        return { kind: 'cyl', radius: Math.max(s.size[o[0]], s.size[o[1]]) / 2, length: s.size[ai], axis, center: s.offset, color: s.color };
+        return { kind: 'cyl', radius: Math.max(s.size[o[0]], s.size[o[1]]) / 2, length: s.size[ai], axis, center: s.offset, color: s.color, finish: s.finish };
       }
-      return { kind: 'box', size: s.size, center: s.offset, color: s.color };
+      return { kind: 'box', size: s.size, center: s.offset, color: s.color, round: s.round, finish: s.finish };
     });
   }
   if (p.shape === 'cylinder') {
@@ -71,7 +71,7 @@ export function partPrims(p: Part): Prim[] {
     }
     return prims;
   }
-  return [{ kind: 'box', size: [sx, sy, sz], center: [0, 0, 0] }];
+  return [{ kind: 'box', size: [sx, sy, sz], center: [0, 0, 0], round: p.round }];
 }
 
 /** Assembled centres of every copy of a part. */

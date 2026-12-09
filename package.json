@@ -1,10 +1,10 @@
 {
   "name": "industriverse-pcba",
   "version": "1.0.0",
-  "description": "Industriverse PCBA: a PCB assembly workspace in four lines. Teardown (take a product apart into parts, boards and a BOM), Engineering (board studio, board types), Supply (BOM tool, parts, purchases, vendors) and Production (jobs, SMT line, machines, dispatch).",
+  "description": "Industriverse PCBA: a teardown workspace in three lines. Teardown (describe a product, take it apart onto a parts line, the library), Engineering (the design, Board studio, board types) and Supply (making cost, product BOM, the BOM tool, lists, parts, purchases, vendors).",
   "main": "index.js",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "node scripts/dev.mjs",
     "build": "node scripts/teardown-packs.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "server": "node --env-file-if-exists=.env server.mjs",
@@ -13,7 +13,10 @@
     "teardown:packs": "node scripts/teardown-packs.mjs",
     "teardown:push": "sh scripts/teardown-push.sh",
     "setup:rea": "npm install --prefix tools/rea --no-audit --no-fund",
-    "env:sync": "node scripts/sync-env.mjs"
+    "env:sync": "node scripts/sync-env.mjs",
+    "test:ui": "node tests/ui-teardown.mjs",
+    "dev:web": "vite --host 127.0.0.1",
+    "teardown:iphone15": "node scripts/teardown-iphone15.mjs"
   },
   "keywords": [],
   "author": "",

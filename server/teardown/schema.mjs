@@ -89,9 +89,22 @@ export const TEARDOWN_TOOL = {
             },
             explode: vec3('Offset in mm from position when the view is fully exploded.'),
             color: { type: 'string', description: 'Realistic colour as #rrggbb.' },
+            round: { type: 'number', description: 'Box or shell only: corner radius in mm, seen along the thinnest side (for a shell, along its open side). Use it wherever the real part has rounded corners: a phone or tablet body, its glass, a battery pouch, a camera plateau, a button, a pill-shaped opening.' },
+            finish: { type: 'string', enum: ['glass', 'metal', 'satin', 'gloss', 'matte', 'flex'], description: 'How the surface takes the light: glass (cover glass, lens), metal (polished steel), satin (anodised or blasted aluminium), gloss or matte plastic, flex (the amber film of a flex cable).' },
+            flex: {
+              type: 'object',
+              description: 'A flat flex cable (FPC / FFC) drawn as a bent ribbon instead of a box. The part keeps shape "box" and size as the bounding box of the path. Use one for every flex in the product: display, cameras, battery, buttons, charge port, antennas.',
+              required: ['points', 'width'],
+              properties: {
+                points: { type: 'array', minItems: 2, maxItems: 16, items: vec3('A point the ribbon passes through, relative to the part centre, in mm.'), description: 'The path from one connector to the other, with a point at every bend or fold.' },
+                width: { type: 'number', description: 'Ribbon width in mm.' },
+                thickness: { type: 'number', description: 'Ribbon thickness in mm, about 0.15.' },
+                faceAxis: { type: 'string', enum: ['x', 'y', 'z'], description: 'The axis the flat of the ribbon faces where it lies flat: a flex lying on a board whose normal is Y has faceAxis y; one running up a side wall that faces X has faceAxis x.' },
+              },
+            },
             shapes: {
               type: 'array',
-              description: 'Optional. The form of the part built from 2 to 8 simple solids, the way a modeller blocks out an object, instead of one plain box. Use it for the parts that define how the product looks: wheels (tyre, hub), motors (can, gearbox, shaft), housings with a raised or stepped form, knobs, lenses, antennas, feet, large connectors. Leave it out for small board components. All solids must stay inside the part size.',
+              description: 'Optional. The form of the part built from 2 to 12 simple solids, the way a modeller blocks out an object, instead of one plain box. Use it for the parts that define how the product looks: wheels (tyre, hub), motors (can, gearbox, shaft), housings with a raised or stepped form, knobs, lenses, antennas, feet, large connectors. Leave it out for small board components. All solids must stay inside the part size.',
               items: {
                 type: 'object',
                 required: ['shape', 'size', 'offset'],
@@ -101,6 +114,8 @@ export const TEARDOWN_TOOL = {
                   axis: { type: 'string', enum: ['x', 'y', 'z'], description: 'Cylinder axis.' },
                   offset: vec3('Centre of this solid relative to the centre of the part, in mm.'),
                   color: { type: 'string', description: 'Colour as #rrggbb if it differs from the part colour: a black tyre on a white hub, a brass shaft.' },
+                  round: { type: 'number', description: 'Box only: corner radius in mm, seen along its thinnest side.' },
+                  finish: { type: 'string', enum: ['glass', 'metal', 'satin', 'gloss', 'matte', 'flex'], description: 'Finish of this solid if it differs from the part: a glass lens in a steel ring.' },
                 },
               },
             },

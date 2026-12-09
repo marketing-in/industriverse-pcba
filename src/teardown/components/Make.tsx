@@ -5,6 +5,7 @@ import { tally, type Brief, type Check, type CheckStatus, type ImportedBoard } f
 import { guessLabel } from '../lib/boardParts';
 import { CATEGORY_LABEL, CATEGORY_ORDER, type Teardown } from '../lib/types';
 import type { TabId } from './Guide';
+import { useLabMoney } from './bits';
 
 const MARK: Record<CheckStatus, string> = { pass: 'Pass', warn: 'Check', fail: 'Fail', info: 'Note' };
 
@@ -30,6 +31,7 @@ export type ExportKind = 'everything' | 'report' | 'step' | 'step-exploded' | 'b
 interface MakeProps { td: Teardown; checks: Check[]; onOpen: (tab: TabId) => void; onExport: (kind: ExportKind) => void; working?: string }
 
 export function Make({ td, checks, onOpen, onExport, working = '' }: MakeProps) {
+  const money = useLabMoney();
   const t = tally(checks);
   const cost = useMemo(() => {
     const rows = CATEGORY_ORDER.map((cat) => {
@@ -79,7 +81,7 @@ export function Make({ td, checks, onOpen, onExport, working = '' }: MakeProps) 
 
       <dl className="facts facts-big">
         <div className={t.fail ? 'is-over' : ''}><dt>Checks passed</dt><dd className="td-num">{t.pass} of {t.scored}</dd></div>
-        <div><dt>Material cost, one unit</dt><dd className="td-num">${cost.total.toFixed(2)}</dd><dd className="fact-sub">{cost.priced} of {td.parts.length} lines priced</dd></div>
+        <div><dt>Material cost, one unit</dt><dd className="td-num">{money.fmt(cost.total)}</dd><dd className="fact-sub">{cost.priced} of {td.parts.length} lines priced</dd></div>
         <div><dt>Parts</dt><dd className="td-num">{td.parts.reduce((s, p) => s + p.qty, 0)}</dd><dd className="fact-sub">{td.parts.length} different</dd></div>
       </dl>
 
@@ -98,7 +100,7 @@ export function Make({ td, checks, onOpen, onExport, working = '' }: MakeProps) 
               <tr key={r.cat} onClick={() => onOpen('bom')}>
                 <th scope="row">{CATEGORY_LABEL[r.cat]}</th>
                 <td className="r td-num">{r.pieces}</td>
-                <td className="r td-num">${r.usd.toFixed(2)}</td>
+                <td className="r td-num">{money.fmt(r.usd)}</td>
                 <td className="bar-cell" aria-hidden="true">{r.usd > 0 && <span className="bar bar-ink" style={{ width: `${Math.max(1.5, (r.usd / cost.max) * 100)}%` }} />}</td>
               </tr>
             ))}
@@ -172,7 +174,7 @@ export function BoardPreview({ board, designing }: { board: ImportedBoard; desig
   );
 }
 
-export function Plan({ brief, td, designing }: { brief: Brief; td: Teardown | null; designing: boolean }) {
+export function Plan({ brief, td, designing, onBuild, error = '' }: { brief: Brief; td: Teardown | null; designing: boolean; onBuild?: () => void; error?: string }) {
   return (
     <div className="worktab plan">
       <header className="worktab-head">
@@ -180,12 +182,14 @@ export function Plan({ brief, td, designing }: { brief: Brief; td: Teardown | nu
           <h2>{brief.title}</h2>
           <p className="hint">{brief.understanding}</p>
         </div>
+        {!td && onBuild && <button type="button" className="btn btn-primary" onClick={onBuild}>{error ? 'Build it again' : 'Build the design'}</button>}
       </header>
-      {!td && (
+      {!td && error && <p className="error" role="alert">The build stopped: {error} Change any choice if you like, then build it again.</p>}
+      {!td && !error && (
         <p className="callout">
           {designing
-            ? 'The design is being built from this plan. The 3D model, board and simulator open here when it is done.'
-            : 'This is the plan. Change the choices on the left, then press “Build the design”.'}
+            ? 'The design is being built from this plan. The 3D model, board and simulator open in Model when it is done.'
+            : 'This is the plan. Change any choice beside it, then press “Build the design” (or Next above).'}
         </p>
       )}
 

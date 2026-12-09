@@ -1,8 +1,7 @@
 import { apiFetch, setHosted } from './lib/api';
 import {
   BookOpen, Box, ChevronDown, CircuitBoard, ClipboardList, Cpu, Download, FileUp, Gamepad2, Hammer, Info, ListTree, MessageSquare,
-  Move3d, Network, Package, Pause, Play, Plus, RotateCcw, SlidersHorizontal, Table2, Trash2, Zap, type LucideIcon,
-} from 'lucide-react';
+  Move3d, Network, Package, Pause, Play, Plus, RotateCcw, SlidersHorizontal, Table2, Trash2, Zap, type LucideIcon } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition, type CSSProperties } from 'react';
 import './styles.css';
 
@@ -14,7 +13,7 @@ import Intake from './components/Intake';
 import { BoardPreview, Make, Plan, type ExportKind } from './components/Make';
 import PartList from './components/PartList';
 
-import Viewer3D, { KIND_COLOR, type AgentCursor } from './components/Viewer3D';
+import Viewer3D, { type AgentCursor } from './components/Viewer3D';
 
 // One colour per agent cursor. Distinct from the selection amber and the wire colours.
 const AGENT_COLORS = ['#7c5cff', '#0f9d8a', '#e0457b', '#2f7de1', '#d9822b', '#5a9e2f'];
@@ -53,7 +52,7 @@ async function svgToPng(svg: string, maxEdge = 1600): Promise<string | null> {
 interface Saved { id: string; title: string; prompt: string; mode: string; stage: 'plan' | 'design'; parts: number; updatedAt: string }
 const PENDING = 'teardown-lab:building';
 const newId = () => `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-import { KIND_LABEL, type ConnectionKind, type Part, type Teardown, type Vec3 } from './lib/types';
+import { type ConnectionKind, type Part, type Teardown, type Vec3 } from './lib/types';
 
 interface Status { hasKey: boolean; model: string; stored?: number; hosted?: boolean; locked?: boolean; rea: ReaStatus }
 type Tab = TabId;
@@ -125,11 +124,19 @@ export type LabProps = {
   active?: boolean;
   /** Told whenever the open teardown changes (opened, edited, closed), so the site can hand it on. */
   onOpen?: (open: LabOpen | null) => void;
+  /** The Lab's own bar (product, stages, saved, Export, New project). Off inside the site, whose page heading
+   *  and flow bar carry those; on when the Lab runs on a page of its own. */
+  ownBar?: boolean;
+  /** Told what the site can do with the open product: export it, start a new one, and its saved state. */
+  onApi?: (api: LabApi) => void;
 };
+/** The open product's plan before it has a design: its title, whether it can be built now, and whether it is building. */
+export type LabPlan = { title: string; ready: boolean; building: boolean; error: string };
+export type LabApi = { exportAs: (kind: ExportKind) => void; newProject: () => void; saveNote: string; working: string; hasBoards: boolean; plan: LabPlan | null; build: () => void };
 /** The teardown the Lab has open: a saved project's id, or 'sample' for the built-in sample. */
 export type LabOpen = { id: string; title: string; mode: string; td: Teardown | null };
 
-export default function App({ request, tab: askedTab, tabKey, onTab, active = true, onOpen }: LabProps = {}) {
+export default function App({ request, tab: askedTab, tabKey, onTab, active = true, onOpen, ownBar = false, onApi }: LabProps = {}) {
   const [status, setStatus] = useState<Status | null>(null);
   const [statusFailed, setStatusFailed] = useState(false);
   const [td, setTd] = useState<Teardown | null>(null);
@@ -144,9 +151,10 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
   }, []);
   const [explode, setExplode] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [kinds, setKinds] = useState(DEFAULT_KINDS);
-  const [showValues, setShowValues] = useState(true);
-  const [xray, setXray] = useState(true);
+  // The 3D model draws no wires (they cluttered it); the wire kinds and values stay for the views that read them.
+  const [kinds] = useState(DEFAULT_KINDS);
+  const [showValues] = useState(true);
+  const [xray, setXray] = useState(false);
   const [resetSignal, setResetSignal] = useState(0);
   const [busy, setBusy] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
@@ -188,12 +196,22 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
   const explodeRef = useRef(explode);
   explodeRef.current = explode;
 
-  useEffect(() => {
+  // Ask the Lab's server whether the agent can run. Asked on load, again every 8 s while the server is not
+  // answering (so starting it is enough, no reload), and again whenever Start is pressed while the agent is off.
+  const checkStatus = useCallback(() => {
     apiFetch('/api/status')
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((s: Status) => { setHosted(Boolean(s.hosted)); setStatus(s); if (s.hosted) refreshSaved(); })
+      .then((s: Status) => { setHosted(Boolean(s.hosted)); setStatus(s); setStatusFailed(false); if (s.hosted) refreshSaved(); })
       .catch(() => setStatusFailed(true));
-  }, []);
+  }, [refreshSaved]);
+  useEffect(checkStatus, [checkStatus]);
+  useEffect(() => {
+    if (!statusFailed) return;
+    const t = window.setInterval(checkStatus, 8000);
+    return () => window.clearInterval(t);
+  }, [statusFailed, checkStatus]);
+  const wasFailed = useRef(false);
+  useEffect(() => { if (wasFailed.current && !statusFailed) refreshSaved(); wasFailed.current = statusFailed; }, [statusFailed, refreshSaved]);
 
   // Animate the explode slider when Play is pressed.
   useEffect(() => {
@@ -623,24 +641,59 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
     setExportOpen(false);
   };
 
-  const canAnalyse = Boolean(status?.hasKey) && !status?.locked;
+  // What the site can do with the open product (its page heading carries Export and the flow bar New).
+  const agentOn = Boolean(status?.hasKey) && !status?.locked;
+  const canBuild = Boolean(project?.brief) && (project?.phase === 'plan' || project?.phase === 'error') && agentOn;
+  const buildPlan = () => { if (project && canBuild) void design(project); };
+  const apiRef = useRef({ exportAs, closeProject, buildPlan });
+  apiRef.current = { exportAs, closeProject, buildPlan };
+  useEffect(() => {
+    onApi?.({
+      exportAs: (kind) => apiRef.current.exportAs(kind),
+      newProject: () => apiRef.current.closeProject(),
+      saveNote: td || project ? saveNote || (project ? 'Not saved yet' : 'Sample, not saved') : '',
+      working,
+      hasBoards: Boolean(td?.parts.some((p) => p.category === 'pcb')),
+      plan: !td && project?.brief && ['plan', 'designing', 'error'].includes(project.phase)
+        ? { title: project.brief.title, ready: canBuild, building: project.phase === 'designing', error: project.phase === 'error' ? project.error : '' }
+        : null,
+      build: () => apiRef.current.buildPlan(),
+    });
+  }, [td, project, saveNote, working, status]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const canAnalyse = agentOn;
   const onThisComputer = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+  // Why Start cannot run, said right under it (with the way on: the sample needs no agent).
+  const sample = <button type="button" className="link-btn" onClick={() => open(SAMPLE)}>Open the sample</button>;
+  const offReason = statusFailed
+    ? (onThisComputer
+      ? <>The agent is off: the Lab's server is not running on this computer. Stop the site and start it again with <code>npm run dev</code> (it now starts the server too), or run <code>npm run server</code> in a second terminal. Start works a few seconds after the server is up, no reload needed. {sample} works without it.</>
+      : <>The agent is off: this site's API is not answering. {sample} works without it. If you run this site, check the deployment logs.</>)
+    : !status
+      ? <>Checking the agent…</>
+      : status.locked
+        ? <>The agent is off on this site: no access code is set, so nobody can spend its Claude credit. The owner adds <code>APP_PASSWORD</code> in the hosting settings and redeploys; visitors then enter that code once. {sample} or a saved project works now.</>
+        : !status.hasKey
+          ? (onThisComputer
+            ? <>The agent is off: no Claude key is set. Put <code>LAB_ANTHROPIC_API_KEY=…</code> in <code>.env</code> and restart. {sample} works without it.</>
+            : <>The agent is off: no Claude key is set on this site. The owner adds <code>LAB_ANTHROPIC_API_KEY</code> in the hosting settings and redeploys. {sample} works without it.</>)
+          : null;
 
   // Another page of the site is showing: keep every bit of state above, draw nothing (no 3D loop, no keys).
   if (!active) return null;
 
   return (
-    <div className={`app${td || project ? '' : ' no-bar'}`}>
-      {(td || project) && (<header className="td-topbar">
+    <div className={`app${ownBar && (td || project) ? '' : ' no-bar'}`}>
+      {ownBar && (td || project) && (<header className="td-topbar">
         {(td || project) && (
           <p className="topbar-product" title={td?.product.name ?? project?.brief?.title}>{td?.product.name ?? project?.brief?.title ?? 'New project'}</p>
         )}
         {(td || project) && (
           <ol className="stages" aria-label="Stage">
             {([
-              [project?.board ? 'Board' : 'Brainstorm', !td, Boolean(project?.brief || project?.board), () => goTab('plan')],
+              [project?.board ? 'Board' : 'Describe', !td, Boolean(project?.brief || project?.board), () => goTab('plan')],
               ['Design', Boolean(td) && tab !== 'make' && tab !== 'plan', Boolean(td), () => goTab('view')],
-              ['Make', Boolean(td) && tab === 'make', Boolean(td), () => goTab('make')],
+              ['Making cost', Boolean(td) && tab === 'make', Boolean(td), () => goTab('make')],
             ] as const).map(([label, current, enabled, go], i) => (
               <li key={label}>
                 <button type="button" aria-current={current || (i === 0 && tab === 'plan') ? 'step' : undefined} disabled={!enabled || !td} onClick={go}>
@@ -765,6 +818,8 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
               busy={busy}
               canAnalyse={canAnalyse}
               onSubmit={(t, imgs) => void start(t, imgs)}
+              offReason={offReason}
+              onAgentOff={checkStatus}
               labels={mode === 'design'
                 ? { field: 'Your idea', placeholder: 'For example: I need a small robot that follows a line on the floor.', submit: 'Start', hint: 'No photos needed. Add them only if you have a sketch or a product to copy the shape of.' }
                 : { submit: 'Take it apart' }}
@@ -780,9 +835,9 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
             )}
 
             <ol className="start-steps">
-              <li><strong>Brainstorm.</strong> The agent asks a few questions with ready answers and writes a plan: requirements, blocks, parts, risks. Under a minute.</li>
-              <li><strong>Design.</strong> It builds the 3D model, the board, the wiring and the controls, then runs electrical, fit, heat and battery checks. Several minutes.</li>
-              <li><strong>Make.</strong> Cost, and files for KiCad, a board house, CAD and Blender. Edit anything by hand or by asking.</li>
+              <li><strong>Describe (Teardown).</strong> The agent asks a few questions with ready answers and writes a plan: requirements, blocks, parts, risks. Under a minute.</li>
+              <li><strong>Design (Engineering).</strong> It builds the 3D model, the board, the wiring and the controls, then runs electrical, fit, heat and battery checks. Several minutes.</li>
+              <li><strong>Making cost (Supply).</strong> Cost by group and the files to make it: KiCad, a board house, CAD and Blender. Edit anything by hand or by asking.</li>
               <li><strong>Kept.</strong> Every result is stored on this computer. Reopening a project or repeating a request costs nothing.</li>
             </ol>
 
@@ -817,28 +872,8 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
               </section>
             )}
 
-            {statusFailed && (
-              <p className="callout" role="status">
-                {onThisComputer
-                  ? <>The local API is not running, so the agent is off. Start both parts with <code>npm run dev</code>. The sample still works.</>
-                  : <>The API of this site is not answering, so the agent is off. The sample still works. If you run this site, check the deployment logs.</>}
-              </p>
-            )}
-            {status?.locked && (
-              <p className="callout" role="status">
-                The agent is switched off on this site because no access code is set. If you run this site, add
-                {' '}<code>APP_PASSWORD</code> in its settings and redeploy. The sample works without it.
-              </p>
-            )}
             {status?.hosted && !status.locked && status.hasKey && (
               <p className="hint">This is a hosted copy. The agent asks for the access code once. Your projects are kept in this browser.</p>
-            )}
-            {status && !status.hasKey && (
-              <p className="callout" role="status">
-                {onThisComputer
-                  ? <>No Claude API key is set, so the agent is off. Put <code>ANTHROPIC_API_KEY=…</code> in the <code>.env</code> file and restart. The sample works without it.</>
-                  : <>No Claude API key is set on this site, so the agent is off. If you run it, add <code>ANTHROPIC_API_KEY</code> in its settings and redeploy. The sample works without it.</>}
-              </p>
             )}
           </section>
 
@@ -851,6 +886,7 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
                 onSelect={(id) => { if (id) open(SAMPLE); }}
                 kinds={START_KINDS}
                 showValues={false}
+                studioBoards
                 xray
                 resetSignal={0}
                 autoRotate
@@ -934,7 +970,7 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
               ) : project?.board ? (
                 <BoardPreview board={project.board} designing={project.phase === 'designing'} />
               ) : project?.brief ? (
-                <Plan brief={project.brief} td={null} designing={project.phase === 'designing'} />
+                <Plan brief={project.brief} td={null} designing={project.phase === 'designing'} error={project.phase === 'error' ? project.error : ''} onBuild={canBuild ? () => void design(project) : undefined} />
               ) : (
                 <div className="tab-empty">
                   <h2>{project?.phase === 'error' ? 'That did not work' : project?.mode === 'teardown' ? 'Taking it apart' : 'Planning'}</h2>
@@ -961,6 +997,7 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
                     onSelect={setSelectedId}
                     kinds={kinds}
                     showValues={showValues}
+                    studioBoards
                     xray={xray}
                     resetSignal={resetSignal}
                   />
@@ -988,25 +1025,8 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
                       <output htmlFor="explode-range" className="td-num">{Math.round(explode * 100)}%</output>
                     </div>
 
-                    <div className="kinds" role="group" aria-label="Wiring shown">
-                      {(Object.keys(KIND_LABEL) as ConnectionKind[]).map((k) => (
-                        <button
-                          key={k}
-                          type="button"
-                          className="td-chip"
-                          aria-pressed={kinds[k]}
-                          onClick={() => setKinds((prev) => ({ ...prev, [k]: !prev[k] }))}
-                        >
-                          <span className="kind-dot" style={{ background: KIND_COLOR[k] }} aria-hidden="true" />
-                          {KIND_LABEL[k]}
-                        </button>
-                      ))}
-                    </div>
 
                     <div className="toggles">
-                      <button type="button" className="td-chip" aria-pressed={showValues} onClick={() => setShowValues((v) => !v)}>
-                        Volts, amps, watts
-                      </button>
                       <button type="button" className="td-chip" aria-pressed={xray} onClick={() => setXray((v) => !v)}>
                         See-through housing
                       </button>

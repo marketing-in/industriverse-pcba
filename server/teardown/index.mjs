@@ -12,12 +12,15 @@ import { BRIEF_PROMPT, FIRMWARE_GEN_PROMPT, FIRMWARE_PROMPT, SYSTEM_PROMPT, user
 import { inspectFirmware, reaStatus } from './rea.mjs';
 import { sanitizeTeardown } from './sanitize.mjs';
 import { swarmBuild } from './swarm.mjs';
+import { deviceAssistant } from './assistant.mjs';
 import { cacheGet, cachePut, cacheStats, deleteProject, getProject, listProjects, requestKey, saveProject, validId } from './store.mjs';
 import { BRIEF_TOOL, FIRMWARE_TOOL, TEARDOWN_TOOL } from './schema.mjs';
 
 const MODEL = process.env.CLAUDE_MODEL || 'claude-fable-5-2';
 // Firmware is written by a lower-cost model: Opus 5.5 is half the price of Fable 5.2 per token.
 const FIRMWARE_MODEL = process.env.FIRMWARE_MODEL || 'claude-opus-5-5';
+// The assistant on a simulated device's screen (Operate): short chat turns, one tool.
+const ASSISTANT_MODEL = process.env.ASSISTANT_MODEL || 'claude-opus-5-5';
 // Hosted on Vercel: no disk that lasts, a time limit on every request, and a public address.
 const HOSTED = Boolean(process.env.VERCEL);
 // The access code that protects the paid endpoints. Required when hosted, optional on this computer.
@@ -71,7 +74,7 @@ app.use(express.json({ limit: '40mb' }));
 
 // Anything that spends Claude credit needs the access code. Without a code set, a hosted copy
 // refuses outright: a public address must never be an open tap on the owner's key.
-const PAID = new Set(['/api/brief', '/api/analyze', '/api/build', '/api/firmware', '/api/firmware-gen']);
+const PAID = new Set(['/api/brief', '/api/analyze', '/api/build', '/api/firmware', '/api/firmware-gen', '/api/assistant']);
 app.use((req, res, next) => {
   if (!PAID.has(req.path) || (!HOSTED && !PASSWORD)) return next();
   if (!PASSWORD) {
@@ -126,6 +129,28 @@ function apiError(res, err) {
   res.status(status >= 400 && status < 600 ? status : 500).json({ error: message });
 }
 
+// The assistant on the simulated device's own screen: answers briefly and can operate the device (see assistant.mjs).
+// Nothing is stored: a chat turn is not a design, so it is neither cached nor saved.
+app.post('/api/assistant', async (req, res) => {
+  if (!hasKey()) {
+    res.status(503).json({ error: 'No Claude API key is configured. Add LAB_ANTHROPIC_API_KEY to .env and restart the server.' });
+    return;
+  }
+  const messages = Array.isArray(req.body?.messages) ? req.body.messages : [];
+  if (!messages.length) {
+    res.status(400).json({ error: 'Say something to the assistant.' });
+    return;
+  }
+  try {
+    const out = await deviceAssistant({ client: client(), model: ASSISTANT_MODEL, device: req.body?.device ?? {}, messages });
+    res.json({ text: out.text, actions: out.actions, refused: Boolean(out.refused), model: out.model ?? ASSISTANT_MODEL, usage: out.usage });
+  } catch (err) {
+    const status = Number.isInteger(err?.status) && err.status >= 400 && err.status < 600 ? err.status : 502;
+    if (status >= 500) console.error('[assistant]', err?.message ?? err);
+    res.status(status === 401 || status === 403 ? 502 : status).json({ error: status === 429 ? 'The assistant is busy. Try again in a moment.' : status === 400 ? (err?.message ?? 'That could not be sent.') : 'The assistant could not answer. Try again.' });
+  }
+});
+
 // Brainstorm: questions and a draft plan for an idea, before anything is designed.
 app.post('/api/brief', async (req, res) => {
   if (!hasKey()) {
@@ -138,7 +163,9 @@ app.post('/api/brief', async (req, res) => {
     return;
   }
   try {
-    const key = requestKey('brief', MODEL, { idea });
+    // rev: the planning instructions changed (a named real product is planned as it really is), so plans stored
+    // under the old instructions are not reused for a retyped idea. A plan costs cents; designs keep their keys.
+    const key = requestKey('brief', MODEL, { idea, rev: 2 });
     const out = await once(key, { idea }, async () => {
       const message = await client().messages.stream({
         model: MODEL,

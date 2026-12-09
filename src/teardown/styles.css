@@ -361,9 +361,11 @@ button.brand:hover { background: var(--raised); }
   background: var(--select); color: var(--on-light); border-radius: 4px;
 }
 .hover-label {
-  padding: 0.15rem 0.5rem; font-size: 0.75rem; font-weight: 500;
-  background: var(--ink); color: var(--on-light); border-radius: 4px;
+  flex-direction: column; gap: 0.1rem; padding: 0.4rem 0.6rem; font-size: 0.75rem; line-height: 1.35;
+  background: var(--ink); color: var(--on-light); border-radius: 6px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
 }
+.hover-label strong { font-weight: 600; font-size: 0.8125rem; }
+.hover-label span { opacity: 0.78; }
 
 /* The signature: one floating tray docked bottom-centre, the only place controls sit on top of the
    model. Row one: explode and the view toggles; row two: the wire kinds. */
@@ -518,6 +520,37 @@ tbody tr[aria-selected='true'] { background: var(--select-soft); }
 .bom-cat { display: block; margin-left: 1.2rem; color: var(--ink-3); font-size: 0.8125rem; }
 .bom tfoot th, .bom tfoot td { border-top: 1px solid var(--ink-2); font-weight: 600; padding-top: 0.6rem; }
 .bomtab .fineprint { padding: 0.9rem 1rem 0; }
+/* The BOM grouped by assembly: totals on top, the checks to read before buying, a header row per group. */
+.bom-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 0.9rem 1rem 0.6rem; margin: 0; }
+.bom-facts div { display: flex; flex-direction: column; gap: 0.1rem; }
+.bom-facts dt { font-size: 0.75rem; color: var(--ink-3); }
+.bom-facts dd { margin: 0; font-size: 1rem; font-weight: 600; color: var(--ink); }
+.bom-checks { margin: 0 1rem 0.6rem; padding: 0.5rem 0.75rem; border: 1px solid var(--rule-2); background: var(--raised); border-radius: var(--radius); font-size: 0.8125rem; }
+.bom-checks ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; color: var(--ink-2); }
+.bom-checks li .link { text-align: left; color: var(--ink); }
+.bom tr.bom-group th, .bom tr.bom-group td { background: var(--sunk); color: var(--ink); font-weight: 600; padding-top: 0.55rem; padding-bottom: 0.55rem; border-top: 1px solid var(--rule-2); }
+.bom tr.bom-group .dim { font-weight: 400; }
+.bom td.bom-pn small { display: block; margin-top: 0.1rem; font-size: 0.75rem; }
+.bom-gap { font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+.bom-gap.number { color: #9a6a08; }
+.bom-gap.price { color: #b3261e; }
+/* Prices and counts in the sans with even-width figures; the mono stays for part numbers and designators. */
+.tnum { font-variant-numeric: tabular-nums; }
+/* A line's state as a small square before its designator: fine (green), no part number (amber), no price (red). */
+.bom-state { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 2px; margin-right: 0.4rem; vertical-align: 0.05em; background: #2f8f5b; }
+.bom-state.number { background: #d8a531; }
+.bom-state.price { background: #d2453b; }
+/* Supplier prices: the build quantity, the ask button, one sentence of what came back; a cell per line. */
+.bom-suppliers { margin: 0 1rem 0.6rem; padding: 0.6rem 0.75rem; border: 1px solid var(--rule-2); border-radius: var(--radius); background: var(--panel); }
+.bom-suppliers-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.bom-units { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: var(--ink-2); }
+.bom-units input { width: 6rem; min-height: 2rem; padding: 0 0.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.bom-suppliers-note { margin-top: 0.45rem; font-size: 0.8125rem; color: var(--ink-2); line-height: 1.45; }
+.bom-suppliers-note strong { color: var(--ink); font-weight: 600; }
+.bom-suppliers-problem { margin-top: 0.35rem; font-size: 0.8125rem; color: #b3261e; }
+.bom-supplier { display: inline-flex; flex-direction: column; align-items: flex-end; }
+.bom-supplier small { font-size: 0.75rem; white-space: nowrap; }
+.bom-supplier a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- Firmware ---------- */
 
@@ -557,6 +590,8 @@ pre.code code { background: none; padding: 0; border-radius: 0; color: inherit; 
 .worktab-head h2 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.3rem; }
 .worktab-head .btn { flex: none; }
 .btn-primary .ext { color: inherit; opacity: 0.75; }
+/* The hidden attribute always hides (the site's element rules must not bring a hidden file picker back). */
+[hidden] { display: none !important; }
 input[type='file'] { font-size: 0.8125rem; padding: 0.6rem; border: 1px dashed var(--rule-2); border-radius: var(--radius); background: var(--sunk); width: 100%; color: var(--ink-2); }
 input[type='file']::file-selector-button { font: inherit; font-weight: 500; margin-right: 0.75rem; height: 1.9rem; padding: 0 0.75rem; border: 1px solid var(--rule-2); border-radius: var(--radius); background: var(--raised); color: var(--ink); cursor: pointer; }
 input[type='file']::file-selector-button:hover { background: var(--hover); }
@@ -1007,3 +1042,147 @@ input[type='file']::file-selector-button:hover { background: var(--hover); }
 .btn-primary:active:not(:disabled) { background: var(--site-pill-hover); }
 .wire-label { background: var(--site-float); color: var(--site-text); border-color: var(--site-rule); box-shadow: 0 1px 2px rgba(var(--site-shade-rgb), 0.12); }
 .viewer .hover-label { border-color: var(--site-rule); }
+
+/* Industriverse PCBA: the 3D stage is Board studio's: the site's stage ground with its 24 px grid. */
+.viewer { background-color: var(--site-stage); background-image: linear-gradient(rgba(var(--site-ink-rgb), 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--site-ink-rgb), 0.055) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; }
+
+/* Why the agent is off, right under the Start button, with the way on (the sample) as a text button. */
+.intake-off { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.45; }
+.link-btn {
+  display: inline; padding: 0; border: 0; background: none; font: inherit; font-weight: 600;
+  color: var(--ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.link-btn:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Product components (Details, nothing selected): Board studio's component list for the whole product ---------- */
+.facts { font-size: 0.8125rem; color: var(--ink-3); margin-top: -0.4rem; }
+.spec-list { display: grid; gap: 0.2rem; }
+.spec-list .dim { color: var(--ink-3); font-size: 0.8125rem; }
+.components { padding-top: 1rem; border-top: 1px solid var(--rule); }
+.components-head { display: flex; align-items: baseline; justify-content: space-between; }
+.components-head h3 { margin-bottom: 0.5rem; }
+.components-search { margin: 0 0 0.6rem; }
+.comp-group + .comp-group { margin-top: 0.7rem; }
+.comp-group-head {
+  display: flex; flex-direction: column; gap: 0.05rem; width: 100%; padding: 0.35rem 0; border: 0; background: none; text-align: left;
+  border-bottom: 1px solid var(--rule); margin-bottom: 0.15rem;
+}
+.comp-group-head strong { font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
+.comp-group-head span { font-size: 0.75rem; color: var(--ink-3); }
+button.comp-group-head:hover strong { text-decoration: underline; text-underline-offset: 2px; }
+.comp-row {
+  display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto auto; align-items: center; gap: 0.6rem;
+  width: 100%; padding: 0.4rem 0.25rem; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left;
+}
+.comp-row:hover { background: var(--raised); }
+.comp-row:focus-visible { outline-offset: -2px; }
+.comp-ref {
+  justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--mono); font-size: 0.6875rem; padding: 0.1rem 0.35rem; border: 1px solid var(--rule-2); border-radius: 4px; background: var(--raised); color: var(--ink-2);
+}
+.comp-ref.none { visibility: hidden; }
+.comp-main { display: flex; flex-direction: column; min-width: 0; }
+.comp-name { font-size: 0.8125rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.comp-sub { font-size: 0.75rem; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.comp-cost { font-size: 0.75rem; color: var(--ink-2); white-space: nowrap; }
+.comp-cost small { color: var(--ink-3); font-size: 0.6875rem; }
+.td-inspector .mono { font-family: var(--mono); font-size: 0.8125rem; }
+
+
+/* Start pressed while the agent is off: the reason above the buttons flashes once. Start itself stays
+   pressable (aria-disabled), so it can ask the server again. */
+.intake .btn-primary[aria-disabled='true'] { opacity: 0.55; }
+.intake-off.is-flash { animation: intake-flash 0.9s var(--ease-out) 1; }
+@keyframes intake-flash { 0% { box-shadow: 0 0 0 0 rgba(216, 165, 49, 0.9); } 100% { box-shadow: 0 0 0 10px rgba(216, 165, 49, 0); } }
+@media (prefers-reduced-motion: reduce) { .intake-off.is-flash { animation: none; outline: 2px solid #d8a531; } }
+
+/* ---- The product's own screen, working (components/DeviceScreen.tsx), drawn on the glass of the 3D model ----
+   Viewer3D pins div.viewer-screen to the display's face (div.viewer-css3d is the layer); the screen fills it.
+   aside.dev > div.dev-glass (island, status, lock | app: bar, body, home bar) + div.dev-foot. The glass keeps
+   the display's real proportions and corner radius; lengths inside follow its width (container units). It is a
+   screen, so it is dark in both themes. */
+.viewer-css3d { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.viewer-css3d > div { pointer-events: none; }
+.viewer-screen { pointer-events: auto; }
+.viewcube { z-index: 2; }
+.dev { width: 100%; height: 100%; display: block; }
+/* Inside the Lab a button starts from the browser's own look: the screen's buttons start bare. */
+:where(.dev-glass) button { background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; border-radius: 0; }
+.dev-glass { position: relative; width: 100%; height: 100%; container-type: inline-size; border-radius: var(--dev-radius); overflow: hidden; background: #0d1118; color: #eef1f5; font-size: clamp(10px, 4.6cqw, 15px); line-height: 1.35; display: flex; flex-direction: column; }
+.dev.is-off .dev-glass { background: #050608; }
+.dev-island { position: absolute; z-index: 5; transform: translate(-50%, -50%); border-radius: 999px; background: #000; }
+.dev-wake { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em; color: #6b7480; font-size: 1em; }
+.dev-wake small { font-size: 0.8em; color: #4b535d; max-width: 70%; text-align: center; }
+.dev-status { display: flex; justify-content: space-between; align-items: center; padding: 4.6cqw 8cqw 2.4cqw; font-size: 0.82em; font-weight: 600; flex: none; }
+.dev-status-right { display: inline-flex; align-items: center; gap: 0.5em; font-weight: 500; color: #c3cad3; }
+.dev-lock { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.3em; padding-top: 16cqw; color: #eef1f5; background: #111827; }
+.dev-lock-time { font-size: 5.2em; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.dev-lock-date { font-size: 1.05em; color: #c3cad3; }
+.dev-lock-hint { margin-top: auto; margin-bottom: 8cqw; font-size: 0.9em; color: #9aa3ae; }
+.dev-app { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #111827; }
+.dev-bar { display: flex; align-items: center; gap: 0.4em; padding: 1cqw 4cqw 2cqw; flex: none; }
+.dev-bar button { display: inline-flex; padding: 0.3em; border-radius: 999px; color: #c3cad3; }
+.dev-bar button:hover { background: rgba(255, 255, 255, 0.1); }
+.dev-bar strong { font-size: 1.05em; font-weight: 600; }
+.dev-body { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; }
+.dev-homebar { flex: none; display: flex; justify-content: center; padding: 2.2cqw 0 2.6cqw; }
+.dev-homebar i { width: 34%; height: 1.3cqw; min-height: 3px; border-radius: 999px; background: #e7eaee; opacity: 0.85; }
+.dev-hint { color: #9aa3ae; font-size: 0.85em; }
+.dev-grid { list-style: none; margin: 0; padding: 5cqw 6cqw; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6cqw 3cqw; }
+.dev-grid button { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.45em; color: #eef1f5; font-size: 0.74em; }
+.dev-icon { display: grid; place-items: center; width: 14.5cqw; height: 14.5cqw; border-radius: 3.6cqw; color: #fff; }
+.dev-grid button:hover .dev-icon { filter: brightness(1.15); }
+.dev-grid button:active .dev-icon { transform: scale(0.94); }
+.dev-pill { padding: 0.45em 1em; border-radius: 999px; background: #e7eaee; color: #111827; font-size: 0.9em; font-weight: 600; }
+.dev-pill.ghost { background: rgba(255, 255, 255, 0.12); color: #eef1f5; }
+.dev-pill:disabled { opacity: 0.45; }
+.dev-row { display: flex; gap: 0.6em; justify-content: center; }
+.dev-chat { height: 100%; display: flex; flex-direction: column; }
+.dev-chat-log { flex: 1; min-height: 0; overflow: auto; padding: 1cqw 4cqw; display: flex; flex-direction: column; gap: 0.5em; scrollbar-width: none; }
+.dev-msg { max-width: 86%; padding: 0.5em 0.75em; border-radius: 1.1em; background: #1f2937; align-self: flex-start; overflow-wrap: anywhere; }
+.dev-msg.user { align-self: flex-end; background: #7a55e8; color: #fff; }
+.dev-msg.error { background: #3b1d1d; color: #ffd4cf; }
+.dev-did { margin-top: 0.3em; font-size: 0.8em; color: #a7f3d0; }
+.dev-typing { display: inline-flex; gap: 0.3em; padding: 0.2em 0; }
+.dev-typing i { width: 0.42em; height: 0.42em; border-radius: 50%; background: #9aa3ae; animation: dev-dot 1s infinite ease-in-out; }
+.dev-typing i:nth-child(2) { animation-delay: 0.15s; }
+.dev-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dev-dot { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+.dev-ask { flex: none; display: flex; gap: 0.4em; padding: 2cqw 4cqw 1cqw; }
+.dev-ask input, .dev-notes input { flex: 1; min-width: 0; padding: 0.5em 0.9em; border-radius: 999px; border: 1px solid #374151; background: #0d1118; color: #eef1f5; font: inherit; }
+.dev-ask button { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: #7a55e8; color: #fff; flex: none; }
+.dev-ask button:disabled { opacity: 0.4; }
+.dev-camera { position: relative; height: 100%; background: #000; display: flex; align-items: center; justify-content: center; }
+.dev-camera video { width: 100%; height: 100%; object-fit: cover; }
+.dev-viewfinder { display: flex; flex-direction: column; align-items: center; gap: 0.7em; padding: 0 8cqw; text-align: center; color: #c3cad3; }
+.dev-shutter { position: absolute; bottom: 4cqw; left: 50%; transform: translateX(-50%); width: 15cqw; height: 15cqw; border-radius: 50%; border: 0.9cqw solid #fff; background: rgba(255, 255, 255, 0.25); }
+.dev-calc { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 4cqw 2cqw; }
+.dev-calc-out { display: block; text-align: right; font-size: 2.6em; font-weight: 500; padding: 0.2em 0.1em; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dev-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4cqw; }
+.dev-keys button { aspect-ratio: 1.25; border-radius: 3cqw; background: #1f2937; color: #eef1f5; font-size: 1.3em; font-variant-numeric: tabular-nums; }
+.dev-keys button.op { background: #374151; }
+.dev-keys button.eq { grid-column: 1 / -1; aspect-ratio: auto; padding: 0.5em 0; background: #c8641e; color: #fff; }
+.dev-keys button:active { filter: brightness(1.3); }
+.dev-notes { padding: 1cqw 4cqw; display: flex; flex-direction: column; gap: 0.7em; }
+.dev-notes form { display: flex; gap: 0.4em; }
+.dev-notes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4em; }
+.dev-notes li { display: flex; justify-content: space-between; gap: 0.5em; padding: 0.55em 0.75em; border-radius: 0.8em; background: #1f2937; overflow-wrap: anywhere; }
+.dev-notes li button { color: #9aa3ae; flex: none; }
+.dev-clock { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5em; }
+.dev-clock-time { font-size: 4em; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.dev-clock-time small { font-size: 0.4em; color: #9aa3ae; }
+.dev-watch { margin-top: 1.2em; font-size: 1.8em; font-variant-numeric: tabular-nums; }
+.dev-torch { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1em; text-align: center; padding: 0 8cqw; }
+.dev-torch button { display: grid; place-items: center; gap: 0.3em; width: 34cqw; height: 34cqw; border-radius: 50%; background: #1f2937; color: #9aa3ae; }
+.dev-torch.is-on { background: #1b2a1f; }
+.dev-torch.is-on button { background: #fde68a; color: #1f2937; box-shadow: 0 0 0 4cqw rgba(253, 230, 138, 0.18); }
+.dev-about { padding: 1cqw 5cqw 3cqw; display: flex; flex-direction: column; gap: 0.5em; }
+.dev-about h4 { font-size: 1.15em; font-weight: 600; }
+.dev-about dl { margin: 0.3em 0; display: flex; flex-direction: column; }
+.dev-about dl > div { display: flex; flex-direction: column; padding: 0.45em 0; border-top: 1px solid #1f2937; }
+.dev-about dt { font-size: 0.8em; color: #9aa3ae; }
+.dev-about dd { margin: 0; overflow-wrap: anywhere; }
+.dev-vol { display: inline-flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #c3cad3; }
+.dev-vol input { width: 40cqw; }
+.dev-torch button:disabled { opacity: 0.4; }
+@media (prefers-reduced-motion: reduce) { .dev-typing i { animation: none; opacity: 0.7; } }
