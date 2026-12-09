@@ -1,0 +1,4 @@
+Ref,Part,Side,X (mm),Y (mm),Width (mm),Height (mm)
+J1,USB-C charging port,top,18.00,10.00,9.00,3.30
+U8,Battery charger IC,top,8.00,22.00,4.00,4.00
+L1,Charger power inductor,top,28.00,22.00,5.00,5.00

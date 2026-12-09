@@ -1,6 +1,6 @@
-import React,{useState,useEffect,useLayoutEffect,useMemo,useRef,lazy,Suspense} from 'react';
+import React,{useState,useEffect,useLayoutEffect,useMemo,useRef,useCallback,lazy,Suspense} from 'react';
 import{createRoot}from'react-dom/client';
-import{Cloud,CloudOff,HardDrive,Wallet,Bookmark,Store,Calculator,Truck,Users,LogOut,Sun,Moon,Radar,Factory,ArrowDownToLine,ArrowRight,ArrowUpRight,ArrowUpDown,Check,CheckCircle2,ChevronLeft,ChevronRight,CircuitBoard,Cpu,Package,Plus,Search,TriangleAlert,Upload,X,Layers,Trash2,FileUp,MousePointerClick,Workflow,CircleHelp}from'lucide-react';
+import{Cloud,CloudOff,HardDrive,Wallet,Bookmark,Store,Calculator,Truck,Users,LogOut,Sun,Moon,Radar,Factory,ArrowDownToLine,ArrowRight,ArrowUpRight,ArrowUpDown,Check,CheckCircle2,ChevronLeft,ChevronRight,CircuitBoard,Cpu,Package,Plus,Search,TriangleAlert,Upload,X,Layers,Trash2,FileUp,MousePointerClick,Workflow,CircleHelp,Microscope,PackageOpen}from'lucide-react';
 import{seedParts,status,referenceBoard,isSamplePart}from'./data';
 import{parseBlueprint,parsePlacementTable,TYPE_LABELS,TYPE_CATEGORY,displayName,LIMITS,partPads,upgradePart,makePart}from'./blueprint';
 import{checkGlb,putFile,pruneBoardModels}from'./modelStore.js';
@@ -25,23 +25,24 @@ import ComponentDirectory from './ComponentDirectory.jsx';
 import Vendors from './Vendors.jsx';
 import SavedLists from './SavedLists.jsx';
 import{jobFromOrder}from'./production.js';
-import{openList,loadLists,revLetter,settleOpenBom,unsavedBom,startBomFor,stashDraft,listBoard}from'./savedLists.js';
+import{openList,loadLists,revLetter,settleOpenBom,unsavedBom,startBomFor,stashDraft,listBoard,saveList}from'./savedLists.js';
 import{nameFromData}from'./partName.js';
 import{selectPart}from'./autoSelect.js';
 import{learnParts,loadDetails,saveDetails}from'./partDetails.js';
 import Intro from './Intro.jsx';
 import TeamPanel from './TeamPanel.jsx';
 import Hub from './Hub.jsx';
+import{useTeardowns,TeardownsPage,LabHost,labHash,packFile,boardLabel,shortName,KIND,LAB_TAB,PAGE_OF_TAB,isLabPage,teardownRoute,boardsOfTeardown,listOfTeardown}from'./Teardown.jsx';
 import FactorySetup from './FactorySetup.jsx';
 import{HelpPanel,Tour}from'./Help.jsx';
 import{TOURS,loadTourState,markTour}from'./help.js';
-import{RouteMark,Route,LINES,LINE_OF,LINE_INK,HUB_INK,HOME,SITE,pageInfo,lineById,pageFromHash,hashOf,resolveLeaf}from'./brand.jsx';
+import{RouteMark,Route,ReelIcon,LINES,LINE_OF,LINE_INK,HUB_INK,HOME,SITE,pageInfo,lineById,pageFromHash,hashOf,resolveLeaf}from'./brand.jsx';
 import{buildIndex,lookupPart,knowledgeType,knowledgeCategory,manufacturerOf,KNOWLEDGE_CATEGORIES,loadPartMaster}from'./partMaster';
 import'./style.css';
 const Board=lazy(()=>import('./Board'));const BomTool=lazy(()=>import('./BomTool.jsx'));const FactoryLine=lazy(()=>import('./FactoryLine.jsx'));
 const fmt=n=>Number(n).toLocaleString('en-US');
 const usd=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
-// Three lines, Engineering, Supply and Production, plus Home. The pages, the hash codec ('#/<line>/<page>',
+// Four lines, Teardown, Engineering, Supply and Production, plus Home. The pages, the hash codec ('#/<line>/<page>',
 // old '#Page' links still work) and the brand live in brand.jsx. Each line reopens on its last-used page.
 const LAST_KEY='semicobot-line-pages-v1';
 const safeLoad=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
@@ -155,11 +156,59 @@ function App({user=null,onSignOut=null}){
  // The selected board is the board in every line: Board studio, the SMT line, the BOM tool and Production.
  const selectBoard=id=>{if(!id||id===activeBoardId)return;setActiveBoardId(id);setSelectedRef(null);setHovered(null);setListQuery('')};
  const openListSafe=id=>{const lb=listBoard(id);if(keepsOpenWork(id,lb))return null;const ok=openList(id);if(ok){setBomKey(k=>k+1);if(lb&&(lb==='reference'||boards.some(b=>b.id===lb)))selectBoard(lb)}return ok};
+ // The Teardown line: its packs, the Lab's saved projects and status, what the Lab is asked to open, and the
+ // view its tabs show. The Lab is mounted the first time a view tab opens and then kept (hidden elsewhere),
+ // so the open teardown and its edits survive a trip to another line.
+ const teardowns=useTeardowns();
+ const [labAt,setLabAt]=useState({hash:'#start',n:0});
+ const [labTab,setLabTab]=useState(()=>({tab:LAB_TAB[page]||'view',n:0}));
+ const [labSeen,setLabSeen]=useState(()=>isLabPage(page));
+ // The teardown the Lab has open ({id, title, mode, td}), for the hand-offs and the Route chip on its views.
+ const [labOpen,setLabOpen]=useState(null);
+ useEffect(()=>{if(isLabPage(page))setLabSeen(true);if(LAB_TAB[page])setLabTab(t=>t.tab===LAB_TAB[page]?t:{tab:LAB_TAB[page],n:t.n+1});if(page==='Teardowns')teardowns.reload()},[page]);// eslint-disable-line react-hooks/exhaustive-deps
+ // Open a saved project, the sample ('sample') or the start screen (null) on a view (a Lab view id).
+ const openLab=(project=null,tab='')=>{setLabAt(a=>({hash:labHash(project,tab),n:a.n+1}));setLabSeen(true);navigate(PAGE_OF_TAB[tab]||'Teardown model')};
+ // The Lab moved to another view itself (the agent, the stages, Make): the tab follows, while a view tab is showing.
+ const pageNow=useRef(page);pageNow.current=page;
+ const onLabTab=useRef(null);onLabTab.current=t=>{const to=PAGE_OF_TAB[t];if(to&&isLabPage(pageNow.current)&&to!==pageNow.current)navigate(to)};
+ const followLab=useCallback(t=>onLabTab.current?.(t),[]);
+ // Hand-off Teardown → Engineering: every KiCad board in a pack opens in Board studio, named after the
+ // product and the board, and keeps the teardown it came from (the Route chip shows it).
+ async function sendTeardownBoards(pack){if(!pack?.boards?.length)return;setBusy(true);try{const added=[];
+  for(const b of pack.boards){const r=await fetch(packFile(pack,b.kicad));if(!r.ok)throw Error(`${boardLabel(b.name)} of ${pack.title} could not be fetched.`);
+   const model=parseBlueprint(await r.text(),b.kicad.split('/').pop());
+   added.push(addBoard({...model,name:`${shortName(pack.title)} · ${boardLabel(b.name)}`,teardown:{id:pack.project||pack.slug,slug:pack.slug,title:pack.title,board:b.name}},{stay:true}))}
+  setActiveBoardId(added[0].id);setSelectedRef(null);navigate('Board studio',{handoff:true});
+  notify(`${added.length} board${added.length===1?'':'s'} from ${pack.title} ${added.length===1?'is':'are'} in Board studio, with ${added.reduce((n,b)=>n+b.parts.length,0)} components. Pick one with the board picker; Home offers Start a BOM for each.`)}
+ catch(e){notify(e.message||'The boards of this teardown could not be opened.')}finally{setBusy(false)}}
+ // Hand-offs from the open teardown. Boards: the Lab writes a KiCad board per circuit board (the same file its
+ // export makes) and Board studio opens each one, tagged with the teardown. BOM: its electronic parts become
+ // a draft saved list in Supply, linked to the teardown and its first board, opened in the BOM tool, where
+ // Get prices asks the suppliers with the site's keys. The Lab's code for both loads only when used.
+ async function sendOpenBoards(){const o=labOpen;if(!o?.td)return;setBusy(true);try{const {boardFiles}=await import('./teardown/lib/handoff.ts');
+  const files=boardFiles(o.td);if(!files.length){notify(`${o.title} has no circuit board to send.`);return}
+  const pack=teardowns.packs.find(p=>p.project===o.id),added=[];
+  for(const f of files){const model=parseBlueprint(f.text,f.fileName);
+   added.push(addBoard({...model,name:`${shortName(o.title)} · ${boardLabel(f.label)}`,teardown:{id:o.id,slug:pack?.slug,title:o.title,board:f.id}},{stay:true}))}
+  setActiveBoardId(added[0].id);setSelectedRef(null);navigate('Board studio',{handoff:true});
+  notify(`${added.length} board${added.length===1?'':'s'} from ${o.title} ${added.length===1?'is':'are'} in Board studio, with ${added.reduce((n,b)=>n+b.parts.length,0)} components.`)}
+ catch(e){notify(e.message||'The boards of this teardown could not be opened.')}finally{setBusy(false)}}
+ async function priceOpenBom(){const o=labOpen;if(!o?.td)return;
+  const had=listOfTeardown(o.id,loadLists());if(had){const r=openListSafe(had.id);if(r){notify(`${had.name} is open in the BOM tool.`);navigate('BOM tool',{handoff:true})}else if(r===false)notify('That saved list is no longer in this browser.');return}
+  const {bomRows}=await import('./teardown/lib/handoff.ts');const rows=bomRows(o.td);
+  if(!rows.length){notify(`${o.title} has no electronic parts to price.`);return}
+  const board=boardsOfTeardown(o.id,boards)[0]||null;
+  const saved=saveList({project:`${shortName(o.title)} teardown`.slice(0,80),from:board?.name||o.title,rows,boards:100,...(board?{fromBoard:board.id}:{}),teardown:{id:o.id,title:o.title}},{},{status:'draft'});
+  if(!saved){notify('Storage full: the BOM could not be saved.');return}
+  const r=openListSafe(saved.entry.id);if(r){notify(`${rows.length} part lines from ${o.title} are in the BOM tool as a draft list. Get prices asks the suppliers.`);navigate('BOM tool',{handoff:true})}}
  const startBom=id=>{if(!startBomFor(id)){notify('Storage full: the BOM could not be started.');return}selectBoard(id);setBomKey(k=>k+1);navigate('BOM tool',{handoff:true})};
  // Everything Search and jump can open: the lines, each line's pages and actions, inventory parts, saved lists and boards.
  const paletteItems=()=>{const go=(p,o)=>()=>navigate(p,o);
   const mark=({size})=><RouteMark size={size} className="palette-mark"/>;
   const actions={
+   teardown:[{label:'Take apart a product',hint:'Lab · from photos and a description',keys:'teardown reverse engineer photo product',icon:Microscope,run:()=>openLab(null)},
+    {label:'Open the sample teardown',hint:'Lab · a portable Bluetooth speaker',keys:'sample speaker teardown',icon:Microscope,run:()=>openLab('sample')},
+    ...teardowns.packs.filter(p=>p.boards?.length).map(p=>({label:`Send ${shortName(p.title)} boards to Board studio`,hint:`Teardowns · ${p.boards.length} KiCad board${p.boards.length===1?'':'s'}`,keys:'teardown kicad boards hand off engineering',icon:Layers,run:()=>sendTeardownBoards(p)}))],
    engineering:[{label:'Import a board blueprint',hint:'Board studio · Gerber, KiCad, pick-and-place, PDF, GLB',keys:'gerber kicad upload board',icon:FileUp,run:()=>{navigate('Board studio');setModal('blueprint')}}],
    supply:[{label:'New quote from a Gerber',hint:'BOM tool · step 1, Bare PCB',keys:'upload gerber zip bare pcb',icon:Calculator,run:go('BOM tool')},
     {label:'Upload a BOM',hint:'BOM tool · Components',keys:'excel csv bom components',icon:Upload,run:go('BOM tool')},
@@ -175,12 +224,13 @@ function App({user=null,onSignOut=null}){
     {label:'Mark boards completed or dispatched',hint:'Dispatch',keys:'dispatch boards ship',icon:Truck,run:go('Dispatch')}]};
   const helpItems=[{group:'Help',label:'Help',hint:'every page, the tours and keyboard shortcuts',keys:'help how guide question',icon:CircleHelp,run:()=>setHelp(true)},
    ...TOURS.map(t=>({group:'Help',label:`Tour: ${t.title}`,hint:`${t.about} ${t.steps.length} steps`,keys:'tour guide walk through',icon:CircleHelp,run:()=>startTour(t.id)}))];
-  return [{group:'Lines',label:'Home',hint:'the three lines and what is waiting between them',icon:mark,run:go(HOME)},
+  return [{group:'Lines',label:'Home',hint:'the four lines and what is waiting between them',icon:mark,run:go(HOME)},
    ...LINES.map(l=>({group:'Lines',label:l.label,hint:l.pages.map(p=>p[1]).join(', '),icon:l.icon,run:()=>navigate(lastPage(l.id))})),
    ...LINES.flatMap(l=>[...l.pages.map(([leaf,label,I])=>({label,icon:I,run:go(leaf)})),...actions[l.id]].map(it=>({...it,group:l.label,groupIcon:l.icon}))),
    ...parts.slice(0,1500).map(p=>({group:'Parts',label:p.mpn,hint:[p.manufacturer,`${Number(p.stock||0).toLocaleString('en-IN')} in stock`,p.location].filter(Boolean).join(' · '),icon:Package,run:()=>openPart(p.id)})),
    ...loadLists().map(l=>({group:'Saved lists',label:l.name,hint:[l.customer,l.status,`${l.lines} lines`].filter(Boolean).join(' · '),icon:Bookmark,run:()=>{if(openListSafe(l.id))navigate('BOM tool')}})),
    ...helpItems,
+   ...teardowns.projects.map(p=>({group:'Teardowns',label:p.title,hint:[KIND[p.mode]||'Design',p.parts?`${p.parts} parts`:'',p.kept].filter(Boolean).join(' · '),icon:PackageOpen,run:()=>openLab(p.id)})),
    ...boards.map(b=>({group:'Boards',label:b.name,hint:`${b.parts?.length||0} components · ${b.source||''}`,icon:CircuitBoard,run:()=>{setActiveBoardId(b.id);navigate('Board studio')}}))]};
  // A rail tile opens its line's last-used page (the first page on the first visit).
  const lastPage=id=>{const p=lastPages.current[id];return LINE_OF[p]===id?p:lineById(id).pages[0][0]};
@@ -188,6 +238,7 @@ function App({user=null,onSignOut=null}){
  // another line runs the band wipe at the longer duration.
  const navigate=(p,{handoff=false,filter:f}={})=>{p=resolveLeaf(p);const root=document.documentElement;
   if(handoff&&LINE_OF[p]!==line){handoffBand.current=true;root.style.setProperty('--band-dur','var(--dur-3)');clearTimeout(bandTimer.current);bandTimer.current=setTimeout(()=>root.style.removeProperty('--band-dur'),700)}
+  if(LAB_TAB[p])setLabTab(t=>({tab:LAB_TAB[p],n:t.n+1}));
   const h=hashOf(p);if(location.hash!==h)location.hash=h;setPage(p);setQuery('');setFilter(f||'All components');setPageNo(1)};
  useEffect(()=>{setPageNo(1)},[query,category,filter]);
  // A new page opens at its top, not at the scroll position of the page before it.
@@ -315,13 +366,17 @@ function App({user=null,onSignOut=null}){
  // The Route chip beside the page title: the open board (Board studio, SMT line) or the open list (BOM tool),
  // with the list and the job it became, where they exist. Names only; no invented record numbers.
  const allBoards=[referenceBoard,...boards];
- const routeOf=()=>{if(!['Board studio','SMT line','BOM tool'].includes(page))return null;const lists=loadLists();let b=null,l=null;
-  if(page==='BOM tool'){const open=settleOpenBom();if(!open||!((open.rows||[]).length||open.project||open.listId))return null;l=lists.find(x=>x.id===open.listId)||null;b=(open.fromBoard&&allBoards.find(x=>x.id===open.fromBoard))||allBoards.find(x=>x.name===open.from)||null;
+ const routeOf=()=>{
+  if(isLabPage(page)){const r=teardownRoute(labOpen,{boards,lists:loadLists(),jobs:production.jobs});if(!r)return null;
+   return {records:r.records,open:k=>{if(k==='engineering'&&r.board){setActiveBoardId(r.board.id);navigate('Board studio',{handoff:true})}else if(k==='supply'&&r.list){if(openListSafe(r.list.id))navigate('BOM tool',{handoff:true})}else if(k==='production')navigate('Production',{handoff:true})}}}
+  if(!['Board studio','SMT line','BOM tool'].includes(page))return null;const lists=loadLists();let b=null,l=null,tdRec=null;
+  if(page==='BOM tool'){const open=settleOpenBom();if(!open||!((open.rows||[]).length||open.project||open.listId))return null;l=lists.find(x=>x.id===open.listId)||null;tdRec=open.teardown||null;b=(open.fromBoard&&allBoards.find(x=>x.id===open.fromBoard))||allBoards.find(x=>x.name===open.from)||null;
    if(!l)l={id:null,name:open.project||open.from||'Untitled BOM'}}
   else{b=board;l=lists.find(x=>x.state?.fromBoard===board.id)||lists.find(x=>!x.state?.fromBoard&&x.state?.from===board.name)||null}
   const j=l?.id?production.jobs.find(x=>x.id===l.jobId)||null:null;
-  return {records:{engineering:b&&{name:b.name+(b.revision?' rev '+b.revision:''),id:b.id},supply:l&&{name:l.name+(l.revision?' rev '+revLetter(l.revision):''),id:l.id},production:j&&{name:`${j.customer}, ${j.board} × ${j.qty}`,id:j.id}},
-   open:k=>{if(k==='engineering'&&b){setActiveBoardId(b.id);navigate('Board studio',{handoff:true})}else if(k==='supply'&&l?.id){if(openListSafe(l.id))navigate('BOM tool',{handoff:true})}else if(k==='production')navigate('Production',{handoff:true})}}};
+  tdRec=b?.teardown||tdRec||l?.state?.teardown||null;
+  return {records:{teardown:tdRec&&{name:tdRec.title,id:tdRec.id||tdRec.slug},engineering:b&&{name:b.name+(b.revision?' rev '+b.revision:''),id:b.id},supply:l&&{name:l.name+(l.revision?' rev '+revLetter(l.revision):''),id:l.id},production:j&&{name:`${j.customer}, ${j.board} × ${j.qty}`,id:j.id}},
+   open:k=>{if(k==='teardown'){if(tdRec?.id)openLab(tdRec.id);else navigate('Teardowns',{handoff:true})}else if(k==='engineering'&&b){setActiveBoardId(b.id);navigate('Board studio',{handoff:true})}else if(k==='supply'&&l?.id){if(openListSafe(l.id))navigate('BOM tool',{handoff:true})}else if(k==='production')navigate('Production',{handoff:true})}}};
  const route=routeOf();
  const tabCount=leaf=>leaf==='Inventory'?alerts.length:leaf==='Production'?production.jobs.filter(j=>!j.finished).length:0;
  const hideMenu=()=>{try{document.getElementById('account-menu')?.hidePopover?.()}catch{}};
@@ -332,9 +387,11 @@ function App({user=null,onSignOut=null}){
   <nav aria-label="Lines">{LINES.map(l=><button key={l.id} type="button" className={'rail-tile'+(line===l.id?' selected':'')} data-line={l.id} aria-current={line===l.id?'true':undefined} title={l.label} onClick={()=>navigate(lastPage(l.id))}><l.icon size={24}/><span>{l.label}</span></button>)}</nav></aside>
  <div className="app-shell"><header className="topbar"><div className="band-lead"><strong className="band-line">{lineObj?lineObj.label:SITE}</strong>{lineObj&&<nav className="line-tabs" aria-label={`${lineObj.label} pages`}>{lineObj.pages.map(([leaf,label])=>{const n=tabCount(leaf);return <button key={leaf} type="button" className={page===leaf?'selected':''} aria-current={page===leaf?'page':undefined} onClick={()=>navigate(leaf)}>{label}{n>0&&<> <b>{fmt(n)}</b></>}</button>})}</nav>}</div>
   <div className="topbar-right"><button type="button" className="palette-open" onClick={()=>setPalette(true)} aria-label="Search and jump (Ctrl K)" title="Search and jump (Ctrl K)"><Search size={16}/><span>Search or jump</span><kbd>Ctrl K</kbd></button>{hasSamples&&<span className="demo-label">Sample data</span>}<CloudBadge state={cloud} onRetry={()=>cloudRef.current?.sync()}/><div className="segmented currency-switch" role="group" aria-label="Currency" title={`1 USD = ₹${fx.inrPerUsd.toFixed(2)} · ${fx.source}`}>{['INR','USD'].map(c=><button key={c} type="button" className={currency===c?'active':''} aria-pressed={currency===c} onClick={()=>setCurrency(c)}>{c==='INR'?<>₹<span> INR</span></>:<>$<span> USD</span></>}</button>)}</div><button type="button" className="icon-button help-open" aria-label="Help (?)" title="Help (?)" aria-haspopup="dialog" onClick={()=>{setPalette(false);setHelp(true)}}><CircleHelp size={20}/></button><button type="button" className="icon-button theme-toggle" aria-label={theme==='light'?'Switch to dark theme':'Switch to light theme'} title={theme==='light'?'Dark theme':'Light theme'} onClick={()=>setTheme(t=>t==='light'?'dark':'light')}>{theme==='light'?<Moon size={20}/>:<Sun size={20}/>}</button><button type="button" className="avatar" popoverTarget="account-menu" aria-label={`Account: ${user?.name||SITE}`} title="Account">{initials(user)}</button></div></header>
- <main id="main"><div className="page-heading"><div><h1>{info?info.label:'Home'}</h1>{route&&<Route records={route.records} current={line} onOpen={route.open}/>}{info&&page!=='Board studio'&&<label className="board-select" title="The selected board is used in Engineering, Supply and Production"><CircuitBoard size={16} aria-hidden="true"/><span>Board</span><select value={board.id} onChange={e=>selectBoard(e.target.value)}><option value="reference">CTRL-01 · sample</option>{boards.map(b=><option key={b.id} value={b.id}>{b.name}{b.revision?' · '+b.revision:''}</option>)}</select></label>}</div><div className="heading-actions">{page==='Inventory'&&<><button className="button" onClick={()=>exportExcel()} disabled={busy}><ArrowDownToLine size={16}/>Export Excel</button><button className="button primary" onClick={()=>setModal('add')}><Plus size={16}/>Add component</button></>}{page==='Board studio'&&<><button className="button" onClick={()=>setModal('bom')} disabled={busy}><Upload size={16}/>Import BOM</button><button className="button primary" onClick={()=>setModal('blueprint')} disabled={busy}><FileUp size={16}/>Import blueprint</button></>}</div></div>
- {page===HOME&&!tours.flow&&!tour&&<div className="tour-offer" role="region" aria-label="Tour"><RouteMark size={24} className="tour-offer-mark"/><p><strong>New here?</strong> A seven-step tour shows how one board travels from Engineering through Supply to Production.</p><div className="tour-offer-actions"><button type="button" className="button primary" onClick={()=>startTour('flow')}>Take the tour</button><button type="button" className="text-button" onClick={()=>setTours(markTour(user,'flow','closed'))}>Not now</button></div></div>}
- {page===HOME&&<Hub boards={boards} activeBoardId={activeBoardId} parts={parts} attention={alerts.length} lists={loadLists()} bomOpen={settleOpenBom()} production={production} hasSamples={hasSamples} onGo={(p,o={})=>navigate(o.line?lastPage(o.line):p,o)} onOpenBoard={id=>{setActiveBoardId(id);navigate('Board studio')}} onStartBom={startBom} onOpenList={id=>{const r=openListSafe(id);if(r)navigate('BOM tool',{handoff:true});else if(r===false)notify('That saved list is no longer in this browser.')}} onAddFiles={()=>setModal('blueprint')} onLoadSamples={loadSamples}/>}
+ <main id="main"><div className="page-heading"><div><h1>{info?info.label:'Home'}</h1>{route&&<Route records={route.records} current={line} onOpen={route.open}/>}{info&&page!=='Board studio'&&line!=='teardown'&&<label className="board-select" title="The selected board is used in Engineering, Supply and Production"><CircuitBoard size={16} aria-hidden="true"/><span>Board</span><select value={board.id} onChange={e=>selectBoard(e.target.value)}><option value="reference">CTRL-01 · sample</option>{boards.map(b=><option key={b.id} value={b.id}>{b.name}{b.revision?' · '+b.revision:''}</option>)}</select></label>}</div><div className="heading-actions">{isLabPage(page)&&labOpen?.td&&(()=>{const sent=boardsOfTeardown(labOpen.id,boards),list=listOfTeardown(labOpen.id,loadLists()),n=labOpen.td.parts.filter(x=>x.category==='pcb').length;return <>{n>0&&(sent.length?<button className="button handoff" data-line="engineering" onClick={()=>{setActiveBoardId(sent[0].id);navigate('Board studio',{handoff:true})}}><Layers size={16}/>Open {sent.length===1?'its board':'its boards'} in Board studio</button>:<button className="button handoff" data-line="engineering" disabled={busy} onClick={sendOpenBoards}><Layers size={16}/>Send {n===1?'its board':`its ${n} boards`} to Board studio</button>)}<button className="button primary handoff" data-line="supply" onClick={priceOpenBom}><ReelIcon size={16}/>{list?'Open its list in Supply':'Price its BOM in Supply'}</button></>})()}{page==='Teardowns'&&<><button className="button" onClick={()=>openLab('sample')}><Microscope size={16}/>Open the sample</button><button className="button primary" onClick={()=>openLab(null)}><Plus size={16}/>New teardown</button></>}{page==='Inventory'&&<><button className="button" onClick={()=>exportExcel()} disabled={busy}><ArrowDownToLine size={16}/>Export Excel</button><button className="button primary" onClick={()=>setModal('add')}><Plus size={16}/>Add component</button></>}{page==='Board studio'&&<><button className="button" onClick={()=>setModal('bom')} disabled={busy}><Upload size={16}/>Import BOM</button><button className="button primary" onClick={()=>setModal('blueprint')} disabled={busy}><FileUp size={16}/>Import blueprint</button></>}</div></div>
+ {page===HOME&&!tours.flow&&!tour&&<div className="tour-offer" role="region" aria-label="Tour"><RouteMark size={24} className="tour-offer-mark"/><p><strong>New here?</strong> A seven-step tour shows how one product travels from Teardown through Engineering and Supply to Production.</p><div className="tour-offer-actions"><button type="button" className="button primary" onClick={()=>startTour('flow')}>Take the tour</button><button type="button" className="text-button" onClick={()=>setTours(markTour(user,'flow','closed'))}>Not now</button></div></div>}
+ {page===HOME&&<Hub boards={boards} activeBoardId={activeBoardId} parts={parts} attention={alerts.length} lists={loadLists()} bomOpen={settleOpenBom()} production={production} hasSamples={hasSamples} onGo={(p,o={})=>navigate(o.line?lastPage(o.line):p,o)} onOpenBoard={id=>{setActiveBoardId(id);navigate('Board studio')}} onStartBom={startBom} onOpenList={id=>{const r=openListSafe(id);if(r)navigate('BOM tool',{handoff:true});else if(r===false)notify('That saved list is no longer in this browser.')}} onAddFiles={()=>setModal('blueprint')} onLoadSamples={loadSamples} teardowns={teardowns} onOpenLab={openLab} onSendBoards={sendTeardownBoards} busy={busy}/>}
+ {page==='Teardowns'&&<TeardownsPage data={teardowns} boards={boards} onOpenLab={openLab} onSendBoards={sendTeardownBoards} onOpenBoards={sent=>{setActiveBoardId(sent[0].id);navigate('Board studio',{handoff:true})}} busy={busy}/>}
+ {labSeen&&<LabHost request={labAt} tab={labTab.tab} tabKey={labTab.n} onTab={followLab} onOpen={setLabOpen} active={isLabPage(page)}/>}
   {page==='Inventory'&&(parts.length?<div className="stats-grid stock-stats">{[['Components',fmt(parts.length),'part numbers'],['Units in stock',fmt(stockUnits),'pcs'],['Stock value',money(stockValue),''],['Need attention',fmt(alerts.length),'low, out or end of life']].map(([k,v,u])=><div className="stat" key={k}><div className="stat-top"><span>{k}</span></div><div className="stat-value">{v}{u&&<small className="stat-unit">{'\u00a0'}{u}</small>}</div></div>)}</div>:stockEmpty)}
   {page==='Dispatch'&&<BoardFlow state={production} setState={setProduction} notify={notify} onOpenProduction={()=>navigate('Production')}/>}
  {page==='BOM tool'&&<Suspense fallback={<div className="board-placeholder">Loading BOM tool…</div>}><BomTool key={bomKey} onSelectBoard={selectBoard} parts={parts} boards={[referenceBoard,...boards]} activeBoardId={board.id} boardModel={boardModel} boardTypes={boardTypes||[]} knowledge={knowledge} api={api} notify={notify} onCompare={mpn=>{setCompareMpn(mpn);setModal('compare')}} onContinue={continueOrder} onOpenSavedLists={()=>navigate('Saved lists')} onVendors={()=>navigate('Vendors')} onGerberFiles={gerberForBom} onBoardFiles={boardForBom}/></Suspense>}

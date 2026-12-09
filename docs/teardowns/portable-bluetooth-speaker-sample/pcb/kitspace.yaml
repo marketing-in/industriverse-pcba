@@ -1,0 +1,7 @@
+summary: "Two-driver battery speaker in a two-piece ABS housing. One main board carries a Bluetooth audio module, a class-D amplifier and a linear Li-"
+color: green
+bom: 1-click-bom.tsv
+gerbers: pcb1/gerbers
+eda:
+  type: kicad
+  pcb: pcb1/portable-bluetooth-speaker-sample-pcb1.kicad_pcb

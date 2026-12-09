@@ -1,0 +1,14 @@
+%TF.GenerationSoftware,TeardownLab,TeardownLab,0.1*%
+%TF.FileFunction,Other,Ratsnest*%
+%TF.FilePolarity,Positive*%
+%FSLAX46Y46*%
+%MOMM*%
+%LPD*%
+G01*
+%ADD10C,0.0800*%
+D10*
+X18000000Y10000000D02*
+X8000000Y22000000D01*
+X28000000Y22000000D02*
+X8000000Y22000000D01*
+M02*

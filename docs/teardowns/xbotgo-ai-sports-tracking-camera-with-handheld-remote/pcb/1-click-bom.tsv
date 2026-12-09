@@ -1,0 +1,15 @@
+References	Qty	Description	Digikey	Mouser	RS	Newark	Farnell	LCSC	Manufacturer	MPN
+U1	1	AI vision processor, BGA, (assumed)								Rockchip RV11xx / RK35xx family
+U2	1	LPDDR memory, FBGA, (assumed)								LPDDR4 / LPDDR4X 2 to 4 GB
+U3	1	eMMC flash storage, BGA-153, (assumed)								eMMC 5.1, 32 to 64 GB
+U4	1	Power management IC, QFN, (assumed)								Rockchip RK8xx companion PMIC
+U5	1	Wi-Fi / Bluetooth module, Castellated module with shield can, (inferred)								AMPAK AP62xx family
+U6	1	Three-phase gimbal motor driver, QFN, (inferred)								TI DRV83xx family
+U7	1	6-axis IMU, LGA-14, (assumed)								Bosch BMI270
+SW1	1	Tact switch (front button), SMD tact switch, (inferred)								
+D1-D4	4	Green battery level LEDs, 0603 LED								
+MK1	1	MEMS microphone, Bottom-port MEMS, (inferred)								Knowles SPH06xx
+J1	1	USB-C charging port, USB-C 16-pin receptacle, (assumed)								
+U8	1	Battery charger IC, QFN, (assumed)								TI BQ2588x / BQ2589x family
+L1	1	Charger power inductor, Shielded SMD 5x5 mm, (assumed)								1 to 2.2 uH, 3 A
+U1	1	Remote 2.4 GHz radio SoC, QFN-32, (assumed)								Telink TLSR82xx

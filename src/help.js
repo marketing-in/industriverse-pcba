@@ -5,8 +5,32 @@
 import {LINES,HOME,PAGES} from './brand.jsx';
 
 export const PAGE_HELP={
- [HOME]:{what:'The three lines and what is waiting to cross from one to the next. Every number is real and opens the page it counts.',
+ [HOME]:{what:'The four lines and what is waiting to cross from one to the next. Every number is real and opens the page it counts.',
   how:['Add files to start with a board of your own, or load sample data to try everything first.','Start a BOM for a board that has no priced list.','Open a quotation that is ready to continue to production.']},
+ 'Teardowns':{what:'Products taken apart into parts, boards, wiring and a bill of materials, with every document each one produced.',
+  how:['Each teardown pack lists its report PDF, pictures, bill of materials, STEP models, Blender script and teardown data, ready to download.','Send its boards to Board studio: the KiCad board of every circuit board in the product opens in Engineering, ready for a BOM.','Open in the Lab opens it on the view tabs: Model, Power, BOM, Board, Fit, Code, Make and the rest.','Saved projects lists everything made in the Lab, on this computer or in this browser.']},
+ 'Teardown model':{what:'The open teardown as an exploded 3D model, with the wiring and the volts, amps and watts on each path.',
+  how:['Drag to turn, scroll to zoom, click a part for what it is, the evidence and what is still unknown.','Explode moves the parts apart; the wire kinds and a see-through housing are in the tray below the model.','Parts lists every part; the agent on the right takes a change in a sentence.']},
+ 'Teardown design':{what:'Change the design by hand: move or resize a part, the housing or a whole board, with a live fit check.',
+  how:['Drag a part in 3D or type its position and size in the panel on the right.','Undo and reset are always there; every other view and export follows the edit.']},
+ 'Teardown operate':{what:'Operate the product: press its buttons and watch the press travel along the wiring to the lights, motors and speakers.',
+  how:['Click a button on the model or in the list.','A product with wheels can be driven with the arrow keys or W A S D; one with a camera shows a camera view.']},
+ 'Teardown blocks':{what:'A block diagram of each board: what feeds it, what it drives, every supply rail and bus.',
+  how:['Click a block to see only its links.','The table lists every interface between the boards.']},
+ 'Teardown board':{what:'Each circuit board on its own: outline, holes, footprints, pads and routed copper, top and bottom, flat or in 3D.',
+  how:['Switch to 3D to spread the layers apart.','The fabrication preview is drawn from the board-house files the teardown generates.']},
+ 'Teardown fit':{what:'How everything fits the housing, and how each moulded part opens out of its tool.',
+  how:['Parts are coloured by fit: fits, tight, needs a cut-out, crosses the wall, overlaps.','Open the mould slides each housing part along its tool direction; the table gives wall, draft, shrink and cooling time.']},
+ 'Teardown power':{what:'Power from the input to every load, with what each part receives, passes on and uses.',
+  how:['Each branch shows volts, amps and watts.','Click a part to select it on every view.']},
+ 'Teardown params':{what:'Sliders for load, time at peak, supply voltage, temperature and battery capacity, with the current, heat and runtime they give.',
+  how:['Move a slider and watch input current, heat per part and battery life change.','The figures are estimates from the teardown, not measurements.']},
+ 'Teardown bom':{what:'The teardown’s bill of materials: reference, package or material, candidate part numbers, quantity and rough cost.',
+  how:['Each line says what its cost is based on.','Export it as CSV or Excel from the Export menu; send its boards to Board studio from Teardowns to price them in Supply.']},
+ 'Teardown code':{what:'Firmware: write a PlatformIO project for the design’s controller, or inspect a firmware file taken from the product.',
+  how:['Write the firmware uses Claude and matches the pin map to the board.','Upload a flash dump or an update file and rea inspects it on this computer.']},
+ 'Teardown make':{what:'The checks the design passes and fails, the cost by group, and every download in one place.',
+  how:['Everything (.zip) holds the report, STEP, Blender, KiCad and Kitspace files, the bill of materials and the data.','The product report (.pdf) is drawn in the browser and costs nothing.']},
  'Board studio':{what:'Open a customer board and check it in 2D and 3D.',
   how:['Import blueprint reads a Gerber ZIP, .kicad_pcb, pick-and-place .pos, ibom.html, a PDF or a picture.','Switch between 2D and 3D, then click a component to see its part, package and stock.','Import BOM links part numbers to the board when the CAD files have none.','The board you add or pick becomes the selected board on every line.']},
  'Board types':{what:'A library of common board types and the supporting parts each one needs.',
@@ -37,14 +61,20 @@ export const SHORTCUTS=[['Ctrl K or ⌘K','Search and jump to any page, part num
 
 // Tours: one for the whole flow, one per line. Each stays at seven steps or fewer.
 export const TOURS=[
- {id:'flow',title:'From board to shipped job',about:'The three lines and how one board travels through them.',steps:[
-  {page:HOME,target:['.sidebar nav[aria-label="Lines"]'],title:'Three lines',body:'Engineering prepares the board, Supply prices and buys it, Production builds and ships it. The rail opens any line.'},
+ {id:'flow',title:'From product to shipped job',about:'The four lines and how one product travels through them.',steps:[
+  {page:HOME,target:['.sidebar nav[aria-label="Lines"]'],title:'Four lines',body:'Teardown takes a product apart, Engineering prepares its boards, Supply prices and buys them, Production builds and ships them. The rail opens any line.'},
   {page:HOME,target:['.hub'],title:'Home',body:'What is on each line now, and what is waiting to cross to the next one. Every number opens the page it counts.'},
   {page:'Board studio',target:['.page-heading .heading-actions','.studio-layout'],title:'Start with a board',body:'Import blueprint reads a Gerber ZIP, KiCad board, pick-and-place file, PDF or picture. The board becomes the selected board on every line.'},
   {page:'BOM tool',target:['.page-heading .board-select'],title:'One selected board',body:'Pick another board here, or on any page, and the BOM tool, the SMT line and Jobs all switch to it. Your BOM for each board is kept.'},
   {page:'BOM tool',target:['nav[aria-label="BOM workflow"]'],title:'Price it in four steps',body:'Bare PCB, Components, Analysis and Quotation. Save the list, then continue it to production from the quotation.'},
   {page:'Production',target:['section[aria-label="Jobs on the floor"]','section[aria-label="New request"]'],title:'Build and ship',body:'The job follows twelve stages with quality gates, on your SMT lines, until Dispatch.'},
   {page:null,target:['.topbar .help-open'],title:'Help is always here',body:'Open Help for every page and the other tours. Ctrl\u00a0K searches pages, part numbers, lists and boards.'},
+ ]},
+ {id:'teardown',line:'teardown',title:'Teardown',about:'Take a product apart and hand its boards on.',steps:[
+  {page:'Teardowns',target:['section[aria-label="Teardown packs"]','main'],title:'Teardown packs',body:'Each product taken apart, with its parts, boards, estimated cost and every document it produced.'},
+  {page:'Teardowns',target:['.teardown-pack .handoff','section[aria-label="Teardown packs"]'],title:'Hand the boards on',body:'Send its boards to Board studio opens the KiCad board of each circuit board in Engineering, ready for a BOM.'},
+  {page:'Teardowns',target:['section[aria-label="Saved projects"]','main'],title:'Saved projects',body:'Everything made in the Lab, newest first. Open one to carry on where it was left.'},
+  {page:'Teardown model',target:['.lab-panel','main'],title:'The open teardown',body:'Model, Power, BOM, Board and the other tabs are views of one teardown. Describe or photograph a product, and the agent names every part and traces the power on each path.'},
  ]},
  {id:'engineering',line:'engineering',title:'Engineering',about:'Bring in a board and check it.',steps:[
   {page:'Board studio',target:['.page-heading .heading-actions'],title:'Import a board',body:'Import blueprint for Gerber, KiCad, pick-and-place, PDF or picture files. Import BOM adds part numbers the CAD files did not have.'},

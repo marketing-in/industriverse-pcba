@@ -1,0 +1,7 @@
+Ref,Part,Side,X (mm),Y (mm),Width (mm),Height (mm)
+SW1,Tact switch (front button),bottom,20.00,24.00,4.00,4.00
+D1-D4,Green battery level LEDs,bottom,15.50,4.00,1.60,0.80
+D1-D4.2,Green battery level LEDs,bottom,18.50,4.00,1.60,0.80
+D1-D4.3,Green battery level LEDs,bottom,21.50,4.00,1.60,0.80
+D1-D4.4,Green battery level LEDs,bottom,24.50,4.00,1.60,0.80
+MK1,MEMS microphone,bottom,20.00,34.00,3.50,2.70

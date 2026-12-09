@@ -1,10 +1,11 @@
 import React from 'react';
-import {FileUp,Database} from 'lucide-react';
+import {FileUp,Database,Layers,Microscope} from 'lucide-react';
 import {LINES,hashOf,Lamp} from './brand.jsx';
 import {stageInfo,STAGES,calendarOf,calendarText,jobState} from './production.js';
 import {revLetter} from './savedLists.js';
+import {waitingPacks,labState,shortName,KIND} from './Teardown.jsx';
 
-// Home: the Route map. Three lanes (what is on each line now) and two joints (what is waiting to cross
+// Home: the Route map. Four lanes (what is on each line now) and three joints (what is waiting to cross
 // to the next line), with real counts from this workspace only. Zero is written as a word.
 const num=v=>Number(v||0).toLocaleString('en-IN');
 const many=(k,one,more=one+'s')=>k===1?one:more;
@@ -25,8 +26,11 @@ function Joint({from,to,children,action}){
   <span className="joint-route" aria-hidden="true"><i data-line={from}/><i data-line={to}/></span>
   {children?<><p>{children}</p>{action}</>:<p className="joint-idle">Nothing waiting</p>}</div>}
 
-export default function Hub({boards=[],activeBoardId,parts=[],attention=0,lists=[],bomOpen=null,production,hasSamples,onGo,onOpenBoard,onStartBom,onOpenList,onAddFiles,onLoadSamples}){
+export default function Hub({boards=[],activeBoardId,parts=[],attention=0,lists=[],bomOpen=null,production,hasSamples,teardowns={packs:[],projects:[],status:null,loaded:false},onGo,onOpenBoard,onStartBom,onOpenList,onAddFiles,onLoadSamples,onOpenLab,onSendBoards,busy}){
  const Reel=lineOf('supply').icon;
+ // Teardown
+ const packs=teardowns.packs||[],projects=teardowns.projects||[],lab=labState(teardowns.status);
+ const tdBoards=packs.reduce((s,p)=>s+(p.boards?.length||0),0),waiting=waitingPacks(packs,boards),lastProject=projects[0]||null;
  // Engineering
  const gerber=boards.filter(b=>b.surface||b.gerberSource||/gerber/i.test(b.source||'')).length;
   const lastBoard=boards.find(b=>b.id===activeBoardId)||boards[boards.length-1]||null;
@@ -44,6 +48,19 @@ export default function Hub({boards=[],activeBoardId,parts=[],attention=0,lists=
  const order={Stopped:0,Hold:1,Rework:2,Running:3,Queued:4,Done:5};const shown=[...active].sort((a,b)=>order[a.state]-order[b.state]).slice(0,3);
  const firstRun=!boards.length;
  return <div className="hub">
+  <section className="hub-lane" data-line="teardown" aria-label="Teardown">
+   <LaneHead id="teardown" onGo={onGo}/>
+   <p className="lane-facts">
+    {packs.length?<><Fact value={packs.length} one="teardown pack" to="Teardowns" onGo={onGo}/> with {num(tdBoards)} {many(tdBoards,'board')}, </>:'No teardown packs yet, '}
+    {projects.length?<><Fact value={projects.length} one="saved project" to="Teardowns" onGo={onGo}/> in the Lab.</>:'nothing saved in the Lab.'}{' '}
+    {teardowns.loaded?(lab.on?'The agent is on.':'The agent is off.'):''}
+   </p>
+   {lastProject?<div className="lane-resume"><p>Last saved: <span className="mono">{lastProject.title}</span>, {KIND[lastProject.mode]||'Design'}</p><button type="button" className="button" onClick={()=>onOpenLab(lastProject.id)}>Resume in the Lab</button></div>
+    :<div className="lane-resume"><p className="muted">Take a product apart from photos or a description.</p><button type="button" className="button" onClick={()=>onOpenLab(null)}><Microscope size={16}/>Open the Lab</button></div>}
+  </section>
+  <Joint from="teardown" to="engineering" action={waiting.length?<button type="button" className="button handoff" data-line="engineering" disabled={busy} onClick={()=>onSendBoards(waiting[0])}><Layers size={16}/>Send its boards to Board studio</button>:null}>
+   {waiting.length?<>{num(waiting.length)} {many(waiting.length,'teardown has','teardowns have')} boards not in Board studio: <span className="mono">{shortName(waiting[0].title)}</span>, {num(waiting[0].boards.length)} {many(waiting[0].boards.length,'board')}{waiting.length>1?` and ${waiting.length-1} more`:''}</>:null}
+  </Joint>
   <section className="hub-lane" data-line="engineering" aria-label="Engineering">
    <LaneHead id="engineering" onGo={onGo}/>
    <p className="lane-facts">

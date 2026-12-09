@@ -1,0 +1,7 @@
+summary: "Lime-green soft-touch body with a built-in wide-angle camera, dark grey end caps printed 'XbotGo', a rotating round base and a clamp-style h"
+color: green
+bom: 1-click-bom.tsv
+gerbers: main-pcb/gerbers
+eda:
+  type: kicad
+  pcb: main-pcb/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb.kicad_pcb

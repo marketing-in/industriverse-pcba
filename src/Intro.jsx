@@ -2,9 +2,10 @@ import React,{useEffect,useState} from 'react';
 import {LINES,RouteMark,SITE} from './brand.jsx';
 
 // Front door: sign in, or create the admin account on first run. Without the local server sign-in is
-// off and one button opens the workspace for this tab. Beside the form, the three lines drawn static:
+// off and one button opens the workspace for this tab. Beside the form, the four lines drawn static:
 // the product's real structure, not a claim.
 const ABOUT={
+ teardown:'Products taken apart: parts, boards, wiring, an exploded 3D model and a bill of materials.',
  engineering:'Boards, Gerber files, part models and 3D board views.',
  supply:'Bare PCB, components, prices, stock and vendors.',
  production:'Jobs, the 3D SMT line, machines and dispatch.',
@@ -45,7 +46,7 @@ export default function Intro({auth,onSignedIn,onOpen}){
   <header className="intro-top"><span className="brand"><RouteMark/><span>{SITE}</span></span></header>
   <div className="intro-grid">
    <AdminPanel auth={auth} onSignedIn={onSignedIn} onOpen={onOpen}/>
-   <section className="intro-route" aria-label="The three lines">
+   <section className="intro-route" aria-label="The four lines">
     <p className="intro-name">{SITE}</p>
     <ol>{LINES.map(l=><li key={l.id} data-line={l.id}><span className="lane-mark" data-line={l.id}><l.icon size={24}/></span><div><strong>{l.label}</strong><p>{ABOUT[l.id]}</p></div></li>)}</ol>
    </section>

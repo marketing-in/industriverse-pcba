@@ -1,6 +1,8 @@
 import {createServer} from 'node:http';
 import {handleApi} from './api.mjs';
 import {storageConfig,inventoryBackend} from './hosted.mjs';
+// The Teardown line's API (the Lab's Express app) answers at /teardown/api/*, in this same server.
+import teardownApp from './server/teardown/index.mjs';
 import {readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:fs';
 // Part details looked up through SerpApi are kept in data/part-info.json, so each part number is
 // searched once. Written atomically (temp file, then rename).
@@ -23,6 +25,8 @@ const BODY_LIMIT=8*1024*1024;
 const readBody=req=>new Promise((resolve,reject)=>{const chunks=[];let size=0,over=false;req.on('data',chunk=>{if(over)return;size+=chunk.length;if(size>BODY_LIMIT){over=true;chunks.length=0;return}chunks.push(chunk)});req.on('end',()=>resolve(over?null:Buffer.concat(chunks)));req.on('error',reject)});
 const reply=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))};
 createServer(async(req,res)=>{try{
+ // The Lab reads its own bodies (JSON up to 40 MB, file uploads), so it gets the request untouched.
+ if(req.url.startsWith('/teardown/api/')){req.url=req.url.slice('/teardown'.length);return teardownApp(req,res)}
  let body;
  if(req.method==='POST'){
   if(Number(req.headers['content-length'])>BODY_LIMIT){req.resume();return reply(res,413,{error:'Request body is too large.'})}

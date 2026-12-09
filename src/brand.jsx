@@ -1,8 +1,8 @@
 import React from 'react';
-import {Layers,Factory,CircuitBoard,Workflow,Cpu,BookOpen,Calculator,Bookmark,BookMarked,Package,Wallet,Store,ClipboardList,Truck} from 'lucide-react';
+import {Layers,Factory,CircuitBoard,Workflow,Cpu,BookOpen,Calculator,Bookmark,BookMarked,Package,Wallet,Store,ClipboardList,Truck,PackageOpen,Boxes,Box,Move3d,Gamepad2,Network,Zap,SlidersHorizontal,Table2,Hammer} from 'lucide-react';
 
 // The brand of Industriverse PCBA: the reel glyph of Supply, the Route mark, the Route chip and the
-// three lines with their pages. The mark is three joined squares: Engineering, Supply, Production.
+// four lines with their pages. The mark is four joined squares: Teardown, Engineering, Supply, Production.
 
 // Supply's glyph: a component reel, drawn on the same 24 px grid and 2 px stroke as lucide.
 export function ReelIcon({size=24,strokeWidth=2,className='',...rest}){
@@ -12,20 +12,25 @@ export function ReelIcon({size=24,strokeWidth=2,className='',...rest}){
  </svg>;
 }
 
-// The product mark: three 6 px squares joined by a 1.5 px line, in the current colour.
+// The product mark: four 5 px squares joined by a 1.5 px line, in the current colour.
 export function RouteMark({size=28,className='brand-mark'}){
  return <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 28 28" className={className} aria-hidden="true" focusable="false">
-  <path d="M2 14h24" stroke="currentColor" strokeWidth="1.5"/>
-  <rect x="2" y="11" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="11" y="11" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="20" y="11" width="6" height="6" rx="1.5" fill="currentColor"/>
+  <path d="M1 14h26" stroke="currentColor" strokeWidth="1.5"/>
+  {[1,8,15,22].map(x=><rect key={x} x={x} y="11.5" width="5" height="5" rx="1.25" fill="currentColor"/>)}
  </svg>;
 }
 
 export const SITE='Industriverse PCBA';
 export const HOME='Home';
 // Each page is [leaf id, label, icon]. The leaf id is what navigate() and the child components use;
-// the label is what people read (Jobs is the leaf 'Production'). Engineering is the board work; the
+// the label is what people read (Jobs is the leaf 'Production'). Teardown comes first: taking a product
+// apart is where its boards and its bill of materials come from. Engineering is the board work; the
 // factory floor (the 3D SMT line and the machines) belongs to Production.
 export const LINES=[
+ // Teardown's pages after Teardowns are the views of the open teardown (the Lab in src/teardown): one model,
+ // many views, so the tab picks the view and the teardown stays open across them. A project's plan (from an
+ // idea or a board file) opens from the Lab's own Brainstorm step.
+ {id:'teardown',label:'Teardown',icon:PackageOpen,ink:'#5A3C9E',pages:[['Teardowns','Teardowns',Boxes],['Teardown model','Model',Box],['Teardown design','Design',Move3d],['Teardown operate','Operate',Gamepad2],['Teardown blocks','Blocks',Network],['Teardown board','Board',CircuitBoard],['Teardown fit','Fit',Package],['Teardown power','Power',Zap],['Teardown params','Params',SlidersHorizontal],['Teardown bom','BOM',Table2],['Teardown code','Code',Cpu],['Teardown make','Make',Hammer]]},
  {id:'engineering',label:'Engineering',icon:Layers,ink:'#0B6569',pages:[['Board studio','Board studio',CircuitBoard],['Board types','Board types',BookOpen]]},
  {id:'supply',label:'Supply',icon:ReelIcon,ink:'#8C2760',pages:[['BOM tool','BOM tool',Calculator],['Saved lists','Saved lists',Bookmark],['Part master','Part master',BookMarked],['Inventory','Inventory',Package],['Purchases','Purchases',Wallet],['Vendors','Vendors',Store]]},
  {id:'production',label:'Production',icon:Factory,ink:'#1F4FA8',pages:[['Production','Jobs',ClipboardList],['SMT line','SMT line',Workflow],['Machines','Machines',Cpu],['Dispatch','Dispatch',Truck]]},
@@ -38,7 +43,7 @@ export const LINE_OF=Object.fromEntries(PAGES.map(p=>[p.leaf,p.line]));
 export const lineById=id=>LINES.find(l=>l.id===id)||null;
 export const pageInfo=leaf=>PAGES.find(p=>p.leaf===leaf)||null;
 // Old links and bookmarks (#Overview, #Board%20studio, #Alerts …) keep working.
-export const LEGACY={Overview:HOME,Home:HOME,Help:HOME,Alerts:'Inventory',Sourcing:'Board studio','Component directory':'Part master',Jobs:'Production','3D line':'SMT line'};
+export const LEGACY={Overview:HOME,Home:HOME,Help:HOME,Alerts:'Inventory',Sourcing:'Board studio','Component directory':'Part master',Jobs:'Production','3D line':'SMT line',Teardown:'Teardowns',Lab:'Teardown model','Teardown lab':'Teardown model','Teardown plan':'Teardown model'};
 export const resolveLeaf=p=>{const x=LEGACY[p]||p;return LINE_OF[x]?x:HOME};
 // '#/' is Home, '#/<line>/<page>' a page (a page that moved line is still found by its name), '#/<line>' the line's last-used page; anything else is an old page name.
 export function pageFromHash(raw,last={}){
@@ -62,9 +67,9 @@ const LAMP_KIND={Running:'run',Hold:'hold',Rework:'hold',Stopped:'stop',Short:'s
 export function Lamp({state}){const k=LAMP_KIND[state]||'queued';
  return <span className={'lamp '+k}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">{SHAPES[k]}</svg>{state}</span>}
 
-// The Route chip: three nodes in fixed order, solid where the record exists in that line. A solid node
-// names its record on hover and opens it. records: {engineering:{name,kind}, supply:{…}, production:{…}}.
-const NOUN={engineering:'board',supply:'list',production:'job'};
+// The Route chip: four nodes in fixed order, solid where the record exists in that line. A solid node
+// names its record on hover and opens it. records: {teardown:{name}, engineering:{name,kind}, supply:{…}, production:{…}}.
+const NOUN={teardown:'teardown',engineering:'board',supply:'list',production:'job'};
 export function Route({records={},current=null,onOpen}){
  const said=LINES.map(l=>{const r=records[l.id];return r?`${NOUN[l.id]} ${r.name} in ${l.label}`:`no ${NOUN[l.id]} yet`}).join(', ');
  return <span className="route" role="group" aria-label={'Route: '+said}>

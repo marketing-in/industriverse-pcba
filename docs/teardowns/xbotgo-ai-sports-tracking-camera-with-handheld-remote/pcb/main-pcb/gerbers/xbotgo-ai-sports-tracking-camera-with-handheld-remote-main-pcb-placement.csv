@@ -1,0 +1,10 @@
+Ref,Part,Side,X (mm),Y (mm),Width (mm),Height (mm)
+camera-module,Wide-angle camera module,bottom,35.00,40.00,24.00,24.00
+U1,AI vision processor,top,23.00,40.00,14.00,14.00
+U2,LPDDR memory,top,43.00,44.00,10.00,12.00
+U3,eMMC flash storage,top,43.00,28.00,11.50,13.00
+U4,Power management IC,top,23.00,20.00,5.00,5.00
+U5,Wi-Fi / Bluetooth module,top,59.00,12.00,12.00,12.00
+U6,Three-phase gimbal motor driver,top,33.00,8.00,4.00,4.00
+U7,6-axis IMU,top,10.00,10.00,3.00,3.00
+passives,Decoupling capacitors and passives,top,10.00,30.00,1.00,0.50

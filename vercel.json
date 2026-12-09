@@ -1,12 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "vite build",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/index.js": { "maxDuration": 300 }
+    "api/index.js": { "maxDuration": 300 },
+    "api/teardown.mjs": { "maxDuration": 300, "memory": 1024, "includeFiles": "data/teardown/**" }
   },
   "rewrites": [
+    { "source": "/teardown/api/:path*", "destination": "/api/teardown?__path=:path*" },
     { "source": "/api/:path*", "destination": "/api?__path=:path*" }
   ],
   "headers": [

@@ -1,5 +1,5 @@
 // Help and tours: every page has help, every tour is short and points at pages that exist, and the
-// three lines hold the pages they should (the factory floor is in Production, no price sources page).
+// four lines hold the pages they should (the factory floor is in Production, no price sources page).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,rmSync} from 'node:fs';
@@ -26,8 +26,10 @@ test('every page of every line, and Home, has help with what it is for and how t
  assert.deepEqual(Object.keys(PAGE_HELP).sort(),entries.map(e=>e.leaf).sort(),'no help for a page that does not exist');
 });
 
-test('the lines: Engineering is the board work, the factory floor is in Production, no price sources page',()=>{
+test('the lines: Teardown comes first, Engineering is the board work, the factory floor is in Production, no price sources page',()=>{
  const byLine=l=>helpEntries().filter(e=>e.line===l).map(e=>e.label);
+ assert.deepEqual(brand.LINES.map(l=>l.id),['teardown','engineering','supply','production']);
+ assert.deepEqual(byLine('teardown'),['Teardowns','Model','Design','Operate','Blocks','Board','Fit','Power','Params','BOM','Code','Make'],'Teardowns, then the views of the open teardown');
  assert.deepEqual(byLine('engineering'),['Board studio','Board types']);
  assert.deepEqual(byLine('supply'),['BOM tool','Saved lists','Part master','Inventory','Purchases','Vendors']);
  assert.deepEqual(byLine('production'),['Jobs','SMT line','Machines','Dispatch']);
@@ -35,7 +37,7 @@ test('the lines: Engineering is the board work, the factory floor is in Producti
 });
 
 test('tours: one for the whole flow and one per line, seven steps or fewer, each step on a real page with a target',()=>{
- assert.deepEqual(TOURS.map(t=>t.id),['flow','engineering','supply','production']);
+ assert.deepEqual(TOURS.map(t=>t.id),['flow','teardown','engineering','supply','production']);
  const pages=new Set(helpEntries().map(e=>e.leaf));
  for(const t of TOURS){
   assert.ok(t.steps.length>=3&&t.steps.length<=7,`${t.id} has 3 to 7 steps`);
@@ -81,4 +83,9 @@ test('links: moved pages keep their old addresses, the removed page opens Home',
  assert.equal(pageFromHash('#/supply/price-sources',{supply:'Inventory'}),'Inventory','the removed page opens the line\'s last page');
  assert.equal(resolveLeaf('Integrations'),HOME);assert.equal(resolveLeaf('Price sources'),HOME);
  assert.equal(pageFromHash('#3D line'),'SMT line');
+ assert.equal(hashOf('Teardowns'),'#/teardown/teardowns');assert.equal(hashOf('Teardown bom'),'#/teardown/bom');assert.equal(hashOf('Teardown model'),'#/teardown/model');
+ assert.equal(pageFromHash('#/teardown/power'),'Teardown power');assert.equal(pageFromHash('#/teardown'),'Teardowns','a line address opens its first page');
+ assert.equal(pageFromHash('#/teardown',{teardown:'Teardown fit'}),'Teardown fit','or the page last used on it');
+ assert.equal(pageFromHash('#/teardown/lab',{teardown:'Teardown bom'}),'Teardown bom','the old Lab address opens the view last used');
+ assert.equal(pageFromHash('#/engineering/board-studio'),'Board studio','Teardown\'s Board view does not take Board studio\'s address');
 });

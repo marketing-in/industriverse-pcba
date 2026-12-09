@@ -1,14 +1,18 @@
 {
   "name": "industriverse-pcba",
   "version": "1.0.0",
-  "description": "Industriverse PCBA: a PCB assembly workspace in three lines. Engineering (board studio, board types), Supply (BOM tool, parts, purchases, vendors) and Production (jobs, SMT line, machines, dispatch).",
+  "description": "Industriverse PCBA: a PCB assembly workspace in four lines. Teardown (take a product apart into parts, boards and a BOM), Engineering (board studio, board types), Supply (BOM tool, parts, purchases, vendors) and Production (jobs, SMT line, machines, dispatch).",
   "main": "index.js",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "node scripts/teardown-packs.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "server": "node --env-file-if-exists=.env server.mjs",
     "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc -p tsconfig.teardown.json --noEmit",
+    "teardown:packs": "node scripts/teardown-packs.mjs",
+    "teardown:push": "sh scripts/teardown-push.sh",
+    "setup:rea": "npm install --prefix tools/rea --no-audit --no-fund",
     "env:sync": "node scripts/sync-env.mjs"
   },
   "keywords": [],
@@ -16,10 +20,14 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
     "exceljs": "^4.4.0",
+    "express": "^4.21.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "lucide-react": "^1.61.0",
+    "multer": "^2.5.0",
+    "pcb-stackup": "^4.2.8",
     "pdfjs-dist": "^6.4.299",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -27,7 +35,12 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.186.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "postcss": "^8.5.6",
+    "typescript": "^5.6.3",
     "vite": "^8.3.5"
   }
 }

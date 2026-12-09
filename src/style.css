@@ -4,7 +4,7 @@
    for everything people read, Sometype Mono for identifiers only. 12px minimum text, sentence case.
 
    Markup contracts this stylesheet relies on (keep class names exactly):
-   - data-line="engineering|supply|production" on <html>; absent on Home and sign-in. Before changing it the
+   - data-line="teardown|engineering|supply|production" on <html>; absent on Home and sign-in. Before changing it the
      shell writes the old ink to --line-prev on <html>; for a hand-off it sets --band-dur:var(--dur-3).
    - Shell: a.skip · aside.sidebar > a.brand(.selected on Home) > svg.brand-mark + span "Home" · nav[aria-label=Lines]
      > button.rail-tile[data-line](.selected) > svg + span{name}. div.app-shell > header.topbar > div.band-lead >
@@ -13,7 +13,7 @@
      (a span inside each currency button is hidden on phones, leaving the sign) · button.icon-button.theme-toggle ·
      button.avatar[popovertarget=account-menu]. div#account-menu[popover].menu sits outside .topbar and holds
      .menu-head (strong, small), p.menu-note and button.menu-item.
-   - Route chip: span.route > node, link, node, link, node in the order Engineering, Supply, Production. A node is
+   - Route chip: span.route > node, link, node, link, node, link, node in the order Teardown, Engineering, Supply, Production. A node is
      .route-node[data-line] with .filled where the record exists and .current for the line you are in (button,
      span or i), or i.node[data-line].on|.off; a link is i.route-link or any other <i> between nodes.
    - Lamp: span.lamp.run|hold|stop|queued|done > svg(14px shape) + word. Badge: span.badge.green|amber|red|neutral|line
@@ -35,10 +35,10 @@
  --bg:#EEF1F3;--sidebar:#E4E9ED;--surface:#FFFFFF;--surface-2:#F4F6F8;--stage:#DCE2E7;--float:#FFFFFF;
  --text:#10171E;--t2:#3D4955;--t3:#586573;--muted:var(--t2);--disabled:#8D98A3;
  --border:#76828E;--hair:#E2E7EB;--rule:#CBD3DA;
- --line-eng:#0B6569;--line-sup:#8C2760;--line-prod:#1F4FA8;
- --line-eng-hover:#084F53;--line-sup-hover:#721D4D;--line-prod-hover:#183F88;
- --line-eng-fg:#0B6569;--line-sup-fg:#8C2760;--line-prod-fg:#1F4FA8;
- --line-eng-soft:rgba(11,101,105,.10);--line-sup-soft:rgba(140,39,96,.10);--line-prod-soft:rgba(31,79,168,.10);
+ --line-tear:#5A3C9E;--line-eng:#0B6569;--line-sup:#8C2760;--line-prod:#1F4FA8;
+ --line-tear-hover:#47307E;--line-eng-hover:#084F53;--line-sup-hover:#721D4D;--line-prod-hover:#183F88;
+ --line-tear-fg:#5A3C9E;--line-eng-fg:#0B6569;--line-sup-fg:#8C2760;--line-prod-fg:#1F4FA8;
+ --line-tear-soft:rgba(90,60,158,.10);--line-eng-soft:rgba(11,101,105,.10);--line-sup-soft:rgba(140,39,96,.10);--line-prod-soft:rgba(31,79,168,.10);
  --line:#131B23;--line-hover:#2A3540;
  --accent:#131B23;--accent-hover:#2A3540;--accent-text:#131B23;--accent-soft:rgba(16,23,30,.07);--on-accent:#FFFFFF;
  --pill:#131B23;--pill-hover:#2A3540;--on-pill:#FFFFFF;
@@ -55,8 +55,8 @@
  --bg:#0D1318;--sidebar:#080C10;--surface:#151C23;--surface-2:#1B242D;--stage:#080C10;--float:#1E2832;
  --text:#E9EEF2;--t2:#B4BFC9;--t3:#8E9BA7;--disabled:#5F6B77;
  --border:#66737F;--hair:#222C36;--rule:#2D3843;
- --line-eng-fg:#52C5C7;--line-sup-fg:#EB8FC0;--line-prod-fg:#86ADF7;
- --line-eng-soft:rgba(82,197,199,.16);--line-sup-soft:rgba(235,143,192,.16);--line-prod-soft:rgba(134,173,247,.16);
+ --line-tear-fg:#B9A2F5;--line-eng-fg:#52C5C7;--line-sup-fg:#EB8FC0;--line-prod-fg:#86ADF7;
+ --line-tear-soft:rgba(185,162,245,.16);--line-eng-soft:rgba(82,197,199,.16);--line-sup-soft:rgba(235,143,192,.16);--line-prod-soft:rgba(134,173,247,.16);
  --line:#1B242D;--line-hover:#232E39;
  --accent:#E9EEF2;--accent-hover:#FFFFFF;--accent-text:#E9EEF2;--accent-soft:rgba(233,238,242,.10);--on-accent:#0D1318;
  --pill:#E9EEF2;--pill-hover:#FFFFFF;--on-pill:#0D1318;
@@ -64,12 +64,23 @@
  --lamp-amber:#F3BF4C;--on-lamp-amber:#0D1318;--red:#FF8D7D;--red-soft:rgba(255,141,125,.16);--on-state:#0D1318;
  --series-1:#D5DCE2;--series-3:#6E7B88;
  --shadow-1:none;--shadow-2:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.4);--shadow-3:0 4px 10px rgba(0,0,0,.4),0 20px 48px rgba(0,0,0,.55)}
+/* The site's tokens under --site-* names, for the Teardown Lab (src/teardown): its stylesheet uses some of the
+   same names (--stage, --ink, --rule, --ok) with other meanings, so it reads these instead. Each resolves on
+   :root, so it follows the theme and the line. */
+:root{--site-stage:var(--stage);--site-surface:var(--surface);--site-surface-2:var(--surface-2);--site-float:var(--float);
+ --site-text:var(--text);--site-t2:var(--t2);--site-t3:var(--t3);--site-hair:var(--hair);--site-rule:var(--rule);--site-border:var(--border);
+ --site-ink-rgb:var(--ink);--site-shade-rgb:var(--shade);--site-accent:var(--accent);--site-accent-soft:var(--accent-soft);--site-accent-text:var(--accent-text);
+ --site-pill:var(--pill);--site-pill-hover:var(--pill-hover);--site-on-pill:var(--on-pill);
+ --site-red:var(--red);--site-red-soft:var(--red-soft);--site-warning:var(--warning);--site-warning-soft:var(--warning-soft);--site-green:var(--green);
+ --site-shadow-2:var(--shadow-2);--site-sans:var(--sans);--site-mono:var(--mono);--site-r:var(--r);--site-r-lg:var(--r-lg)}
 /* Line scoping: the active line's ink for the band, and its fg ink for every "where am I" mark in the page. */
+:root[data-line="teardown"]{--line:var(--line-tear);--line-hover:var(--line-tear-hover);--accent:var(--line-tear-fg);--accent-text:var(--line-tear-fg);--accent-soft:var(--line-tear-soft);--accent-hover:var(--line-tear-hover)}
 :root[data-line="engineering"]{--line:var(--line-eng);--line-hover:var(--line-eng-hover);--accent:var(--line-eng-fg);--accent-text:var(--line-eng-fg);--accent-soft:var(--line-eng-soft);--accent-hover:var(--line-eng-hover)}
 :root[data-line="supply"]{--line:var(--line-sup);--line-hover:var(--line-sup-hover);--accent:var(--line-sup-fg);--accent-text:var(--line-sup-fg);--accent-soft:var(--line-sup-soft);--accent-hover:var(--line-sup-hover)}
 :root[data-line="production"]{--line:var(--line-prod);--line-hover:var(--line-prod-hover);--accent:var(--line-prod-fg);--accent-text:var(--line-prod-fg);--accent-soft:var(--line-prod-soft);--accent-hover:var(--line-prod-hover)}
 :root[data-theme="dark"][data-line]{--accent-hover:color-mix(in srgb,var(--accent) 80%,#fff)}
 /* Any element can name a line: rail tiles, lane marks, Route nodes, hand-off controls. */
+[data-line="teardown"]{--ln:var(--line-tear);--ln-hover:var(--line-tear-hover);--ln-fg:var(--line-tear-fg);--ln-soft:var(--line-tear-soft)}
 [data-line="engineering"]{--ln:var(--line-eng);--ln-hover:var(--line-eng-hover);--ln-fg:var(--line-eng-fg);--ln-soft:var(--line-eng-soft)}
 [data-line="supply"]{--ln:var(--line-sup);--ln-hover:var(--line-sup-hover);--ln-fg:var(--line-sup-fg);--ln-soft:var(--line-sup-soft)}
 [data-line="production"]{--ln:var(--line-prod);--ln-hover:var(--line-prod-hover);--ln-fg:var(--line-prod-fg);--ln-soft:var(--line-prod-soft)}
@@ -78,14 +89,14 @@
 @media (pointer:coarse){:root{--ctl:44px;--row-y:12px;--lamp-h:32px}
  :root[data-line="production"]{--ctl:56px;--row-y:14px;--fs-table:15px;--lamp-h:36px}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);line-height:1.43}button,input,select,textarea{font:inherit}button,a,input,select{touch-action:manipulation}
-button{cursor:pointer;color:inherit;border:0;background:none}button:disabled{cursor:not-allowed;color:var(--disabled)}button svg{flex-shrink:0}
+button{cursor:pointer;color:inherit;border:0;background:none}button:disabled:where(:not(.td-app *)){cursor:not-allowed;color:var(--disabled)}button svg{flex-shrink:0}
 button,select,input,a{transition:background-color var(--dur-1),border-color var(--dur-1),color var(--dur-1),box-shadow var(--dur-1)}
 a{color:var(--text);text-decoration:none}
 h1,h2,h3,h4,p{margin:0}h1{font-size:22px;letter-spacing:-.01em;font-weight:700;line-height:28px;text-wrap:balance}h2{font-size:16px;font-weight:600;line-height:22px;text-wrap:balance}h3{font-size:14px;font-weight:600;line-height:20px}
 p{line-height:1.5}small{font-size:12px;color:var(--t2)}strong,b{font-weight:600}code{font-family:var(--mono);font-variant-ligatures:none}
 input,select,textarea{border:1px solid var(--border);border-radius:var(--r);background:var(--surface);padding:0 10px;min-width:0;color:var(--text);min-height:var(--ctl)}textarea{padding:8px 10px}
-input:hover,select:hover,textarea:hover{border-color:var(--t3)}input:focus,select:focus,textarea:focus{border-color:var(--accent)}select option{background:var(--surface);color:var(--text)}
-input:disabled,select:disabled,textarea:disabled,input[readonly]{background:var(--surface-2)}input:disabled,select:disabled,textarea:disabled{color:var(--t2);cursor:not-allowed}
+input:hover:where(:not(.td-app *)),select:hover:where(:not(.td-app *)),textarea:hover:where(:not(.td-app *)){border-color:var(--t3)}input:focus:where(:not(.td-app *)),select:focus:where(:not(.td-app *)),textarea:focus:where(:not(.td-app *)){border-color:var(--accent)}select option:where(:not(.td-app *)){background:var(--surface);color:var(--text)}
+input:disabled:where(:not(.td-app *)),select:disabled:where(:not(.td-app *)),textarea:disabled:where(:not(.td-app *)),input[readonly]:where(:not(.td-app *)){background:var(--surface-2)}input:disabled:where(:not(.td-app *)),select:disabled:where(:not(.td-app *)),textarea:disabled:where(:not(.td-app *)){color:var(--t2);cursor:not-allowed}
 input[type=number]{text-align:right}
 input[type=checkbox],input[type=radio],input[type=range]{min-height:0;accent-color:var(--accent)}
 label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--t2)}
@@ -145,6 +156,7 @@ main{max-width:1480px;margin:0 auto;padding:24px 28px 40px}
 .button:disabled,.button.primary:disabled,.button:disabled:hover{background:var(--surface-2);border-color:var(--rule);color:var(--disabled);box-shadow:none}.button:disabled svg{color:var(--disabled)}
 .button.small{padding:0 10px;font-size:13px;min-height:28px}.button.full{width:100%}
 @media (pointer:coarse){.button.small{min-height:36px}}
+.button.handoff:not(.primary) .lucide-package-open,.button.handoff[data-line="teardown"]:not(.primary)>svg:first-child,.text-button.handoff .lucide-package-open{color:var(--line-tear-fg)}
 .button.handoff:not(.primary) .lucide-layers,.button.handoff[data-line="engineering"]:not(.primary)>svg:first-child,.text-button.handoff .lucide-layers{color:var(--line-eng-fg)}
 .button.handoff:not(.primary) .reel-icon,.button.handoff:not(.primary) .lucide-disc-3,.button.handoff[data-line="supply"]:not(.primary)>svg:first-child,.text-button.handoff .reel-icon{color:var(--line-sup-fg)}
 .button.handoff:not(.primary) .lucide-factory,.button.handoff[data-line="production"]:not(.primary)>svg:first-child,.text-button.handoff .lucide-factory{color:var(--line-prod-fg)}
@@ -178,8 +190,8 @@ main{max-width:1480px;margin:0 auto;padding:24px 28px 40px}
 .search-box input{padding:0;border:0;font-size:13px;outline:none;background:transparent;width:180px;color:var(--text);min-height:0;box-shadow:none}.search-box:focus-within{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}.search-box kbd{font:12px var(--mono);color:var(--t3);border:1px solid var(--border);border-radius:var(--r-sm);padding:0 4px}
 .filter-inputs select{font-size:13px;padding:0 8px;max-width:170px;height:32px;min-height:32px}
 .table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
-th{font-weight:500;font-size:12px;font-stretch:87.5%;letter-spacing:.01em;color:var(--t2);background:var(--surface-2);padding:8px 16px;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:1}th:first-child{width:34%}
-td{padding:var(--row-y) 16px;border-bottom:1px solid var(--hair);font-size:var(--fs-table);color:var(--t2)}tr:last-child td{border-bottom:0}tbody tr:hover{background:rgba(var(--ink),.04)}.price-note{display:block;font-size:12px;margin-top:2px;color:var(--t3)}
+th{font-weight:500;font-size:12px;font-stretch:87.5%;letter-spacing:.01em;color:var(--t2);background:var(--surface-2);padding:8px 16px;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:1}th:first-child:where(:not(.td-app *)){width:34%}
+td{padding:var(--row-y) 16px;border-bottom:1px solid var(--hair);font-size:var(--fs-table);color:var(--t2)}tr:last-child td:where(:not(.td-app *)){border-bottom:0}tbody tr:hover:where(:not(.td-app *)){background:rgba(var(--ink),.04)}.price-note{display:block;font-size:12px;margin-top:2px;color:var(--t3)}
 .part-link{display:flex;align-items:center;gap:10px;text-align:left;padding:0;color:var(--text);border-radius:var(--r-sm)}.part-link strong{font-size:13px;font-weight:600}.part-link:hover strong{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}.part-link small{display:block;font-size:12px;margin-top:1px;color:var(--t3)}
 .part-thumb{height:30px;width:30px;border:1px solid var(--hair);background:var(--surface-2);border-radius:var(--r);display:grid;place-items:center;color:var(--t2)}.part-thumb svg{width:16px;height:16px}.part-thumb.diode{color:var(--accent-text);background:var(--accent-soft)}
 .stock-unit{font-size:12px;color:var(--t3)}
@@ -1127,12 +1139,42 @@ dialog::backdrop{background:rgba(16,23,30,.45)}
 @media (max-width:1023px){.intro-grid{grid-template-columns:minmax(0,1fr);gap:40px;max-width:640px}.intro-admin{max-width:400px}}
 @media (max-width:480px){.intro-top{padding:0 16px}.intro-grid{padding:24px 16px 40px}.intro-admin{max-width:none;padding:16px}}
 
+/* The Lab (src/teardown) carries its own stylesheet, scoped to .td-app by scripts/scopeCss.mjs; inside it the
+   site's element rules give way to the browser's defaults, and the stateful ones above stop at .td-app
+   (:where(:not(.td-app *)), which adds no weight anywhere else). */
+/* ---- Teardown line: packs, saved projects and the Lab ----
+   .teardowns > p.lab-status(.off) · section.panel[aria-label="Teardown packs"] > ul.teardown-packs > li.teardown-pack >
+   img.pack-image + div.pack-body (h3, p.pack-facts, p.pack-summary, ul.pack-docs > li > a, div.pack-actions) ·
+   section.panel[aria-label="Saved projects"] > table.teardown-table · section.lab-panel > div.td-app > div.app (the Lab) */
+.teardowns{display:flex;flex-direction:column;gap:16px;max-width:1200px}
+.lab-status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text)}.lab-status svg{color:var(--accent-text);flex-shrink:0}
+.lab-status.off{color:var(--t2)}.lab-status.off svg{color:var(--t3)}
+.teardown-packs{list-style:none;margin:0;padding:0}
+.teardown-pack{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 20px;padding:16px;border-top:1px solid var(--hair)}.teardown-pack:first-child{border-top:0}
+.pack-image{display:block;width:200px;height:150px;object-fit:cover;border-radius:var(--r);background:var(--stage);border:1px solid var(--hair)}
+.pack-body{min-width:0;display:flex;flex-direction:column;gap:8px}
+.pack-body .title-row{flex-wrap:wrap}.pack-body h3{font-size:16px;line-height:22px;font-weight:600;color:var(--text)}
+.pack-facts{font-size:14px;color:var(--text)}.pack-facts b{font-weight:600;font-variant-numeric:tabular-nums}
+.pack-summary{font-size:13px;line-height:1.5;color:var(--t2);max-width:96ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pack-docs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.pack-docs a{display:inline-flex;align-items:center;gap:6px;min-height:28px;font-size:13px;color:var(--accent-text)}.pack-docs a:hover{text-decoration:underline;text-underline-offset:3px}
+.pack-docs a svg{color:var(--t3)}
+.pack-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.teardown-table td strong{font-weight:600;color:var(--text)}
+:root[data-line="teardown"] .line-tabs button{padding:0 10px}
+.lab-panel{border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden;background:var(--stage)}.lab-panel[hidden]{display:none}
+.lab-panel .td-app .app{height:max(560px,calc(100dvh - 176px))}
+@media (max-width:767px){.teardown-pack{grid-template-columns:minmax(0,1fr)}.pack-image{width:100%;height:auto;aspect-ratio:4/3}
+ .pack-actions .button{width:100%}.lab-panel .td-app .app{height:max(480px,calc(100dvh - 260px))}}
+
 /* ---- motion: the band changes ink, wiping from the rail side; reduced motion makes it instant ---- */
 .topbar::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--line);animation:band-a var(--band-dur,var(--dur-2)) var(--ease)}
+:root[data-line="teardown"] .topbar::before{animation-name:band-t}
 :root[data-line="engineering"] .topbar::before{animation-name:band-e}
 :root[data-line="supply"] .topbar::before{animation-name:band-s}
 :root[data-line="production"] .topbar::before{animation-name:band-p}
 @keyframes band-a{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes band-t{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes band-e{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes band-s{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes band-p{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
@@ -1159,7 +1201,7 @@ dialog::backdrop{background:rgba(16,23,30,.45)}
  .sidebar .brand .brand-mark{width:24px;height:24px}
  .sidebar .brand:hover{background:rgba(var(--ink),.06)}.sidebar .brand:focus-visible{outline-color:var(--accent)}
  .sidebar .brand.selected{background:var(--pill);color:var(--on-pill)}.sidebar .brand.selected:hover{background:var(--pill-hover)}
- .sidebar nav{flex:3;flex-direction:row;align-items:stretch;gap:0;margin:0}
+ .sidebar nav{flex:4;flex-direction:row;align-items:stretch;gap:0;margin:0}
  .rail-tile{flex:1;width:auto;height:60px;border-radius:0;gap:2px;font-stretch:75%}
  .rail-tile>span{position:static;width:auto;height:auto;overflow:hidden;clip:auto}
  .app-shell{margin-left:0;padding-bottom:calc(60px + env(safe-area-inset-bottom))}

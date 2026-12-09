@@ -1,0 +1,176 @@
+{
+ "packs": [
+  {
+   "slug": "xbotgo-ai-sports-tracking-camera-with-handheld-remote",
+   "title": "XbotGo AI sports tracking camera with handheld remote",
+   "category": "AI auto-tracking sports camera / motorised pan mount",
+   "summary": "Lime-green soft-touch body with a built-in wide-angle camera, dark grey end caps printed 'XbotGo', a rotating round base and a clamp-style holder on top, plus a separate grey key remote marked 'Xbot'. Only the exterior is shown, so every internal part (boards, cells, motor, chips) is inferred or assumed from the product class. Scale is estimated by assuming the lens bezel is about 40 mm wide; the main unit is taken as roughly 96 x 68 x 147 mm and the remote as 40 x 12 x 86 mm.",
+   "dimensionsMm": [
+    200,
+    75,
+    150
+   ],
+   "parts": 40,
+   "pieces": 116,
+   "connections": 31,
+   "unknowns": 9,
+   "estCostUsd": 85.81,
+   "madeAt": "2026-11-16T12:37:33.479Z",
+   "project": "p-mwj96jxa-3agl0e",
+   "boards": [
+    {
+     "name": "main-pcb",
+     "kicad": "pcb/main-pcb/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb.kicad_pcb",
+     "gerbers": [
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-B_Cu.gbr",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-B_Mask.gbr",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-B_Paste.gbr",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-B_SilkS.gbr",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-Edge_Cuts.gbr",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-F_Cu.gbr",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-F_Mask.gbr",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-F_Paste.gbr",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-F_SilkS.gbr",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-Ratsnest.gbr",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb-placement.csv",
+      "pcb/main-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-main-pcb.drl"
+     ]
+    },
+    {
+     "name": "power-pcb",
+     "kicad": "pcb/power-pcb/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb.kicad_pcb",
+     "gerbers": [
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-B_Cu.gbr",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-B_Mask.gbr",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-B_Paste.gbr",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-B_SilkS.gbr",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-Edge_Cuts.gbr",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-F_Cu.gbr",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-F_Mask.gbr",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-F_Paste.gbr",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-F_SilkS.gbr",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-Ratsnest.gbr",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb-placement.csv",
+      "pcb/power-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-power-pcb.drl"
+     ]
+    },
+    {
+     "name": "remote-pcb",
+     "kicad": "pcb/remote-pcb/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb.kicad_pcb",
+     "gerbers": [
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-B_Cu.gbr",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-B_Mask.gbr",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-B_Paste.gbr",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-B_SilkS.gbr",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-Edge_Cuts.gbr",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-F_Cu.gbr",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-F_Mask.gbr",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-F_Paste.gbr",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-F_SilkS.gbr",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-Ratsnest.gbr",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb-placement.csv",
+      "pcb/remote-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-remote-pcb.drl"
+     ]
+    },
+    {
+     "name": "ui-pcb",
+     "kicad": "pcb/ui-pcb/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb.kicad_pcb",
+     "gerbers": [
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-B_Cu.gbr",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-B_Mask.gbr",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-B_Paste.gbr",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-B_SilkS.gbr",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-Edge_Cuts.gbr",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-F_Cu.gbr",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-F_Mask.gbr",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-F_Paste.gbr",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-F_SilkS.gbr",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-Ratsnest.gbr",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb-placement.csv",
+      "pcb/ui-pcb/gerbers/xbotgo-ai-sports-tracking-camera-with-handheld-remote-ui-pcb.drl"
+     ]
+    }
+   ],
+   "bytes": 3193847,
+   "files": {
+    "report": "xbotgo-ai-sports-tracking-camera-with-handheld-remote-report.pdf",
+    "assembled": "images/xbotgo-ai-sports-tracking-camera-with-handheld-remote-assembled.jpg",
+    "exploded": "images/xbotgo-ai-sports-tracking-camera-with-handheld-remote-exploded.jpg",
+    "bom": "bom/xbotgo-ai-sports-tracking-camera-with-handheld-remote-bom.csv",
+    "step": "cad/xbotgo-ai-sports-tracking-camera-with-handheld-remote.step",
+    "stepExploded": "cad/xbotgo-ai-sports-tracking-camera-with-handheld-remote-exploded.step",
+    "blender": "render/xbotgo-ai-sports-tracking-camera-with-handheld-remote-blender.py",
+    "kitspaceBom": "pcb/1-click-bom.tsv",
+    "data": "data/xbotgo-ai-sports-tracking-camera-with-handheld-remote-teardown.json"
+   }
+  },
+  {
+   "slug": "portable-bluetooth-speaker-sample",
+   "title": "Portable Bluetooth speaker (sample)",
+   "category": "Consumer audio",
+   "summary": "Two-driver battery speaker in a two-piece ABS housing. One main board carries a Bluetooth audio module, a class-D amplifier and a linear Li-ion charger fed from USB-C. A single 18650 cell supplies the amplifier directly and the logic through a 3.3 V regulator.",
+   "dimensionsMm": [
+    150,
+    64,
+    66
+   ],
+   "parts": 26,
+   "pieces": 35,
+   "connections": 19,
+   "unknowns": 4,
+   "estCostUsd": 9.66,
+   "madeAt": "2026-11-16T00:00:00.000Z",
+   "project": "sample",
+   "boards": [
+    {
+     "name": "pcb1",
+     "kicad": "pcb/pcb1/portable-bluetooth-speaker-sample-pcb1.kicad_pcb",
+     "gerbers": [
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-B_Cu.gbr",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-B_Mask.gbr",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-B_Paste.gbr",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-B_SilkS.gbr",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-Edge_Cuts.gbr",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-F_Cu.gbr",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-F_Mask.gbr",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-F_Paste.gbr",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-F_SilkS.gbr",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-Ratsnest.gbr",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1-placement.csv",
+      "pcb/pcb1/gerbers/portable-bluetooth-speaker-sample-pcb1.drl"
+     ]
+    },
+    {
+     "name": "pcb2",
+     "kicad": "pcb/pcb2/portable-bluetooth-speaker-sample-pcb2.kicad_pcb",
+     "gerbers": [
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-B_Cu.gbr",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-B_Mask.gbr",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-B_Paste.gbr",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-B_SilkS.gbr",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-Edge_Cuts.gbr",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-F_Cu.gbr",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-F_Mask.gbr",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-F_Paste.gbr",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-F_SilkS.gbr",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-Ratsnest.gbr",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2-placement.csv",
+      "pcb/pcb2/gerbers/portable-bluetooth-speaker-sample-pcb2.drl"
+     ]
+    }
+   ],
+   "bytes": 1264916,
+   "files": {
+    "report": "portable-bluetooth-speaker-sample-report.pdf",
+    "assembled": "images/portable-bluetooth-speaker-sample-assembled.jpg",
+    "exploded": "images/portable-bluetooth-speaker-sample-exploded.jpg",
+    "bom": "bom/portable-bluetooth-speaker-sample-bom.csv",
+    "step": "cad/portable-bluetooth-speaker-sample.step",
+    "stepExploded": "cad/portable-bluetooth-speaker-sample-exploded.step",
+    "blender": "render/portable-bluetooth-speaker-sample-blender.py",
+    "kitspaceBom": "pcb/1-click-bom.tsv",
+    "data": "data/portable-bluetooth-speaker-sample-teardown.json"
+   }
+  }
+ ]
+}

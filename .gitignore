@@ -18,3 +18,6 @@ deliverables/*.mp4
 deliverables/*.mov
 deliverables/*.webm
 deliverables/*.mkv
+
+# The Teardown Lab's rea tool (npm run setup:rea) keeps its own Node and packages here
+tools/rea/node_modules

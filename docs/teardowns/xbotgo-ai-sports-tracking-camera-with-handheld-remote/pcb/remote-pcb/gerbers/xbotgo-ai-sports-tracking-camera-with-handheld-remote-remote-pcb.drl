@@ -1,0 +1,12 @@
+M48
+; Teardown Lab drill file: mounting holes and vias
+FMAT,2
+METRIC,TZ
+T1C0.30
+%
+G90
+G05
+T1
+X62.500Y19.000
+T0
+M30

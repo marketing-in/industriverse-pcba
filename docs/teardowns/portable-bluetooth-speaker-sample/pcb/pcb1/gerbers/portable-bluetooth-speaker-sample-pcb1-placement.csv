@@ -1,0 +1,14 @@
+Ref,Part,Side,X (mm),Y (mm),Width (mm),Height (mm)
+U1,Bluetooth audio SoC module,top,16.00,16.00,16.00,12.00
+ANT1,PCB trace antenna,top,16.00,2.50,14.00,3.00
+Y1,"Crystal, 24 MHz",top,30.00,20.00,3.20,2.50
+U5,3.3 V regulator,top,36.00,26.00,3.00,1.60
+U2,Class-D stereo amplifier,top,56.00,14.00,10.00,4.00
+FB1–FB4,Output ferrite beads,top,56.00,6.50,9.00,2.40
+C1,"Bulk capacitor, 470 µF",top,70.00,16.00,6.30,6.30
+U3,Li-ion charger,top,78.00,26.00,5.00,4.00
+"R1, R2","CC pull-down resistors, 5.1 kΩ",top,84.00,21.50,3.00,1.20
+J1,USB-C receptacle,top,88.00,30.50,9.00,7.50
+D1,Status LED,top,4.00,3.00,1.60,0.80
+MK1,MEMS microphone,top,92.00,4.00,3.80,3.00
+J3,Key board connector,top,8.00,30.00,7.00,3.50
