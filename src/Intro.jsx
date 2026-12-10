@@ -11,14 +11,15 @@ const ABOUT={
  supply:'What it costs to make, priced with your suppliers, with stock, purchases and vendors.',
 };
 
+// auth.fixed: the host set one login (APP_USER, APP_PASSWORD): a user name instead of an email, and no sign-up.
 function AdminPanel({auth,onSignedIn,onOpen}){
- const first=auth.enabled&&!auth.admin;
+ const fixed=!!auth.fixed,first=auth.enabled&&!auth.admin&&!fixed;
  const [tab,setTab]=useState('in'),[form,setForm]=useState({name:'',email:'',password:''}),[error,setError]=useState(''),[busy,setBusy]=useState(false);
- const signup=first||tab==='up';
+ const signup=!fixed&&(first||tab==='up');
  const set=k=>e=>setForm(f=>({...f,[k]:e.target.value}));
  const submit=async e=>{e.preventDefault();setBusy(true);setError('');
-  try{const r=await fetch(signup?'/api/auth/signup':'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(signup?form:{email:form.email,password:form.password})});
-   const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Sign-in failed. Check the email and password, then try again.');
+  try{const r=await fetch(signup?'/api/auth/signup':'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(signup?form:fixed?{name:form.email,password:form.password}:{email:form.email,password:form.password})});
+   const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||`Sign-in failed. Check the ${fixed?'user name':'email'} and password, then try again.`);
    onSignedIn(j.user)}
   catch(err){setError(err.message)}finally{setBusy(false)}};
  if(!auth.enabled)return <section className="intro-admin" aria-label="Admin">
@@ -28,15 +29,18 @@ function AdminPanel({auth,onSignedIn,onOpen}){
  return <section className="intro-admin" aria-label="Admin">
   <h1>{first?'Create the admin account':signup?'Create an account':'Sign in'}</h1>
   {first&&<p className="muted">The first account is the admin. It can add and remove the team later.</p>}
+  {fixed&&<p className="muted">This workspace is private. Sign in with the user name and password you were given.</p>}
   {auth.down&&<div className="notice" role="alert"><span><strong>The server did not answer.</strong> {auth.down} Try again.</span></div>}
   <form onSubmit={submit} className="intro-form">
    {signup&&<label>Name<input autoComplete="name" value={form.name} onChange={set('name')} required maxLength={60}/></label>}
-   <label>Email<input type="email" autoComplete={signup?'email':'username'} value={form.email} onChange={set('email')} required/></label>
+   {fixed
+    ?<label>User name<input autoComplete="username" autoCapitalize="none" spellCheck={false} value={form.email} onChange={set('email')} required maxLength={60}/></label>
+    :<label>Email<input type="email" autoComplete={signup?'email':'username'} value={form.email} onChange={set('email')} required/></label>}
    <label>Password<input type="password" autoComplete={signup?'new-password':'current-password'} value={form.password} onChange={set('password')} required minLength={signup?10:1} aria-describedby={signup?'pw-rule':undefined}/>{signup&&<small id="pw-rule">At least 10 characters</small>}</label>
    {error&&<p className="intro-error" role="alert">{error}</p>}
    <button type="submit" className="button primary full" disabled={busy} aria-busy={busy||undefined}>{signup?(busy?'Creating the account…':'Create account'):(busy?'Signing in…':'Sign in')}</button>
   </form>
-  {!first&&<button type="button" className="text-button intro-switch" onClick={()=>{setTab(signup?'in':'up');setError('')}}>{signup?'I have an account: sign in':'No account yet: create one'}</button>}
+  {!first&&!fixed&&<button type="button" className="text-button intro-switch" onClick={()=>{setTab(signup?'in':'up');setError('')}}>{signup?'I have an account: sign in':'No account yet: create one'}</button>}
  </section>;
 }
 

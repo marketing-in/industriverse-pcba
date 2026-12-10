@@ -77,6 +77,8 @@ export async function apiFetch(url: string, init: RequestInit = {}): Promise<Res
     return fetch(target, { ...init, headers });
   };
   let res = await send();
+  // The site's sign-in has run out: the page goes back to its sign-in screen (main.jsx), so no code prompt.
+  if (res.status === 401 && res.headers.get('x-signin') === 'required') return res;
   if (res.status === 401) {
     // Wrong or missing access code: ask once, then try again.
     const code = window.prompt('This site needs its access code to use the agent. Enter the code:');

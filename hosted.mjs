@@ -2,6 +2,7 @@
 // and the part-info cache live in a database: Supabase (preferred) or Upstash Redis, both called with
 // plain fetch. Without one the workspace stays closed: there is no open, sign-in-free mode online.
 import {handleApi} from './api.mjs';
+import {fixedAuth,siteLogin} from './siteLogin.mjs';
 import {clean as cleanDetails,keyOf} from './src/partDetails.js';
 
 export class StorageError extends Error{constructor(message,code=''){super(message);this.code=code}}
@@ -158,12 +159,13 @@ export function hostedStores(db,env={}){
   put:async(key,value)=>{try{await db.set(P+'part:'+key,JSON.stringify(value),PART_SECONDS)}catch{}}};
  return {auth,store}}
 
-// Public workspaces use DigiKey without opening the database or other integrations.
+// Public workspaces use DigiKey without opening the database or other integrations. APP_USER with
+// APP_PASSWORD puts such a workspace behind one login (siteLogin.mjs); without them it is open to anyone.
 export async function handleHosted(request,env=process.env,fetcher=fetch){
  try{
   if(env.REQUIRE_SIGNIN==='0'){
-   const {DIGIKEY_CLIENT_ID,DIGIKEY_CLIENT_SECRET}=env;
-   return await handleApi(request,{DIGIKEY_CLIENT_ID,DIGIKEY_CLIENT_SECRET},fetcher)||json({error:'Not found.'},404);
+   const {DIGIKEY_CLIENT_ID,DIGIKEY_CLIENT_SECRET}=env,login=siteLogin(env);
+   return await handleApi(request,{DIGIKEY_CLIENT_ID,DIGIKEY_CLIENT_SECRET,...(login&&{REQUIRE_SIGNIN:'1'})},fetcher,null,login&&fixedAuth(login))||json({error:'Not found.'},404);
   }
   const url=new URL(request.url),e={...env,REQUIRE_SIGNIN:'1'},cfg=storageConfig(env);
   if(!cfg||cfg.error){

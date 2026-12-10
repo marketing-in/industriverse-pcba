@@ -508,9 +508,10 @@ export async function sessionUser(request,env,auth){
  return u?{name:u.name,email:u.email,role:u.role}:null}
 async function handleAuth(request,url,env,auth){
  const secure=url.protocol==='https:'||!!env.REQUIRE_SIGNIN,attempts=auth?.attempts||memoryAttempts,state=auth?(await auth.load())||{}:null,users=usersOf(state);
- if(url.pathname==='/api/auth/state')return json(auth?{enabled:true,admin:users.some(u=>u.role==='admin'),user:await sessionUser(request,env,auth)}:{enabled:false,admin:false,user:null});
+ if(url.pathname==='/api/auth/state')return json(auth?{enabled:true,admin:!!auth.fixed||users.some(u=>u.role==='admin'),user:await sessionUser(request,env,auth),...(auth.fixed&&{fixed:true})}:{enabled:false,admin:false,user:null});
  if(!auth)return json({error:'Sign-in needs the local server (npm run server).'},404);
  if(url.pathname==='/api/auth/logout')return withCookie(json({ok:true}),'',0,secure);
+ if(auth.fixed)return fixedLogin(request,url,env,auth,state,attempts,secure);
  const save=next=>auth.save({...state,secret:state.secret,...next});
  // Team management: admin only.
  if(url.pathname==='/api/auth/users'||url.pathname==='/api/auth/remove'){
@@ -546,6 +547,20 @@ async function handleAuth(request,url,env,auth){
   return withCookie(json({user:{name:u.name,email,role:u.role}}),await makeSession(env.SESSION_SECRET||state.secret,email),SESSION_MS/1000,secure)}
  return json({error:'Not found.'},404);
 }
+// One login set by the host (siteLogin.mjs: APP_USER + APP_PASSWORD): a user name instead of an email, no sign-up,
+// no team. Both the name and the password are compared as SHA-256 digests in constant time, and every attempt
+// counts toward the 5-in-15-minutes lock, so the answer time and the lock say nothing about which part was wrong.
+const digest=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)));
+async function fixedLogin(request,url,env,auth,state,attempts,secure){
+ if(url.pathname!=='/api/auth/login')return json({error:'This site has one login. Ask the owner for it.'},403);
+ let body;try{body=await request.json()}catch{return json({error:'Send the form as JSON.'},400)}
+ const f=auth.fixed,name=String(body?.name??body?.email??'').trim().toLowerCase(),password=String(body?.password??'');
+ if(await attempts.add(f.name)>5)return json({error:'Too many wrong passwords. Try again in 15 minutes.'},429);
+ const nameOk=sameBytes(await digest(name),await digest(f.name)),passOk=sameBytes(await digest(password),await digest(f.password));
+ if(!(nameOk&&passOk))return json({error:'Wrong user name or password.'},401);
+ await attempts.clear(f.name);
+ const u=usersOf(state)[0];
+ return withCookie(json({user:{name:u.name,email:u.email,role:u.role}}),await makeSession(env.SESSION_SECRET||state.secret,u.email),SESSION_MS/1000,secure)}
 
 // Shared inventory in Supabase. Without a database this answers {enabled:false} and the browser keeps
 // its own copy. POST {parts:[changes], ledger:{orders, removed, moves, consumed}} applies one browser's

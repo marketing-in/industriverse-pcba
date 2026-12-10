@@ -55,7 +55,7 @@ const PENDING = 'teardown-lab:building';
 const newId = () => `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 import { type ConnectionKind, type Part, type Teardown, type Vec3 } from './lib/types';
 
-interface Status { hasKey: boolean; model: string; stored?: number; hosted?: boolean; locked?: boolean; rea: ReaStatus }
+interface Status { hasKey: boolean; model: string; stored?: number; hosted?: boolean; locked?: boolean; login?: boolean; rea: ReaStatus }
 type Tab = TabId;
 
 // The work views load on first use, so the app opens fast; React keeps the current view on screen
@@ -875,7 +875,9 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
             )}
 
             {status?.hosted && !status.locked && status.hasKey && (
-              <p className="hint">This is a hosted copy. The agent asks for the access code once. Your projects are kept in this browser.</p>
+              <p className="hint">{status.login
+                ? 'This is a hosted copy. You are signed in, so the agent works without a code. Your projects are kept in this browser.'
+                : 'This is a hosted copy. The agent asks for the access code once. Your projects are kept in this browser.'}</p>
             )}
           </section>
 

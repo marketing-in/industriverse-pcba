@@ -66,6 +66,9 @@ word ("don't need the factory line", 9 Dec 2026): do not bring it back.
 - Never spend Claude tokens to test: open a stored design (a teardown pack, a saved project) or replay a stored build.
 - The live sites are public: the Lab's agent stays behind `APP_PASSWORD` (`HOSTED && !PASSWORD` locks it). Never
   remove the gate; never write a key or the code into the repo.
+- The owner put both live sites behind one login (10 Dec 2026, "whole site"): `APP_USER` (a user name) with
+  `APP_PASSWORD`, plus `SESSION_SECRET`, all set in Vercel only (`siteLogin.mjs`, `fixedLogin` in `api.mjs`,
+  `loginGate` in the Lab's server). Never write the user name's password or the secret into the repo.
 - Real data only: a price, part number or stock figure appears only when a file, a supplier or the teardown gave it.
   Estimates say they are estimates. The Product BOM marks what is missing instead of filling it.
 - The owner wants the reference iPhone's level of detail in EVERY generation ("i need this much details in every generation"): never lower `DETAIL_STANDARD`, and test prompt or swarm changes offline with a stand-in client (`tests/teardownForms.test.mjs`), not with tokens.

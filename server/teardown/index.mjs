@@ -15,6 +15,7 @@ import { swarmBuild } from './swarm.mjs';
 import { deviceAssistant } from './assistant.mjs';
 import { cacheGet, cachePut, cacheStats, deleteProject, getProject, listProjects, requestKey, saveProject, validId } from './store.mjs';
 import { BRIEF_TOOL, FIRMWARE_TOOL, TEARDOWN_TOOL } from './schema.mjs';
+import { loginGate, siteLogin } from '../../siteLogin.mjs';
 
 const MODEL = process.env.CLAUDE_MODEL || 'claude-fable-5-2';
 // Firmware is written by a lower-cost model: Opus 5.5 is half the price of Fable 5.2 per token.
@@ -25,6 +26,8 @@ const ASSISTANT_MODEL = process.env.ASSISTANT_MODEL || 'claude-opus-5-5';
 const HOSTED = Boolean(process.env.VERCEL);
 // The access code that protects the paid endpoints. Required when hosted, optional on this computer.
 const PASSWORD = (process.env.APP_PASSWORD || '').trim();
+// The whole hosted site behind one login (APP_USER with APP_PASSWORD, see siteLogin.mjs). Off on this computer.
+const LOGIN = HOSTED ? siteLogin(process.env) : null;
 // How hard the model thinks on a full design. Medium is roughly twice as fast as high on this task.
 // A hosted copy defaults to low, to finish inside the host's time limit.
 const EFFORT = ['low', 'medium', 'high', 'xhigh', 'max'].includes(process.env.CLAUDE_EFFORT) ? process.env.CLAUDE_EFFORT : HOSTED ? 'low' : 'medium';
@@ -75,8 +78,11 @@ app.use(express.json({ limit: '40mb' }));
 // Anything that spends Claude credit needs the access code. Without a code set, a hosted copy
 // refuses outright: a public address must never be an open tap on the owner's key.
 const PAID = new Set(['/api/brief', '/api/analyze', '/api/build', '/api/firmware', '/api/firmware-gen', '/api/assistant']);
+// With the site login on, every route but the status check needs the site's session, and a signed-in
+// visitor uses the agent without typing the code again: the login already asked for it.
+app.use(loginGate(LOGIN));
 app.use((req, res, next) => {
-  if (!PAID.has(req.path) || (!HOSTED && !PASSWORD)) return next();
+  if (!PAID.has(req.path) || req.signedIn || (!HOSTED && !PASSWORD)) return next();
   if (!PASSWORD) {
     res.status(503).json({ error: 'The agent is switched off on this site: no access code is set. The owner adds APP_PASSWORD in the hosting settings.' });
     return;
@@ -99,7 +105,7 @@ app.use('/api/projects', (req, res, next) => {
 app.get('/api/status', async (_req, res) => {
   res.json({
     hasKey: hasKey(), model: MODEL, firmwareModel: FIRMWARE_MODEL, effort: EFFORT, stored: await cacheStats(),
-    hosted: HOSTED, locked: HOSTED && !PASSWORD,
+    hosted: HOSTED, locked: HOSTED && !PASSWORD, login: Boolean(LOGIN),
     rea: HOSTED ? { available: false, command: 'rea' } : await reaStatus(),
   });
 });
