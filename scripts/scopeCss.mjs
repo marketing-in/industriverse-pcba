@@ -1,6 +1,6 @@
 // The Teardown Lab's stylesheet (src/teardown/*.css) was written for a page of its own: it styles :root,
 // html, body and bare elements, names its own CSS variables and keyframes, and sizes in rem against a
-// 16 px root. Inside Industriverse PCBA (root 14 px, its own element styles) every rule is scoped to the
+// 16 px root. Inside Industriverse I to M (root 14 px, its own element styles) every rule is scoped to the
 // Lab's wrapper (.td-app), :root / html / body become that wrapper, keyframes are renamed td-*, rem becomes
 // a multiple of --td-rem (16 px), and the element types the site styles globally start from the browser's
 // defaults inside the Lab, as they did on its own page. The Lab's class names that the site also uses are

@@ -1,13 +1,14 @@
 ---
 name: industriverse-pcba
-description: Start here for any change to Industriverse PCBA (this repo) — a teardown workspace in three lines (Teardown → Engineering → Supply) with the Lab in src/teardown. Says what the site is now, the 14 steps of the flow, where each thing lives, the owner's standing rules (no push without "push", no tokens spent on tests, the Lab's APP_PASSWORD gate), how to run and verify it, and which of the other skills in .claude/skills applies to what and where its job lives in this repo (the BOM-tool skills were written for another codebase). Use before editing the site, the Lab, the product BOM, Board studio or the docs.
+description: Start here for any change to Industriverse I to M (this repo, folder industriverse-pcba) — a teardown workspace in three lines (Teardown → Engineering → Supply) with the Lab in src/teardown. Says what the site is now, the 14 steps of the flow, where each thing lives, the owner's standing rules (no push without "push", no tokens spent on tests, the Lab's APP_PASSWORD gate), how to run and verify it, and which of the other skills in .claude/skills applies to what and where its job lives in this repo (the BOM-tool skills were written for another codebase). Use before editing the site, the Lab, the product BOM, Board studio or the docs.
 ---
 
-# Industriverse PCBA: the map for this repo
+# Industriverse I to M: the map for this repo
 
 ## What the site is
 
-A teardown workspace. A product comes in (described in a sentence, from photos, or a board file to house), is taken
+The site is **Industriverse I to M** ("idea to manufacturing"; renamed from Industriverse PCBA at the owner's word,
+10 Dec 2026). The repository, Vercel projects and storage keys keep their old ids. A teardown workspace. A product comes in (described in a sentence, from photos, or a board file to house), is taken
 apart into parts, boards and a BOM, designed, and costed. Three lines, always in this order and colour: **Teardown**
 (violet), **Engineering** (teal), **Supply** (plum). There is no Production line any more (removed December 2026).
 
@@ -28,6 +29,8 @@ word ("don't need the factory line", 9 Dec 2026): do not bring it back.
 | Home (teardown first, then Engineering and Supply) | `src/Hub.jsx` |
 | The Lab (TypeScript) | `src/teardown/App.tsx`, `components/`, `lib/`; API `server/teardown/`, data `data/teardown/` |
 | Product 3D (Board studio's boards inside the product) | `src/teardown/components/Viewer3D.tsx` |
+| A product's boards in Board studio drawn as the product has them: each part's solids, colours, finish and height (`partLooks`, `withLooks`, `HANDOFF_VERSION` 2), a board's top is the face with its parts (`axes.sn`), dark boards keep their colour, KiCad mounting holes cut out | `src/teardown/lib/handoff.ts`, `src/teardown/lib/board.ts` (`topSide`), `src/partModels.js` (`lookBody`), `src/partSurface.js` (shared with Viewer3D), `src/blueprint.js` (`mountingHole`); test `tests/boardLook.test.mjs` |
+| The intro (pendulum hero): front door and `#/intro` | `src/components/ui/pendulum-wipe-hero.tsx` (shadcn layout, `@/` = `src/`; no Tailwind on purpose), `src/IntroHero.jsx`, `src/Intro.jsx`, `public/intro/charm-chip.svg` |
 | Real-looking forms: rounded bodies (`round`), finishes (`finish`), flex cables (`flex`) | data model `src/teardown/lib/types.ts`; drawn in `Viewer3D.tsx` (`roundedPlate`, `roundedTub`, `ribbon`, `applyFinish`); offered to the agent in `server/teardown/schema.mjs`, kept by `sanitize.mjs` |
 | Agent instructions: the level of detail every generation is held to (`DETAIL_STANDARD`), named real products modelled as they are | `server/teardown/prompt.mjs`; the team build with its finisher (cables between sub-assemblies, looks by id) `server/teardown/swarm.mjs`; the Level of detail check `src/teardown/lib/validate.ts` (`detailLevel`); plans cached under `rev` in `server/teardown/index.mjs` |
 | Operate's working screen for touchscreen products, with the Claude assistant that can operate the device | `src/teardown/lib/abilities.ts` (`screen`, `deviceFacts`), `src/teardown/components/DeviceScreen.tsx`, `server/teardown/assistant.mjs` (`/api/assistant`, gated) |
@@ -66,6 +69,9 @@ word ("don't need the factory line", 9 Dec 2026): do not bring it back.
   Estimates say they are estimates. The Product BOM marks what is missing instead of filling it.
 - The owner wants the reference iPhone's level of detail in EVERY generation ("i need this much details in every generation"): never lower `DETAIL_STANDARD`, and test prompt or swarm changes offline with a stand-in client (`tests/teardownForms.test.mjs`), not with tokens.
 - When the owner names a real product ("make the iphone"), they want it to look and be built like the real one: curves, glass, lenses, the inside with its flex cables. A hobby substitute from development boards is the wrong answer.
+- Board studio's 3D must look like the product's Model view ("i need like this image 1 like the 2 second one", 10 Dec
+  2026): a product's boards carry each part's look through the hand-off. Never fall back to bodies guessed from
+  footprint names for a teardown board, and keep the populated face as the top.
 - The owner writes tersely ("make it like the board studio", "factory line type of graphical interface"): read for
   intent, show screenshots, keep the flow one step at a time with the data carried.
 

@@ -83,7 +83,7 @@ export function excelRows({rows,detailsOf}){
 const styleHeader=ws=>{const h=ws.getRow(1);h.font={bold:true,color:{argb:'FFFFFFFF'}};h.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF131B23'}};h.alignment={vertical:'middle'};h.height=20;
  ws.views=[{state:'frozen',ySplit:1}];ws.autoFilter={from:{row:1,column:1},to:{row:1,column:ws.columnCount}}};
 export function buildWorkbook(ExcelJS,{board,rows,detailsOf,nodes=[],counts=new Map()}){
- const wb=new ExcelJS.Workbook();wb.creator='Industriverse PCBA';wb.created=new Date();
+ const wb=new ExcelJS.Workbook();wb.creator='Industriverse I to M';wb.created=new Date();
  const ws=wb.addWorksheet('Components');ws.columns=EXCEL_COLUMNS.map(([header,key,width])=>({header,key,width}));
  for(const r of excelRows({rows,detailsOf}))ws.addRow(r);
  ws.getColumn('description').alignment={wrapText:true,vertical:'top'};styleHeader(ws);

@@ -3,7 +3,7 @@ import {X,Download,Trash2,Mail,ClipboardList,Gavel,Truck} from 'lucide-react';
 import {cartGroups,cartCsv} from './bom.js';
 import {contactLink} from './BomOverview.jsx';
 
-// Purchase list and bids. The list is grouped per supplier: Industriverse PCBA never places orders, so each
+// Purchase list and bids. The list is grouped per supplier: Industriverse I to M never places orders, so each
 // supplier's lines download as CSV for that supplier's BOM upload. Bids record the price
 // asked of excess and broker sellers, with an email when the offer has a contact.
 function useDialog(){const ref=useRef(null),id=useId();useEffect(()=>{const prev=document.activeElement;ref.current.showModal();return()=>prev?.focus?.()},[]);return [ref,id]}

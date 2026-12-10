@@ -1,7 +1,7 @@
 import React from 'react';
 import {Layers,CircuitBoard,Cpu,BookOpen,Calculator,Bookmark,BookMarked,Package,Wallet,Store,PackageOpen,Boxes,Box,Move3d,Gamepad2,Network,Zap,SlidersHorizontal,Table2,ImagePlus,Coins} from 'lucide-react';
 
-// The brand of Industriverse PCBA: the reel glyph of Supply, the Route mark, the Route chip and the
+// The brand of Industriverse I to M: the reel glyph of Supply, the Route mark, the Route chip and the
 // three lines with their pages. The mark is three joined squares: Teardown, Engineering, Supply.
 
 // Supply's glyph: a component reel, drawn on the same 24 px grid and 2 px stroke as lucide.
@@ -20,7 +20,7 @@ export function RouteMark({size=28,className='brand-mark'}){
  </svg>;
 }
 
-export const SITE='Industriverse PCBA';
+export const SITE='Industriverse I to M';
 export const HOME='Home';
 // Each page is [leaf id, label, icon]. The leaf id is what navigate() and the child components use;
 // the label is what people read. The flow runs left to right:

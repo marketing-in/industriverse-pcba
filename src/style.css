@@ -1,4 +1,4 @@
-/* Industriverse PCBA · Benchlight. Cool steel neutrals, white silkscreen surfaces, 1px rules and no resting
+/* Industriverse I to M · Benchlight. Cool steel neutrals, white silkscreen surfaces, 1px rules and no resting
    shadows. One ink per line (Engineering teal, Supply plum, Production blue) owns the band and its rail tile;
    lamp colours (green, amber, red) report state only; primary buttons are bench ink in every line. Anek Latin
    for everything people read, Sometype Mono for identifiers only. 12px minimum text, sentence case.
@@ -26,7 +26,7 @@
      Layers, the reel, lucide Factory), or data-line on the control naming the destination.
    - Hub: .hub > section.hub-lane[data-line] (a.lane-head > span.lane-mark + h2, p.lane-facts with a.fact > b,
      .lane-resume, ul.hub-jobs > li > button.hub-job) and .hub-joint (span.joint-route > i[data-line] × 2, p, button).
-   - Sign-in: .intro > header.intro-top > .brand · .intro-grid > section.intro-admin (.intro-form, .intro-error) +
+   - Front door: .intro > the intro hero (.pwh-root) · .intro-grid#signin > section.intro-admin (.intro-form, .intro-error) +
      section.intro-route > p.intro-name + ol > li[data-line] > span.lane-mark + div(strong, p). */
 :root{font-family:var(--sans);-webkit-font-smoothing:antialiased;color:var(--text);background:var(--bg);font-synthesis:none;font-size:14px;font-weight:400;
  color-scheme:light;
@@ -1140,10 +1140,12 @@ dialog::backdrop{background:rgba(16,23,30,.45)}
 
 /* ---- sign-in: the form beside the Route drawn static ---- */
 .intro-loading{min-height:100vh;background:var(--bg)}
+/* The intro: the pendulum hero (src/components/ui/pendulum-wipe-hero.tsx) on the front door, and over the whole
+   workspace at #/intro. Below it on the front door, the sign-in and the three lines, reached by the hero's links. */
+.intro-page{position:fixed;inset:0;z-index:1000;background:#131B23}
+.intro #signin{min-height:100svh;box-sizing:border-box;align-content:center}
+.intro [id^="line-"]{scroll-margin-top:24px}
 .intro{min-height:100vh;background:var(--bg)}
-.intro-top{display:flex;align-items:center;height:52px;padding:0 20px;background:var(--line);color:#FFFFFF}
-:root[data-theme="dark"] .intro-top{border-bottom:1px solid #2D3843}
-.intro-top .brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:#FFFFFF}
 .intro-grid{max-width:1000px;margin:0 auto;padding:48px 20px 64px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:64px;align-items:start}
 .intro-admin{display:flex;flex-direction:column;gap:16px;padding:24px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg)}
 .intro-admin h1{font-size:22px;line-height:28px}
@@ -1160,7 +1162,7 @@ dialog::backdrop{background:rgba(16,23,30,.45)}
 .intro-route strong{display:block;font-size:16px;line-height:22px;font-weight:600;color:var(--text)}
 .intro-route li p{margin-top:2px;font-size:14px;color:var(--t2);max-width:52ch}
 @media (max-width:1023px){.intro-grid{grid-template-columns:minmax(0,1fr);gap:40px;max-width:640px}.intro-admin{max-width:400px}}
-@media (max-width:480px){.intro-top{padding:0 16px}.intro-grid{padding:24px 16px 40px}.intro-admin{max-width:none;padding:16px}}
+@media (max-width:480px){.intro-grid{padding:24px 16px 40px}.intro-admin{max-width:none;padding:16px}}
 
 /* The Lab (src/teardown) carries its own stylesheet, scoped to .td-app by scripts/scopeCss.mjs; inside it the
    site's element rules give way to the browser's defaults, and the stateful ones above stop at .td-app

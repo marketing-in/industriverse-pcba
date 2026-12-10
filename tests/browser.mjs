@@ -20,7 +20,7 @@ try{
  await page.goto(BASE);await page.evaluate(()=>localStorage.clear());await page.reload();
  // Intro page and admin panel: what the product does, then first-run sign-up (or sign-in with TEST_ADMIN_EMAIL / TEST_ADMIN_PASSWORD).
  const adminPanel=page.getByRole('region',{name:'Admin'});await adminPanel.waitFor();
- assert.equal(await page.getByRole('list',{name:'What Industriverse PCBA does'}).getByRole('listitem').count(),6);await page.getByRole('img',{name:/board moving through the seven machines/}).waitFor();
+ assert.equal(await page.getByRole('list',{name:'What Industriverse I to M does'}).getByRole('listitem').count(),6);await page.getByRole('img',{name:/board moving through the seven machines/}).waitFor();
  const ADMIN={name:'Line Admin',email:process.env.TEST_ADMIN_EMAIL||'admin@semicobot.test',password:process.env.TEST_ADMIN_PASSWORD||'test password 123'};
  const signIn=async()=>{const p=page.getByRole('region',{name:'Admin'});if(await p.getByRole('heading',{name:'Create the admin account'}).count()){await p.getByLabel('Name').fill(ADMIN.name);await p.getByLabel('Email').fill(ADMIN.email);await p.getByLabel('Password').fill(ADMIN.password);await p.getByRole('button',{name:'Create account'}).click()}
   else{await p.getByLabel('Email').fill(ADMIN.email);await p.getByLabel('Password').fill(ADMIN.password);await p.getByRole('button',{name:'Sign in'}).click()}};

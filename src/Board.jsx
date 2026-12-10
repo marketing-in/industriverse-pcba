@@ -2,6 +2,8 @@ import React,{useEffect,useMemo,useRef,useState} from 'react';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {Maximize2,Minimize2,RotateCcw,ZoomIn,ZoomOut,Box,Layers,Layers3,FlipVertical2,Hand,Play,Square,Download,Upload,Eye,EyeOff} from 'lucide-react';
 import {partDetail,synthTraces} from './boardDetail.js';
 import {buildBody} from './partModels.js';
@@ -95,10 +97,10 @@ export function buildBoard(group,board,parts,s,models={}){
  if(holeGeos.length){const merged=mergeGeometries(holeGeos,false);if(merged){const hm=new THREE.Mesh(merged,mat(0x1c2a27,.2,.8));hm.userData.layer='core';group.add(hm)}holeGeos.forEach(g=>g.dispose())}
  // Component bodies: package-specific models (see partModels.js), seated on the board face.
  for(const p of parts){
-  const body=buildBody(THREE,p,s,{mat,partPads});const mesh=body.mesh,h=body.h;
+  const body=buildBody(THREE,p,s,{mat,partPads,RoundedBox:RoundedBoxGeometry});const mesh=body.mesh,h=body.h;
   const sign=p.side==='bottom'?-1:1;const lift=p.pads||board.image?.02:.06;
   mesh.position.set(p.x*s,sign*(THICK/2+lift+h/2),p.y*s);mesh.rotation.y=p.rot*Math.PI/180;
-  mesh.userData={part:p,kind:body.kind,h,lift,layer:'parts-'+(p.side==='bottom'?'bottom':'top')};
+  mesh.userData={part:p,kind:body.kind,h,lift,layer:'parts-'+(p.side==='bottom'?'bottom':'top'),...(body.look?{model:body.look}:{})};
   // A part number with a component model attached: the model replaces this body once it has loaded.
   const model=modelFor(models,p.mpn);if(model){mesh.userData.modelKey='part:'+keyOf(p.mpn);mesh.userData.modelMeta=model}
   // Suggested (not yet confirmed) parts: translucent blue, so they read as a plan rather than a placed part.
@@ -114,7 +116,7 @@ export function buildBoard(group,board,parts,s,models={}){
   for(const side of ['top','bottom']){
    const segs=(routing[side]||[]).slice(0,LIMITS.traces);if(!segs.length)continue;const geos=[];const y=(side==='top'?1:-1)*(THICK/2+th/2+.0015);
    for(const [x1,y1,x2,y2] of segs){const dx=(x2-x1)*s,dz=(y2-y1)*s,L=Math.hypot(dx,dz);if(L<1e-5)continue;const g=new THREE.BoxGeometry(L+tw,th,tw);g.rotateY(Math.atan2(-dz,dx));g.translate((x1+x2)/2*s,y,(y1+y2)/2*s);geos.push(g)}
-   if(geos.length){const merged=mergeGeometries(geos,false);if(merged){const m=new THREE.Mesh(merged,mat(side==='top'?0x2f9468:0x2a8a5f,.25,.45));m.receiveShadow=true;m.userData.layer='copper-'+side;group.add(m)}geos.forEach(g=>g.dispose())}
+   if(geos.length){const merged=mergeGeometries(geos,false);if(merged){const m=new THREE.Mesh(merged,mat(maskHex(side==='top'?2.2:2,side==='top'?0x2f9468:0x2a8a5f),.25,.45));m.receiveShadow=true;m.userData.layer='copper-'+side;group.add(m)}geos.forEach(g=>g.dispose())}
   }
   if(routing.vias.length){const ring=[],hole=[];for(const [x,y] of routing.vias.slice(0,800)){const r=new THREE.CylinderGeometry(.42*s,.42*s,THICK+.012,14);r.translate(x*s,0,y*s);ring.push(r);const h=new THREE.CylinderGeometry(.16*s,.16*s,THICK+.02,10);h.translate(x*s,0,y*s);hole.push(h)}
    const mr=mergeGeometries(ring,false),mh=mergeGeometries(hole,false);if(mr){const vm=new THREE.Mesh(mr,mat(0xc9b578,.75,.3));vm.userData.layer='core';group.add(vm)}if(mh){const hv=new THREE.Mesh(mh,new THREE.MeshBasicMaterial({color:0x07090a}));hv.userData.layer='core';group.add(hv)}[...ring,...hole].forEach(g=>g.dispose())}
@@ -184,6 +186,8 @@ function BoardView({board,parts,onSelect,onHover,onPick,onFocus,selected,compact
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.setClearColor(0xeff3ef,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
   const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(...CAMERAS.overview);
   const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=2.5;controls.maxDistance=34;controls.maxPolarAngle=Math.PI*.48;controls.enablePan=!compact;
+  // A faint room environment, as in the product 3D: metal reads as metal and glass as glass.
+  {const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.3;pmrem.dispose()}
   scene.add(new THREE.AmbientLight(0xffffff,2));
   const light=new THREE.DirectionalLight(0xffffff,4);light.position.set(3,12,8);light.castShadow=true;light.shadow.mapSize.set(1024,1024);scene.add(light);
   const rim=new THREE.DirectionalLight(0xcfe8dd,2);rim.position.set(-8,6,-5);scene.add(rim);
@@ -292,7 +296,7 @@ function BoardView({board,parts,onSelect,onHover,onPick,onFocus,selected,compact
    const w=board.width*scale/2,h=board.height*scale/2;return new THREE.Shape([new THREE.Vector2(-w,-h),new THREE.Vector2(w,-h),new THREE.Vector2(w,h),new THREE.Vector2(-w,h)])})();
   if(!board.surface){
    // Boards without mask data: the slab is mask and core in one, so a translucent mask sheet lifts off it.
-   for(const side of ['top','bottom']){const mp=new THREE.Mesh(new THREE.ShapeGeometry(boardShape,12).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x1d7a4a,transparent:true,opacity:.6,roughness:.4,side:THREE.DoubleSide,depthWrite:false}));
+   for(const side of ['top','bottom']){const mp=new THREE.Mesh(new THREE.ShapeGeometry(boardShape,12).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:board.maskColor?new THREE.Color(board.maskColor).multiplyScalar(1.6):0x1d7a4a,transparent:true,opacity:.6,roughness:.4,side:THREE.DoubleSide,depthWrite:false}));
     mp.position.y=(side==='top'?1:-1)*(THICK/2+.004);mp.userData={layer:'mask-'+side,explodeOnly:true};mp.visible=false;group.add(mp)}
   }
   const core=group.children.find(c=>c.userData.isCore),coreMats=core?(Array.isArray(core.material)?core.material:[core.material]):[],coreColors=coreMats.map(m=>m.color.clone()),laminate=new THREE.Color(0xb9a46c);
@@ -325,7 +329,7 @@ function BoardView({board,parts,onSelect,onHover,onPick,onFocus,selected,compact
   setLayerList(present());
   sceneRef.current={fresh:true,camera,controls,clickable,group,grip,pick,putBack,releaseNow,startAssembly,stopAssembly,meshByRef,setExplode,setHidden,addGerberLayers,goTo:pos=>{desired=new THREE.Vector3(...pos);controls.target.set(0,0,0)}};
   let frame;const animate=now=>{frame=requestAnimationFrame(animate);stepGripper(now??performance.now());if(Math.abs(ex.k-ex.target)>.002){ex.k+=(ex.target-ex.k)*.12;if(Math.abs(ex.k-ex.target)<.003)ex.k=ex.target;applyExplode()}if(desired){camera.position.lerp(desired,.14);if(camera.position.distanceTo(desired)<.02)desired=null}controls.update();renderer.render(scene,camera)};animate();
-  return()=>{disposed=true;viewMemory.set(board.id+'|'+mode,{pos:camera.position.clone()});cancelAnimationFrame(frame);if(raf)cancelAnimationFrame(raf);ro.disconnect();controls.dispose();dom.removeEventListener('pointermove',track);dom.removeEventListener('pointerdown',down);dom.removeEventListener('pointerup',up);dom.removeEventListener('pointermove',move);dom.removeEventListener('pointerleave',clearHover);dom.removeEventListener('pointercancel',clearHover);scene.traverse(o=>{o.geometry?.dispose();if(o.isSprite)o.material.map?.dispose();if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{m.map?.dispose();m.dispose()})}});renderer.dispose();dom.remove();sceneRef.current=null;setAssembling(false)};
+  return()=>{disposed=true;viewMemory.set(board.id+'|'+mode,{pos:camera.position.clone()});cancelAnimationFrame(frame);if(raf)cancelAnimationFrame(raf);ro.disconnect();controls.dispose();dom.removeEventListener('pointermove',track);dom.removeEventListener('pointerdown',down);dom.removeEventListener('pointerup',up);dom.removeEventListener('pointermove',move);dom.removeEventListener('pointerleave',clearHover);dom.removeEventListener('pointercancel',clearHover);scene.traverse(o=>{o.geometry?.dispose();if(o.isSprite)o.material.map?.dispose();if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{m.map?.dispose();m.dispose()})}});scene.environment?.dispose();renderer.dispose();dom.remove();sceneRef.current=null;setAssembling(false)};
  },[mode,compact,board,geomKey,scale]);
  // New part data with unchanged geometry (stock, knowledge, prices): update the meshes in place.
  useEffect(()=>{const sc=sceneRef.current;if(!sc?.clickable)return;const byRef=new Map(parts.map(p=>[p.ref,p]));for(const m of sc.clickable){const p=byRef.get(m.userData.part?.ref);if(p)m.userData.part=p}},[parts]);

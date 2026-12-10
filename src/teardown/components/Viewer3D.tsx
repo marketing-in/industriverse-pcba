@@ -6,7 +6,9 @@ import { CSS3DObject, CSS3DRenderer } from 'three/examples/jsm/renderers/CSS3DRe
 // boards are drawn exactly as Board studio draws them.
 import { buildBoard } from '../../Board.jsx';
 import { parseBlueprint } from '../../blueprint.js';
-import { boardFiles } from '../lib/handoff';
+import { boardFiles, withLooks } from '../lib/handoff';
+// How surfaces take the light: the same rules as Board studio's component bodies.
+import { applyFinish, finishOf, surfaceOf } from '../../partSurface.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
@@ -31,23 +33,6 @@ export const KIND_COLOR: Record<ConnectionKind, string> = {
 // The selected part: the Teardown line's violet, light enough to read on the site's stage in both themes.
 const SELECT_COLOR = 0x8f6cf0;
 const EDGE_COLOR = 0x1d2126;
-
-/** How a surface takes the light, from the part's material note, else its category. */
-function surface(part: Part): { metalness: number; roughness: number; clearcoat: number } {
-  const t = `${part.material ?? ''}`.toLowerCase();
-  const has = (...k: string[]) => k.some((x) => t.includes(x));
-  if (has('steel', 'stainless', 'nickel', 'zinc', 'chrome', 'tin', 'alumin', 'copper', 'brass', 'gold')) return { metalness: 1, roughness: 0.34, clearcoat: 0 };
-  if (has('rubber', 'silicone', 'tpe', 'tpu', 'foam', 'paper', 'fabric')) return { metalness: 0, roughness: 0.92, clearcoat: 0 };
-  if (has('gloss', 'polished', 'glass', 'acrylic')) return { metalness: 0, roughness: 0.12, clearcoat: 0.6 };
-  switch (part.category) {
-    case 'pcb': return { metalness: 0, roughness: 0.6, clearcoat: 0.15 };
-    case 'fastener': case 'connector': case 'thermal': return { metalness: 0.9, roughness: 0.36, clearcoat: 0 };
-    case 'ic': case 'power': return { metalness: 0, roughness: 0.55, clearcoat: 0 };
-    case 'battery': return { metalness: 0.2, roughness: 0.38, clearcoat: 0.3 };
-    case 'display': return { metalness: 0, roughness: 0.15, clearcoat: 0.7 };
-    default: return { metalness: 0, roughness: 0.5, clearcoat: 0 };
-  }
-}
 
 /** The layers of a board that can be shown, hidden and spread apart in the 3D view. */
 export type LayerKey = 'topParts' | 'topSilk' | 'topMask' | 'topCopper' | 'core' | 'bottomCopper' | 'bottomMask' | 'bottomSilk' | 'bottomParts';
@@ -153,8 +138,8 @@ export function boardFace(b: BoardModel, side: 'top' | 'bottom'): THREE.Group | 
   }
 
   // Quads just above the board face, in the board's own axes, one per layer.
-  const { n, u, v, sv } = b.axes;
-  const sign = side === 'top' ? 1 : -1;
+  const { n, u, v, sv, sn } = b.axes;
+  const sign = side === 'top' ? sn : -sn;
   const quadGeo = (lift: number) => {
     const corner = (cu: number, cv: number) => { const p = [0, 0, 0]; p[u] = cu * b.width / 2; p[v] = sv * cv * b.height / 2; p[n] = sign * (b.thickness / 2 + lift); return p; };
     const geo = new THREE.BufferGeometry();
@@ -422,16 +407,6 @@ function primGeometry(part: Part): THREE.BufferGeometry[] {
   });
 }
 
-/** The finish to draw when the data names none: from the material note, the part's name, or what kind of part it is. */
-function finishOf(part: Part): Finish | undefined {
-  if (part.finish) return part.finish;
-  const t = `${part.material ?? ''} ${part.name}`.toLowerCase();
-  if (part.flex || /\b(flex|fpc|ffc)\b/.test(t)) return 'flex';
-  if (/glass|sapphire|\blens\b|acrylic window/.test(t) || part.category === 'display') return 'glass';
-  if (/anodi[sz]ed|brushed|bead.?blast|satin/.test(t)) return 'satin';
-  if (/polished|chrome|mirror|stainless/.test(t)) return 'metal';
-  return undefined;
-}
 /** The corner radius to draw for a housing part the data left square: real mouldings and covers have eased corners. */
 function housingRound(part: Part): number {
   if (part.category !== 'enclosure' || (part.round ?? 0) > 0) return part.round ?? 0;
@@ -439,20 +414,6 @@ function housingRound(part: Part): number {
   const [w, h] = plateSides(part.size, thin);
   const small = Math.min(w, h);
   return small >= 12 ? Math.max(1.2, Math.min(5, small * 0.07)) : 0;
-}
-
-/** A finish named in the data: how glass, polished and satin metal, glossy and matte plastic and flex film take the light. */
-function applyFinish(m: THREE.MeshPhysicalMaterial, finish?: Finish): THREE.MeshPhysicalMaterial {
-  switch (finish) {
-    case 'glass': m.metalness = 0; m.roughness = 0.05; m.clearcoat = 1; m.clearcoatRoughness = 0.02; m.envMapIntensity = 1.5; break;
-    case 'metal': m.metalness = 1; m.roughness = 0.2; m.clearcoat = 0; m.envMapIntensity = 1.3; break;
-    case 'satin': m.metalness = 0.55; m.roughness = 0.46; m.clearcoat = 0; break;
-    case 'gloss': m.metalness = 0; m.roughness = 0.16; m.clearcoat = 0.7; m.clearcoatRoughness = 0.1; break;
-    case 'matte': m.metalness = 0; m.roughness = 0.9; m.clearcoat = 0; break;
-    case 'flex': m.metalness = 0.1; m.roughness = 0.42; m.clearcoat = 0.4; m.clearcoatRoughness = 0.3; break;
-    default: break;
-  }
-  return m;
 }
 
 const AXES = ['x', 'y', 'z'] as const;
@@ -658,7 +619,7 @@ export default function Viewer3D(props: Props) {
 
     const parts = new Map<string, PartObj>();
     for (const part of td.parts) {
-      const look = surface(part);
+      const look = surfaceOf(part);
       const material = new THREE.MeshPhysicalMaterial({
         color: new THREE.Color(part.color),
         roughness: look.roughness,
@@ -735,18 +696,18 @@ export default function Viewer3D(props: Props) {
         if (!f || !obj) continue;
         let model: { width: number; height: number; parts: unknown[] };
         try { model = parseBlueprint(f.text, f.fileName); } catch { continue; }
+        // Each component as the product has it: its solids, colours, finishes and height.
+        model.parts = withLooks(model.parts as { ref: string; h: number }[], f.looks);
         if (!model?.parts?.length || !(model.width > 0) || !(model.height > 0)) continue;
         const sc = Math.min(10 / model.width, 6.7 / model.height);
         const holder = new THREE.Group();
         // Board studio draws a bare board green; a board whose data says it is dark (a phone's black logic board)
         // is drawn in that colour instead.
-        const hsl = { h: 0, s: 0, l: 0 };
-        new THREE.Color(b.part.color).getHSL(hsl);
-        if (hsl.l < 0.16) (model as { maskColor?: string }).maskColor = b.part.color;
+        if (f.maskColor) (model as { maskColor?: string }).maskColor = f.maskColor;
         try { buildBoard(holder, model, model.parts, sc, {}); } catch { continue; }
-        const { n, u, v, sv } = b.axes;
+        const { n, u, v, sv, sn } = b.axes;
         const kids = td.parts.filter((p) => p.parentId === id);
-        const m = new THREE.Matrix4().makeBasis(axis(u, 1 / sc), axis(n, 1 / sc), axis(v, -sv / sc));
+        const m = new THREE.Matrix4().makeBasis(axis(u, 1 / sc), axis(n, sn / sc), axis(v, -sv / sc));
         holder.matrixAutoUpdate = false;
         holder.matrix.copy(m);
         holder.traverse((c) => { if ((c as THREE.Mesh).isMesh) { c.castShadow = true; c.receiveShadow = true; } });
@@ -1421,6 +1382,7 @@ export default function Viewer3D(props: Props) {
     const n = size.indexOf(Math.min(...size));
     const [a, b] = size.filter((_, i) => i !== n);
     const gap = layerGap({ width: a, height: b });
+    const sn = boards(td).find((x) => x.part.id === pcb.part.id)?.axes.sn ?? 1;
     for (const o of s.parts.values()) {
       if (o.part === pcb.part) {
         for (const g of o.groups) {
@@ -1435,7 +1397,7 @@ export default function Viewer3D(props: Props) {
         // With the layers in view the core shows as bare FR-4, not as solder mask.
         o.material.color.set(layers ? FR4 : o.part.color);
       } else if (o.part.parentId === pcb.part.id) {
-        const top = o.part.position[n] >= pcb.part.position[n];
+        const top = sn * (o.part.position[n] - pcb.part.position[n]) >= 0;
         for (const g of o.groups) g.visible = layers ? layers.show[top ? 'topParts' : 'bottomParts'] : true;
       }
     }

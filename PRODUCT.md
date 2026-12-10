@@ -27,7 +27,7 @@ Use scenes:
 
 ## Product Purpose
 
-Industriverse PCBA takes a product from a description and its pictures, or one customer board from files, to what it costs to make, inside one site with three lines:
+Industriverse I to M takes a product from a description and its pictures, or one customer board from files, to what it costs to make, inside one site with three lines:
 
 1. **Teardown**: the first step. Describe a product in a sentence and add its pictures (or upload a board file to house); the agent plans it, names every part and builds its design. Teardowns is the library: the packs in `docs/teardowns` with every document they produced, and the saved projects.
 2. **Engineering**: the design. The open product's views (the Lab, Industriverse I to M, in `src/teardown`): exploded 3D model of the whole product with its boards drawn by Board studio, design editor, simulator, block diagrams, power tree, parameters, fit and mould, firmware. Then the boards: Board studio (the product's own boards or a customer's; 2D and 3D board, Gerber reading and rendering, part 3D models as GLB) and the board types library.
@@ -77,7 +77,7 @@ The only pages that exist:
 
 ## Brand Commitments
 
-- Name: "Industriverse PCBA". The old name "semi-cobot" appears nowhere a user can read.
+- Name: "Industriverse I to M", read as "idea to manufacturing" (the owner's name for the site, December 2026; it was "Industriverse PCBA", and before that "semi-cobot"). Neither old name appears anywhere a user can read. The repository, the Vercel projects and storage keys keep their old ids so saved work survives.
 - Line names are fixed and always in this order: Teardown, Engineering, Supply. Each has one ink (violet, teal, plum) and one glyph (open package, layers, reel); the three never change places.
 - Real data only; unknown is written "Not available".
 - All secrets stay server-side.

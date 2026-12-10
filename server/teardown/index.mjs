@@ -57,7 +57,7 @@ class Reply extends Error {
 const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 
 // The Lab's Claude key: LAB_ANTHROPIC_API_KEY, else the site's ANTHROPIC_API_KEY. A separate name lets the
-// Lab use Claude while the rest of Industriverse PCBA does not.
+// Lab use Claude while the rest of Industriverse I to M does not.
 const apiKey = () => process.env.LAB_ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY || '';
 const hasKey = () => Boolean(apiKey());
 // User-scoped keys (sk-ant-usr…) are not tied to a workspace, so the API needs the workspace ID on every request.
@@ -570,5 +570,5 @@ app.use((err, _req, res, next) => {
   res.status(500).json({ error: 'Unexpected server error.' });
 });
 
-// Industriverse PCBA mounts this app: server.mjs hands it /teardown/api/* locally, api/teardown.mjs on Vercel.
+// Industriverse I to M mounts this app: server.mjs hands it /teardown/api/* locally, api/teardown.mjs on Vercel.
 export default app;

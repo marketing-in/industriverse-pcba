@@ -44,6 +44,11 @@ export function mergeProjects(server=[],browser=[],hidden=[],{hosted=false}={}){
 export const boardsInStudio=(pack,boards=[])=>boards.filter(b=>b.teardown&&(b.teardown.slug===pack.slug||(pack.project&&b.teardown.id===pack.project)));
 // The boards and the saved list that came from one teardown (a Lab project id, 'sample', or a pack's project).
 export const boardsOfTeardown=(id,boards=[])=>id?boards.filter(b=>b.teardown?.id===id):[];
+// The hand-off's version (src/teardown/lib/handoff.ts). 2: each component carries the look the product gives it
+// (solids, colours, finishes, height) and a board's top is the face with its parts. Boards sent with an older
+// version are written again, in place, when their product is open.
+export const HANDOFF_VERSION=2;
+export const staleBoards=(id,boards=[])=>boardsOfTeardown(id,boards).some(b=>(b.teardown?.v||1)<HANDOFF_VERSION);
 export const listOfTeardown=(id,lists=[])=>id?lists.find(l=>l.state?.teardown?.id===id)||null:null;
 // The Route chip on a view of the open product: the teardown, its first board in Engineering and its list in
 // Supply. Names only.

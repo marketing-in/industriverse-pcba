@@ -108,7 +108,7 @@ const EXAMPLES = [
 ];
 
 
-/** A request to the Lab from Industriverse PCBA: open a saved project (#project=<id>[:tab]), the sample
+/** A request to the Lab from Industriverse I to M: open a saved project (#project=<id>[:tab]), the sample
  *  (#sample[:tab]) or the start screen (#start). n counts up, so the same request can be made twice. */
 export type LabRequest = { hash: string; n: number };
 export type LabProps = {

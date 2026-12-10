@@ -2,6 +2,7 @@ import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 import {cpSync,createReadStream,existsSync,statSync} from 'node:fs';
 import {join,normalize,extname} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {scopeCss} from './scripts/scopeCss.mjs';
 // Ports come from plain (non-VITE_) environment variables read here in Node only; nothing is exposed to the client.
 // DEV_PORT: the dev server (default 5173). API_PORT: where npm run server listens (default 5174).
@@ -19,7 +20,10 @@ const teardownPacks=()=>({name:'teardown-packs',
 // The Teardown Lab's stylesheet is scoped to its wrapper (.td-app) before Vite reads it: see scripts/scopeCss.mjs.
 const LAB_CSS=/[/\\]src[/\\]teardown[/\\].*\.css$/;
 const labCss=()=>({name:'teardown-lab-css',enforce:'pre',transform(code,id){const file=id.split('?')[0];return LAB_CSS.test(file)?{code:scopeCss(code,{from:file}),map:null}:null}});
+// '@/…' is src/…, as in a shadcn project: components copied from shadcn or 21st.dev live in src/components/ui and
+// import each other as '@/components/ui/…'.
 export default defineConfig({plugins:[react(),teardownPacks(),labCss()],
+ resolve:{alias:{'@':fileURLToPath(new URL('./src',import.meta.url))}},
  optimizeDeps:{entries:['index.html']},
  server:{host:'127.0.0.1',port:DEV_PORT,strictPort:true,watch:{ignored:['**/docs/**','**/data/**']},
   proxy:{'/api':'http://127.0.0.1:'+API_PORT,'/teardown/api':'http://127.0.0.1:'+API_PORT}},

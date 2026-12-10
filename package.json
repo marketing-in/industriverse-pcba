@@ -1,7 +1,7 @@
 {
   "name": "industriverse-pcba",
   "version": "1.0.0",
-  "description": "Industriverse PCBA: a teardown workspace in three lines. Teardown (describe a product, take it apart onto a parts line, the library), Engineering (the design, Board studio, board types) and Supply (making cost, product BOM, the BOM tool, lists, parts, purchases, vendors).",
+  "description": "Industriverse I to M (idea to manufacturing): a teardown workspace in three lines. Teardown (describe a product, take it apart, the library), Engineering (the design, Board studio, board types) and Supply (making cost, product BOM, the BOM tool, lists, parts, purchases, vendors).",
   "main": "index.js",
   "scripts": {
     "dev": "node scripts/dev.mjs",

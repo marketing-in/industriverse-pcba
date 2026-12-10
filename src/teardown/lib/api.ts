@@ -9,7 +9,7 @@ const CODE = 'teardown-lab:code';
 const PROJECTS = 'teardown-lab:projects';
 // Shipped projects a visitor removed from their list on a hosted copy (they cannot be deleted there).
 const HIDDEN = 'teardown-lab:hidden';
-// The Lab is the Teardown line of Industriverse PCBA; its API answers at /teardown/api/* in the same server.
+// The Lab is the Teardown line of Industriverse I to M; its API answers at /teardown/api/* in the same server.
 const BASE = '/teardown';
 
 let hosted = false;

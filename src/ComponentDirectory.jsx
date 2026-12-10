@@ -70,7 +70,7 @@ export default function ComponentDirectory({boards=[],activeBoardId,boardModel=[
  const lookupMissing=async()=>{let next={...saved},n=0;for(const r of missing){setBusy(b=>new Set(b).add(r.key));
    try{const {info}=await lookupDetails(r.mpn,{saved:next,fetcher:(...a)=>fetch(...a)});next={...next,[r.key]:info};n++}catch(e){notify?.(`${r.mpn}: ${e.message}`)}finally{setBusy(b=>{const s=new Set(b);s.delete(r.key);return s})}}
   store(next);notify?.(`${n} part detail${n===1?'':'s'} saved`)};
- const fileName=ext=>`industriverse-pcba-part-master.${ext}`;
+ const fileName=ext=>`industriverse-i-to-m-part-master.${ext}`;
  // Exports cover what is shown: the whole databank, or the current category, source and search.
  const download=()=>{const data=exportJson({board:{id:'databank',name:'Part master',width:0,height:0},rows:shown,saved,detailsOf}),blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=fileName('json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};

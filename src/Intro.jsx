@@ -1,9 +1,10 @@
 import React,{useEffect,useState} from 'react';
-import {LINES,RouteMark,SITE} from './brand.jsx';
+import {LINES,SITE} from './brand.jsx';
+import {IntroDoor} from './IntroHero.jsx';
 
-// Front door: sign in, or create the admin account on first run. Without the local server sign-in is
-// off and one button opens the workspace for this tab. Beside the form, the three lines drawn static:
-// the product's real structure, not a claim.
+// Front door: the intro (the pendulum hero, IntroHero.jsx) fills the first screen; under it, sign in, or create the
+// admin account on first run. Without the local server sign-in is off and one button opens the workspace for this
+// tab. Beside the form, the three lines drawn static: the product's real structure, not a claim.
 const ABOUT={
  teardown:'The first step: describe a product and add its pictures; every part is named and placed.',
  engineering:'The full design (3D model, power, fit, firmware) and the boards in Board studio.',
@@ -41,13 +42,14 @@ function AdminPanel({auth,onSignedIn,onOpen}){
 
 export default function Intro({auth,onSignedIn,onOpen}){
  useEffect(()=>{const t=document.title;document.title=SITE;return()=>{document.title=t}},[]);
+ const cta=!auth.enabled?'Open the workspace':!auth.admin?'Create the admin account':'Sign in';
  return <div className="intro">
-  <header className="intro-top"><span className="brand"><RouteMark/><span>{SITE}</span></span></header>
-  <div className="intro-grid">
+  <IntroDoor ctaLabel={cta}/>
+  <div className="intro-grid" id="signin">
    <AdminPanel auth={auth} onSignedIn={onSignedIn} onOpen={onOpen}/>
    <section className="intro-route" aria-label="The three lines">
     <p className="intro-name">{SITE}</p>
-    <ol>{LINES.map(l=><li key={l.id} data-line={l.id}><span className="lane-mark" data-line={l.id}><l.icon size={24}/></span><div><strong>{l.label}</strong><p>{ABOUT[l.id]}</p></div></li>)}</ol>
+    <ol>{LINES.map(l=><li key={l.id} id={'line-'+l.id} data-line={l.id}><span className="lane-mark" data-line={l.id}><l.icon size={24}/></span><div><strong>{l.label}</strong><p>{ABOUT[l.id]}</p></div></li>)}</ol>
    </section>
   </div>
  </div>;

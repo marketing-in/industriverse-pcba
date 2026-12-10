@@ -34,4 +34,4 @@ createServer(async(req,res)=>{try{
  }
  const response=await handleApi(new Request('http://localhost:'+PORT+req.url,{method:req.method,headers:req.headers,body}),process.env,fetch,store,auth,inventory)||new Response('Not found',{status:404});
  res.writeHead(response.status,Object.fromEntries(response.headers));res.end(await response.text())
-}catch{res.writeHead(500);res.end('Internal server error')}}).listen(PORT,'127.0.0.1',()=>console.log('Industriverse PCBA API listening on http://127.0.0.1:'+PORT+(inventory?' · shared inventory: Supabase':' · inventory: each browser keeps its own')));
+}catch{res.writeHead(500);res.end('Internal server error')}}).listen(PORT,'127.0.0.1',()=>console.log('Industriverse I to M API listening on http://127.0.0.1:'+PORT+(inventory?' · shared inventory: Supabase':' · inventory: each browser keeps its own')));

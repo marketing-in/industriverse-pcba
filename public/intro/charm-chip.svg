@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 292" width="240" height="292">
+  <!-- The intro's charm: a processor on a jump ring. Ring at the top centre, as PendulumWipeHero expects. -->
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f7f8"/>
+      <stop offset=".42" stop-color="#bfc4c9"/>
+      <stop offset=".7" stop-color="#8b9198"/>
+      <stop offset="1" stop-color="#e4e7ea"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfbfc"/>
+      <stop offset=".35" stop-color="#d7dade"/>
+      <stop offset=".62" stop-color="#a7adb4"/>
+      <stop offset="1" stop-color="#e9ebed"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f3a2f"/>
+      <stop offset="1" stop-color="#11211a"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Jump ring and bail -->
+  <circle cx="120" cy="24" r="16" fill="none" stroke="url(#steel)" stroke-width="7"/>
+  <circle cx="120" cy="24" r="16" fill="none" stroke="#6f767d" stroke-width="1" opacity=".5"/>
+  <path d="M109 38h22v20a6 6 0 0 1-6 6h-10a6 6 0 0 1-6-6z" fill="url(#steel)" stroke="#7b8289" stroke-width="1"/>
+  <!-- Substrate -->
+  <rect x="16" y="64" width="208" height="212" rx="16" fill="url(#board)"/>
+  <rect x="16.75" y="64.75" width="206.5" height="210.5" rx="15.5" fill="none" stroke="#3d5a4d" stroke-width="1.5"/>
+  <!-- Gold pin-1 mark and the small capacitors round the lid -->
+  <path d="M24 268v-20l20 20z" fill="#d2b25a"/>
+  <g fill="#c9a86a">
+    <rect x="34" y="84" width="10" height="5" rx="1"/><rect x="34" y="96" width="10" height="5" rx="1"/>
+    <rect x="196" y="84" width="10" height="5" rx="1"/><rect x="196" y="96" width="10" height="5" rx="1"/>
+    <rect x="34" y="242" width="10" height="5" rx="1"/><rect x="196" y="242" width="10" height="5" rx="1"/>
+    <rect x="196" y="254" width="10" height="5" rx="1"/>
+  </g>
+  <!-- Heat spreader lid -->
+  <rect x="52" y="102" width="136" height="136" rx="12" fill="url(#lid)" stroke="#7d848c" stroke-width="1.5"/>
+  <rect x="58" y="108" width="124" height="124" rx="9" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.5"/>
+  <rect x="52" y="120" width="136" height="18" fill="url(#sheen)" opacity=".7"/>
+  <!-- Etched mark: I → M -->
+  <g fill="#6b727a">
+    <rect x="84" y="156" width="9" height="34" rx="1"/>
+    <path d="M102 169h22v-6l12 10-12 10v-6h-22z"/>
+    <path d="M144 190v-34h9l8 18 8-18h9v34h-8v-20l-6 14h-6l-6-14v20z"/>
+  </g>
+</svg>

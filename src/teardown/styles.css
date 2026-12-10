@@ -992,15 +992,15 @@ input[type='file']::file-selector-button:hover { background: var(--hover); }
 .range-row { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: var(--ink-2); padding-left: 0.25rem; }
 .range-row input[type='range'] { width: 9rem; }
 
-/* Industriverse PCBA: the note on Plan when a teardown has none. */
+/* Industriverse I to M: the note on Plan when a teardown has none. */
 .plan-none { padding: 1.5rem; max-width: 60ch; color: var(--ink-2); font-size: 0.875rem; line-height: 1.5; }
 
-/* Industriverse PCBA: the view tabs are the site's Teardown tabs, so the rail keeps only the Parts toggle. */
+/* Industriverse I to M: the view tabs are the site's Teardown tabs, so the rail keeps only the Parts toggle. */
 .rail-tabs, .rail-tabs + .rail-rule, .rail > .rail-rule { display: none; }
-/* Industriverse PCBA: on the start screen there is nothing for the Lab's own bar to show (the site's band names the line). */
+/* Industriverse I to M: on the start screen there is nothing for the Lab's own bar to show (the site's band names the line). */
 .app.no-bar { grid-template-rows: minmax(0, 1fr); }
 
-/* ---------- Industriverse PCBA: Benchlight ----------
+/* ---------- Industriverse I to M: Benchlight ----------
    Inside the site the Lab wears the site's tokens (published as --site-* in src/style.css): its surfaces,
    text, rules, states, fonts and radii follow the site's light and dark themes, selection is the Teardown
    line's violet like every other "where am I" mark, and the primary button is the site's ink. The 3D stage
@@ -1043,7 +1043,7 @@ input[type='file']::file-selector-button:hover { background: var(--hover); }
 .wire-label { background: var(--site-float); color: var(--site-text); border-color: var(--site-rule); box-shadow: 0 1px 2px rgba(var(--site-shade-rgb), 0.12); }
 .viewer .hover-label { border-color: var(--site-rule); }
 
-/* Industriverse PCBA: the 3D stage is Board studio's: the site's stage ground with its 24 px grid. */
+/* Industriverse I to M: the 3D stage is Board studio's: the site's stage ground with its 24 px grid. */
 .viewer { background-color: var(--site-stage); background-image: linear-gradient(rgba(var(--site-ink-rgb), 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--site-ink-rgb), 0.055) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; }
 
 /* Why the agent is off, right under the Start button, with the way on (the sample) as a text button. */

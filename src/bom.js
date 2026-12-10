@@ -328,7 +328,7 @@ export function bomSummary(rows,calcs,risks,inventoryHas=()=>false){
 }
 
 // --- Purchase list and bids----------------------------------------------------------------------------------
-// The purchase list (cart* helpers): Industriverse PCBA never places orders. Lines are grouped per supplier and
+// The purchase list (cart* helpers): Industriverse I to M never places orders. Lines are grouped per supplier and
 // export as CSV for the supplier's BOM upload.
 // sum: add the quantity to a line already in the list (the same part on two BOM lines) instead of replacing it.
 export function cartAdd(cart,item,{sum=false}={}){const k=x=>String(x.mpn).toUpperCase()+'|'+x.seller;const i=cart.findIndex(x=>k(x)===k(item));

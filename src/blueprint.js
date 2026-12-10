@@ -307,6 +307,12 @@ function parseFootprint(fp){
   else if(e[0]==='fp_text'){if(e[1]==='reference')ref=ref||String(e[2]??'');else if(e[1]==='value')value=value||String(e[2]??'')}
  }
  if(!ref||/^REF\*\*|^\*\*/.test(ref))return null;
+ // A mounting hole (only unplated holes, or a MountingHole footprint whose pads are all drilled) is a hole
+ // through the board, not a component: it is cut out of the board instead of drawn as a body.
+ const padNodes=fp.filter(e=>Array.isArray(e)&&e[0]==='pad');
+ if(padNodes.length&&padNodes.every(e=>e[2]==='np_thru_hole'||(/mounting.?hole/i.test(name+' '+value)&&child(e,'drill')))){
+  const d=Math.max(...padNodes.map(e=>num(child(e,'drill')?.[1])||num(child(e,'size')?.[1])||0));
+  return d>0?{mountingHole:{x,y,d:r3(d)}}:null}
  const fab=[],crtyd=[],padPts=[],pads=[];
  for(const e of fp){
   if(!Array.isArray(e))continue;
@@ -323,13 +329,13 @@ function parseFootprint(fp){
 export function parseKicadPcb(text,fileName='board.kicad_pcb'){
  const root=sexpr(String(text));
  if(root[0]!=='kicad_pcb')throw Error('This is not a KiCad PCB file. Export the board as .kicad_pcb from KiCad.');
- const parts=[],edge=[],traces={top:[],bottom:[]};let title='',rev='',copper=0,traceCount=0;
+ const parts=[],edge=[],traces={top:[],bottom:[]},mounts=[];let title='',rev='',copper=0,traceCount=0;
  for(const e of root){
   if(!Array.isArray(e))continue;
   const kind=e[0];
   if(kind==='title_block'){title=String(child(e,'title')?.[1]||'');rev=String(child(e,'rev')?.[1]||'')}
   else if(kind==='layers'){copper=e.filter(l=>Array.isArray(l)&&/\.Cu$/.test(String(l[1]))).length}
-  else if(kind==='footprint'||kind==='module'){const p=parseFootprint(e);if(p)parts.push(p);if(parts.length>LIMITS.parts)throw Error(`This board has more than ${LIMITS.parts} components. Split it or reduce the footprint count.`)}
+  else if(kind==='footprint'||kind==='module'){const p=parseFootprint(e);if(p?.mountingHole){if(mounts.length<60)mounts.push(p.mountingHole)}else if(p)parts.push(p);if(parts.length>LIMITS.parts)throw Error(`This board has more than ${LIMITS.parts} components. Split it or reduce the footprint count.`)}
   else if(/^gr_(line|arc|rect|circle|poly)$/.test(kind)&&layerOf(e)==='Edge.Cuts'){edge.push(...shapeSegments(e))}
   else if((kind==='segment'||kind==='arc')&&traceCount<LIMITS.traces){const layer=layerOf(e);const side=layer==='F.Cu'?'top':layer==='B.Cu'?'bottom':null;if(!side)continue;
    if(kind==='segment'){const s=xy(child(e,'start')),t=xy(child(e,'end'));if(s&&t){traces[side].push([s[0],s[1],t[0],t[1]]);traceCount++}}
@@ -342,6 +348,9 @@ export function parseKicadPcb(text,fileName='board.kicad_pcb'){
   if(loops.length){loops.sort((a,b)=>{const ba=bboxOf(a),bb=bboxOf(b);return (bb[2]-bb[0])*(bb[3]-bb[1])-(ba[2]-ba[0])*(ba[3]-ba[1])});outline=loops[0];holes=loops.slice(1,40)}
   else{const b=bboxOf(edge.flat());if(b)outline=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]]}
  }
+ // Mounting holes inside the outline become round cut-outs.
+ const ob=outline&&bboxOf(outline);
+ for(const m of mounts)if(ob&&m.x-m.d/2>ob[0]&&m.x+m.d/2<ob[2]&&m.y-m.d/2>ob[1]&&m.y+m.d/2<ob[3])holes.push(Array.from({length:24},(_,i)=>[r3(m.x+Math.cos(i/24*Math.PI*2)*m.d/2),r3(m.y+Math.sin(i/24*Math.PI*2)*m.d/2)]));
  return finish({name:title||baseName(fileName),revision:rev?(/^rev/i.test(rev)?rev:'Rev '+rev):'',source:'KiCad PCB',fileName,parts,outline,holes,traces,layers:copper||2});
 }
 

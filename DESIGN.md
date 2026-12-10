@@ -1,5 +1,5 @@
 ---
-name: Industriverse PCBA
+name: Industriverse I to M
 description: Benchlight. A PCB assembly workspace in three lines (Teardown, Engineering, Supply), legible under factory light.
 colors:
   bench: "#EEF1F3"
@@ -93,7 +93,7 @@ components:
     height: "28px"
 ---
 
-# Design System: Industriverse PCBA
+# Design System: Industriverse I to M
 
 > **The workflow bar** (`.flow-bar`, `FlowBar` in `src/Teardown.jsx`): under the page heading of every step, a panel. Top row, on one grid (where · data · actions): the step (12 px uppercase kicker in the line's fg ink, "Step N of 14 · Line") over its title at 16 / 600; the open product's data in one line (name in the identifier face, parts, boards, cost per unit, saved state); Back (secondary) and Next (primary, "Next: <next step's title>"), or on the last step "Complete" and "Describe a new product". Below a hairline, the stepper: all 14 steps on one grid of equal columns (`--flow-steps`), each line's name (11 px uppercase, its fg ink, a 2 px rule at its left) spanning its own steps, and under it each step a bar in its line's ink (solid behind you at 55 %, the current one 6 px and solid, outlined ahead; a step that needs a product that is not open is dimmed and disabled) with its number (tabular) and name at 12 px, the current one in text ink at 600. The stepper is a container (`container: flow-steps`): a name too long for its column wraps to a second line (all 14 fit one line from about 1240 px); under 1024 px of it the names give way to the numbers (the name stays as the tooltip, the current one is the title above), under 920 px the line names go too and the bars carry the line colours alone. Under 768 px the top row stacks and its buttons wrap to full width.
 
@@ -111,7 +111,7 @@ Sections 1 to 8 are the design system. The product scope it serves is in `PRODUC
 
 **Creative North Star: "The route card under bench light."**
 
-Every batch in an assembly shop travels with a route card: a sheet that says what the board is, what has been bought for it and which stage it has reached. Industriverse PCBA is that card made live. The interface takes its materials from the bench the card lies on: the cool grey of stencil steel and ESD laminate, white silkscreen surfaces, and four deep inks borrowed from objects that are always within reach. The violet of the UV inspection lamp held over an opened product (Teardown), the solder mask of the board itself (Engineering, teal), the pink antistatic bag components arrive in, taken to its deep plum (Supply), and the blue ESD smock every operator wears (Production). State is shown the way the factory already shows it: with tower-lamp green, amber and red.
+Every batch in an assembly shop travels with a route card: a sheet that says what the board is, what has been bought for it and which stage it has reached. Industriverse I to M is that card made live. The interface takes its materials from the bench the card lies on: the cool grey of stencil steel and ESD laminate, white silkscreen surfaces, and four deep inks borrowed from objects that are always within reach. The violet of the UV inspection lamp held over an opened product (Teardown), the solder mask of the board itself (Engineering, teal), the pink antistatic bag components arrive in, taken to its deep plum (Supply), and the blue ESD smock every operator wears (Production). State is shown the way the factory already shows it: with tower-lamp green, amber and red.
 
 Physical scene that forces light-first: a line lead in an ESD smock glances at a wall screen from two metres, under 5000 K overhead LED panels with reflections on the glass. A dark interface washes out there; a white surface with near-black text and solid colour fields survives it. Dark exists for the engineer's desk in the evening and for long 3D sessions, and is a complete theme.
 
@@ -225,7 +225,7 @@ Four independent channels, so identity survives colour blindness, glare and a gr
 | 3 | `--accent` inside the page | Current stepper step, selected row tint, checked controls, links, focus ring, caret, text selection. Set once per line by `data-line` on `<html>`. |
 | 4 | Route chip | On every open product, board and saved list: three nodes in fixed order, each in its line's ink, filled where the record exists in that line. |
 | 5 | Hand-off buttons | Any control that leaves the current line carries the destination line's glyph before its label. |
-| 6 | Browser chrome | `document.title` reads "Page · Line · Industriverse PCBA"; `meta[name=theme-color]` is the line's field ink, so the mobile status bar matches the band. |
+| 6 | Browser chrome | `document.title` reads "Page · Line · Industriverse I to M"; `meta[name=theme-color]` is the line's field ink, so the mobile status bar matches the band. |
 | 7 | Command palette | Results grouped by line, each group headed by the line's glyph and name. |
 
 What does not carry line identity: page grounds, panel borders, table headers, primary buttons, charts' first series, any lamp.
@@ -344,13 +344,13 @@ A rail tile opens the line's last-used page (first page on first visit). Counts 
 ```
 a.skip[href="#main"]
 aside.sidebar                                   the rail; the bottom bar at 768 and below
-  a.brand[aria-label="Industriverse PCBA home"](.selected on the hub) > svg.brand-mark + span "Home"
+  a.brand[aria-label="Industriverse I to M home"](.selected on the hub) > svg.brand-mark + span "Home"
   nav[aria-label="Lines"]
     button.rail-tile[data-line=…](.selected)[aria-current="true"] > svg + span {name}
 div.app-shell
   header.topbar                                 the band
     div.band-lead
-      strong.band-line {line name, or "Industriverse PCBA" on the hub}
+      strong.band-line {line name, or "Industriverse I to M" on the hub}
       nav.line-tabs[aria-label="{Line} pages"] > button(.selected)[aria-current="page"] {label} <b>{count}</b>
     div.topbar-right
       button.palette-open · span.demo-label · CloudBadge · div.segmented.currency-switch
@@ -528,10 +528,10 @@ One element in three sizes.
 
 Since the Teardown restructure Home leads with the teardown: the Teardown lane opens with a sentence on what it does and its two actions (Describe a product, primary; Open the sample), then the open product as one bordered panel (`.hub-open`: its name at 18 / 600, one line of facts with the numbers in text ink, the 14 steps as `.hub-route`, a row of equal columns each a 4 px bar in its step's line ink over its number, each a link to its step, then Open its 3D model (primary, hand-off to Engineering), Every part of it (hand-off to Supply's Product BOM) and What it costs to make), then the packs (picture, name, parts, boards, cost, Open its design) beside the recent products (one row per product, with its versions). No label above the product's name: "Open now" starts the facts line. Engineering and Supply follow as below, unchanged.
 
-One screen, reached from the mark. `data-line` is absent, the band is Bench ink and reads "Industriverse PCBA", no rail tile is selected. The page answers three questions in order: what is on each line now, what is waiting to cross to the next line, and where did I leave off. `h1` is "Home".
+One screen, reached from the mark. `data-line` is absent, the band is Bench ink and reads "Industriverse I to M", no rail tile is selected. The page answers three questions in order: what is on each line now, what is waiting to cross to the next line, and where did I leave off. `h1` is "Home".
 
 ```
-[mark] Industriverse PCBA                  [Search or jump] [Sample data] [cloud] [₹|$] [?] [th] [AK]
+[mark] Industriverse I to M                  [Search or jump] [Sample data] [cloud] [₹|$] [?] [th] [AK]
 +------+------------------------------------------------------------------------------------------+
 |      |  Home                                                                                     |
 | Eng  |  ---------------------------------------------------------------------------------------- |
@@ -602,12 +602,22 @@ Four tours, three to seven steps each (impeccable onboarding): *From a product t
 - Keys: Esc ends the tour, the right and left arrow keys move. Reduced motion removes the spotlight's glide.
 - Home shows a one-line offer above the lanes until the first tour is taken or set aside (`New here? … [Take the tour] Not now`), once per account. Finished and closed tours are kept per account (`semicobot-tours-v1:<account>`).
 
+### The intro (pendulum hero)
+
+The first screen of the front door, and the whole workspace at `#/intro` (once, too, on a browser's first visit to the bare address). One component, `src/components/ui/pendulum-wipe-hero.tsx` (21st.dev's PendulumWipeHero, adapted), set up in `src/IntroHero.jsx`. A processor charm (`public/intro/charm-chip.svg`: silver lid, dark green substrate, gold pin-1 mark, the I→M mark etched) hangs on a cord from a pivot above the frame; the cord is a hard wipe between two faces of the page:
+
+- Ink face, the question: hub ink `#131B23`, paper text. "Got an idea?", "What's inside it?", "What will it cost?"
+- Paper face, the answer: cool bone `#E9ECEA`, ink text. "Ready to make.", "Taken apart.", "Priced part by part."
+- Each face changes its headline only while it is hidden, so copy never pops. The headline is the site's Anek Latin at 800 and 75 % width, uppercase by design (this hero is the one place uppercase display type is allowed), sized per line to the frame.
+- Wordmark top left ("Industriverse I to M", tracked); the three lines as links in the middle (on the front door they scroll to the lines below; in the workspace they open Describe, Model and Making cost); in the workspace, Search (opens Search and jump) and the saved lists as the bag with their count. One call to action: "Sign in" (or "Create the admin account", "Open the workspace") scrolling to the form on the front door; "Start with an idea" opening Describe in the workspace.
+- Drag, fling or tap the charm; arrow keys turn it when focused. With reduced motion the cord rests in the left gutter and nothing animates.
+
 ### Sign-in surface
 
-One screen, replacing the marketing page in `Intro.jsx` (video, veil, hero, feature list, counters, animated line art all go). `data-line` absent. Bench ground; Bench-ink band, 52 px, holding only the Route mark and "Industriverse PCBA".
+Under the intro on the front door (`#signin`, a full screen tall, centred). `data-line` absent. Bench ground.
 
 - At 1024 and up, two columns centred in a 960 px row, 64 px apart. Left: `section.intro-admin[aria-label="Admin"]`, a `--surface` panel 400 px wide, 1 px `--rule`, 8 px radius, padding 24 px, no top stripe and no shadow. Heading `h1` at Title size: "Sign in", or "Create the admin account" on first run. `.intro-form`: Email, Password (and Name on first run), labels above; one primary button in ink; the server's message in `.intro-error` using the standard error pattern; when the server is down, the notice pattern with "The server did not answer. Try again." When sign-in is not enabled (`auth.enabled` false), the panel holds the heading "Open the workspace" and one primary button "Open", wired to `onOpen`.
-- Right: the Route drawn static and large. "Industriverse PCBA" at Display size, then three rows, each a 40 px ink square with its glyph, the line name at 16 / 600 and one plain sentence in `--t2`: "Boards, Gerber files, part models and the 3D SMT line." / "Bare PCB, components, prices, stock and vendors." / "Jobs, stages, shifts and kitting." The squares are joined by a 2 px vertical hairline. This is the product's real structure, not a claim.
+- Right: the Route drawn static and large. "Industriverse I to M" at Display size, then three rows, each a 40 px ink square with its glyph, the line name at 16 / 600 and one plain sentence in `--t2`: "Boards, Gerber files, part models and the 3D SMT line." / "Bare PCB, components, prices, stock and vendors." / "Jobs, stages, shifts and kitting." The squares are joined by a 2 px vertical hairline. This is the product's real structure, not a claim.
 - Under 1024 the form comes first and the three rows follow. At 375 the panel is full width with 16 px page padding.
 - `.intro-loading` keeps the Bench ground. Focus ring on this screen is Bench ink (light) or `#E9EEF2` (dark).
 
@@ -652,7 +662,7 @@ kbd{font:500 12px var(--mono);border:1px solid var(--rule);border-radius:var(--r
 - `color-scheme:light` and `dark` stay on the two theme blocks so native date pickers, selects and checkboxes follow the theme; `accent-color` paints native checkboxes, radios and range inputs (the simulation scrubber `.factory-scrub`) in the line's ink.
 - `meta[name=theme-color]`: the active line's field ink; hub and sign-in `#131B23` (light) and `#1B242D` (dark). The static tags in `index.html` take those two values, and the setter at `main.jsx` line 73 (today `#f3f4f1` / `#000000`) writes the line ink.
 - Theme default: the inline script in `index.html` uses the saved value, else dark only when the OS asks for it (`matchMedia('(prefers-color-scheme: dark)').matches`), else light, and light on error. `main.jsx` line 72 falls back to `'light'`.
-- `document.title`: "BOM tool · Supply · Industriverse PCBA"; on the hub "Industriverse PCBA".
+- `document.title`: "BOM tool · Supply · Industriverse I to M"; on the hub "Industriverse I to M".
 - Print (quotation preview): white ground, black text, line inks kept only on the Route.
 
 ### Iconography

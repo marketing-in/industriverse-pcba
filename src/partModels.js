@@ -1,6 +1,7 @@
 // Package-specific 3D bodies, so a board reads like the real thing instead of a field of boxes.
 // modelKind() is pure (tested); buildBody() makes the Three.js meshes. Sizes are scene units (s = mm
 // to scene); every model returns its height so the caller can seat it on the board.
+import {applyFinish,easedRadius} from './partSurface.js';
 
 export function modelKind(p){
  const pkg=String(p.package||''),val=String(p.value||p.mpn||''),both=pkg+' '+val,type=p.type;
@@ -41,7 +42,34 @@ function markingTexture(THREE,lines,aspect,bg){
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;textures.set(key,t);return t;
 }
 
-export function buildBody(THREE,p,s,{mat,partPads}){
+// A component handed over from a teardown (src/teardown/lib/handoff.ts partLooks): the solids, colours and
+// finishes the product gives it, drawn as the product 3D draws them, with eased edges, physical materials and
+// faint edge lines. The root is an unseen box around the whole body: hover, click, the gripper and the layer view
+// work on it as on any other body; the solids ride on it (userData.model, so a hover lights them).
+function lookBody(THREE,p,s,RoundedBox){
+ const L=p.look,mats=new Map(),edges=new THREE.LineBasicMaterial({color:0x1d2126,transparent:true,opacity:.16});
+ const matFor=(color,finish)=>{const key=(color||L.color)+'|'+(finish||L.finish||'');
+  if(!mats.has(key)){const m=new THREE.MeshPhysicalMaterial({color:new THREE.Color(color||L.color),metalness:L.metalness,roughness:L.roughness,clearcoat:L.clearcoat,clearcoatRoughness:.25});applyFinish(m,finish||L.finish);mats.set(key,m)}
+  return mats.get(key)};
+ const solids=new THREE.Group(),lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ for(const q of L.prims){
+  let g,half;
+  if(q.k==='cyl'){const r=Math.max(.005,q.r*s),len=Math.max(.005,q.len*s);g=new THREE.CylinderGeometry(r,r,len,40);if(q.axis===0)g.rotateZ(-Math.PI/2);if(q.axis===2)g.rotateX(Math.PI/2);half=[0,1,2].map(i=>i===(q.axis??1)?len/2:r)}
+  else{const size=q.s.map(v=>Math.max(.005,v*s)),r=easedRadius(q.s,q.round)*s;g=RoundedBox&&r>.04*s?new RoundedBox(size[0],size[1],size[2],2,r):new THREE.BoxGeometry(size[0],size[1],size[2]);half=size.map(v=>v/2)}
+  const c=q.c.map(v=>v*s);g.translate(c[0],c[1],c[2]);
+  for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],c[i]-half[i]);hi[i]=Math.max(hi[i],c[i]+half[i])}
+  const m=new THREE.Mesh(g,matFor(q.color,q.finish));m.castShadow=m.receiveShadow=true;solids.add(m);
+  solids.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,50),edges));
+ }
+ const size=[0,1,2].map(i=>Math.max(.01,hi[i]-lo[i])),mid=[0,1,2].map(i=>(lo[i]+hi[i])/2);
+ const box=new THREE.BoxGeometry(size[0],size[1],size[2]).translate(mid[0],0,mid[2]);
+ const mesh=new THREE.Mesh(box,new THREE.MeshBasicMaterial({visible:false}));mesh.add(solids);
+ const h=Math.max(.01,L.h*s);
+ return {mesh,h,kind:modelKind(p),visualTop:h/2,look:solids};
+}
+
+export function buildBody(THREE,p,s,{mat,partPads,RoundedBox}){
+ if(p.look?.prims?.length)return lookBody(THREE,p,s,RoundedBox);
  const kind=modelKind(p),w=Math.max(.1,p.w*s),d=Math.max(.1,p.d*s);let h=Math.max(.04,p.h*s);
  const add=(parent,geo,material,x=0,y=0,z=0)=>{const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m};
  const black=mat(0x1b1d20,.1,.72),metal=mat(0xc9cdd1,.85,.3),gold=mat(0xd2b25a,.8,.3);
