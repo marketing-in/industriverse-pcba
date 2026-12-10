@@ -201,7 +201,7 @@ function App({user=null,onSignOut=null}){
   const mark=({size})=><RouteMark size={size} className="palette-mark"/>;
   const actions={
    teardown:[{label:'Take apart a product',hint:'Lab · from photos and a description',keys:'teardown reverse engineer photo product',icon:Microscope,run:()=>openLab(null)},
-    {label:'Open the sample teardown',hint:'Lab · a portable Bluetooth speaker',keys:'sample speaker teardown',icon:Microscope,run:()=>openLab('sample')},
+    {label:'Open the sample teardown',hint:'Lab · iPhone 15, a reference model',keys:'sample iphone phone teardown',icon:Microscope,run:()=>openLab('sample')},
     ...teardowns.packs.filter(p=>p.boards?.length).map(p=>({label:`Send ${shortName(p.title)} boards to Board studio`,hint:`Teardowns · ${p.boards.length} KiCad board${p.boards.length===1?'':'s'}`,keys:'teardown kicad boards hand off engineering',icon:Layers,run:()=>sendTeardownBoards(p)}))],
    engineering:[{label:'Import a board blueprint',hint:'Board studio · Gerber, KiCad, pick-and-place, PDF, GLB',keys:'gerber kicad upload board',icon:FileUp,run:()=>{navigate('Board studio');setModal('blueprint')}}],
    supply:[{label:'New quote from a Gerber',hint:'BOM tool · step 1, Bare PCB',keys:'upload gerber zip bare pcb',icon:Calculator,run:go('BOM tool')},

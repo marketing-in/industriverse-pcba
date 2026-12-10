@@ -8,9 +8,9 @@ import {join,relative,sep} from 'node:path';
 const files=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')?[]:e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)]);
 const posix=p=>p.split(sep).join('/');
 
-// The saved project a pack came from, by its product name; the built-in sample opens as #sample.
+// The saved project a pack came from, by its product name; the speaker sample's pack opens the built-in speaker (#sample-speaker).
 function projectFor(name,projects){
- if(/\(sample\)/i.test(name))return 'sample';
+ if(/\(sample\)/i.test(name))return 'sample-speaker';
  const hit=projects.filter(p=>p.title===name).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)))[0];
  return hit?hit.id:null}
 

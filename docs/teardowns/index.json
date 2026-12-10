@@ -120,7 +120,7 @@
    "unknowns": 4,
    "estCostUsd": 9.66,
    "madeAt": "2026-11-16T00:00:00.000Z",
-   "project": "sample",
+   "project": "sample-speaker",
    "boards": [
     {
      "name": "pcb1",

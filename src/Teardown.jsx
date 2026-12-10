@@ -18,7 +18,7 @@ export const KIND={teardown:'Teardown',design:'New design',board:'Board housing'
 export function labHash(project=null,tab=''){
  if(!project)return '#start';
  const t=tab?':'+tab:'';
- return project==='sample'?'#sample'+t:`#project=${project}${t}`}
+ return project==='sample'||project==='sample-speaker'?'#'+project+t:`#project=${project}${t}`}
 // A file in a pack, as a URL under /teardowns/<slug>/.
 export const packFile=(pack,path)=>path?`${PACKS}${encodeURIComponent(pack.slug)}/${String(path).split('/').map(encodeURIComponent).join('/')}`:null;
 // "main-pcb" → "Main PCB", "pcb1" → "PCB1", "ui-pcb" → "UI PCB".

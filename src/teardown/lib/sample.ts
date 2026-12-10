@@ -1,10 +1,14 @@
+import { IPHONE_15 } from './sampleIphone';
 import type { Teardown } from './types';
 
-// An illustrative teardown of a generic portable Bluetooth speaker. It is not
-// a measurement of any real product: it exists so the app can be explored
-// without an API key, and as a worked example of the data model.
+// The site's built-in sample, opened without an API key (Open the sample, the start preview): the reference
+// iPhone 15, laid out by hand from published dimensions and public teardown reports (sampleIphone.ts, generated
+// by scripts/teardown-iphone15.mjs). It shows the level of detail every product is held to.
+export const SAMPLE: Teardown = IPHONE_15;
 
-export const SAMPLE: Teardown = {
+// The earlier sample: an illustrative teardown of a generic portable Bluetooth speaker. It is not a measurement
+// of any real product. Its teardown pack opens it (#sample-speaker).
+export const SPEAKER_SAMPLE: Teardown = {
   product: {
     name: 'Portable Bluetooth speaker (sample)',
     category: 'Consumer audio',

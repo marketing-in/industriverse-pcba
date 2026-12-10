@@ -24,7 +24,7 @@ import { buildGerberSet, downloadBytes, zip } from './lib/exportGerber';
 import { buildPcbProject } from './lib/exportPcbProject';
 import { buildStep } from './lib/exportStep';
 import { slug } from './lib/geometry';
-import { SAMPLE } from './lib/sample';
+import { SAMPLE, SPEAKER_SAMPLE } from './lib/sample';
 import { validate, type Brief, type ImportedBoard } from './lib/validate';
 import { boardDesign, guessLabel } from './lib/boardParts';
 
@@ -562,15 +562,15 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
     followed.current = request.n;
     const tabOf = (t?: string) => { if (TABS.some((x) => x.id === t) || t === 'plan') goTab(t as Tab); };
     const project = /^#project=([a-z0-9][a-z0-9-]{5,63})(?::(\w+))?$/.exec(request.hash);
-    const sample = /^#sample(?::(\w+))?$/.exec(request.hash);
+    const sample = /^#sample(-speaker)?(?::(\w+))?$/.exec(request.hash);
     if (project) {
       void openSaved(project[1]).then(() => tabOf(project[2]));
     } else if (sample) {
       setProject(null);
       setLive(null);
       setSaveNote('');
-      open(SAMPLE);
-      tabOf(sample[1]);
+      open(sample[1] ? SPEAKER_SAMPLE : SAMPLE);
+      tabOf(sample[2]);
     } else if (request.hash === '#start') {
       setTd(null);
       setLive(null);
@@ -894,8 +894,8 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
             </div>
             <div className="start-sample-foot">
               <p>
-                <strong>Sample.</strong> A generic Bluetooth speaker: {SAMPLE.parts.length} part lines,{' '}
-                {SAMPLE.connections.length} connections, power traced from the USB-C port to each driver.
+                <strong>Sample.</strong> {SAMPLE.product.name}, a reference model from public teardown reports: {SAMPLE.parts.length} part lines,{' '}
+                {SAMPLE.connections.length} connections, {SAMPLE.parts.filter((p) => p.flex).length} flex cables.
               </p>
               <button type="button" className="btn" onClick={() => open(SAMPLE)}>Open the sample</button>
             </div>

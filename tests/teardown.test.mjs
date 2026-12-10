@@ -22,7 +22,7 @@ const PACKS=new URL('../docs/teardowns/',import.meta.url).pathname,PROJECTS=new 
 
 test('links into the Lab: the start screen, the sample and a saved project, on a tab',()=>{
  assert.equal(td.labHash(),'#start');
- assert.equal(td.labHash('sample'),'#sample');assert.equal(td.labHash('sample','bom'),'#sample:bom');
+ assert.equal(td.labHash('sample'),'#sample');assert.equal(td.labHash('sample-speaker','bom'),'#sample-speaker:bom');assert.equal(td.labHash('sample','bom'),'#sample:bom');
  assert.equal(td.labHash('p-mwj96jxa-3agl0e'),'#project=p-mwj96jxa-3agl0e');assert.equal(td.labHash('p-mwj96jxa-3agl0e','board'),'#project=p-mwj96jxa-3agl0e:board');
  assert.equal(td.packFile({slug:'a b'},'images/x y.jpg'),'/teardowns/a%20b/images/x%20y.jpg');assert.equal(td.packFile({slug:'a'},null),null);
 });
@@ -38,7 +38,7 @@ test('the pack index reads every pack in docs/teardowns and finds the Lab projec
  assert.ok(packs.length>=2);
  const cam=packs.find(p=>/XbotGo/.test(p.title)),spk=packs.find(p=>/speaker \(sample\)/.test(p.title));
  assert.ok(cam&&spk,'both packs from Downloads are in docs/teardowns');
- assert.equal(cam.project,'p-mwj96jxa-3agl0e','the camera pack opens its saved project');assert.equal(spk.project,'sample','the speaker pack opens the built-in sample');
+ assert.equal(cam.project,'p-mwj96jxa-3agl0e','the camera pack opens its saved project');assert.equal(spk.project,'sample-speaker','the speaker pack opens the built-in sample');
  assert.equal(cam.parts,40);assert.equal(cam.boards.length,4);assert.equal(spk.boards.length,2);
  for(const p of packs){
   for(const [k,f] of Object.entries(p.files))if(f)assert.ok(existsSync(join(PACKS,p.slug,f)),`${p.slug}: ${k} exists`);
