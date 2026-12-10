@@ -1186,3 +1186,73 @@ button.comp-group-head:hover strong { text-decoration: underline; text-underline
 .dev-vol input { width: 40cqw; }
 .dev-torch button:disabled { opacity: 0.4; }
 @media (prefers-reduced-motion: reduce) { .dev-typing i { animation: none; opacity: 0.7; } }
+
+/* ---------- The Model view in Board studio's design (components/ModelStudio.tsx) ----------
+   Board studio's own values (src/style.css: its panel and heading, tag, segmented control, board view, view badge,
+   tool column, layer legend and quick buttons, bottom row and note), on the site's tokens. */
+.ms { position: absolute; inset: 0; padding: 12px; display: flex; flex-direction: column; min-height: 0; }
+.ms-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--site-surface); border: 1px solid var(--site-rule); border-radius: var(--site-r-lg); overflow: hidden; }
+.ms-head { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--site-hair); min-height: 48px; }
+.ms-head-text { min-width: 0; }
+.ms-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ms-title h2 { margin: 0; font: 600 14px/1.35 var(--site-sans); color: var(--site-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-tag { display: inline-flex; align-items: center; padding: 0 6px; line-height: 20px; background: rgba(var(--site-ink-rgb), 0.06); border-radius: 3px; font: 500 12px var(--site-mono); color: var(--site-t2); white-space: nowrap; }
+.ms-head small { display: block; margin-top: 2px; font-size: 12px; color: var(--site-t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-switch { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.ms-switch select { height: 36px; max-width: 230px; padding: 0 10px; border: 1px solid var(--site-border); border-radius: var(--site-r); background: var(--site-surface); color: var(--site-text); font: 400 13px var(--site-sans); }
+.ms-seg { display: inline-flex; padding: 3px; gap: 2px; background: rgba(var(--site-ink-rgb), 0.06); border: 1px solid var(--site-hair); border-radius: var(--site-r); }
+.ms-seg button { display: flex; align-items: center; justify-content: center; height: 28px; min-width: 40px; padding: 0 10px; border: 0; border-radius: 3px; background: none; font: 500 13px var(--site-sans); color: var(--site-t2); white-space: nowrap; cursor: pointer; }
+.ms-seg button:hover { color: var(--site-text); }
+.ms-seg button[aria-pressed='true'] { background: var(--site-surface); color: var(--site-text); font-weight: 600; box-shadow: 0 0 0 1px var(--site-rule); }
+
+.ms-view { position: relative; flex: 1; min-height: 380px; background-color: var(--site-stage); overflow: hidden; }
+.ms-view > .viewer { position: absolute; inset: 0; }
+.ms-view.is-full, .ms-view:fullscreen { width: 100vw; height: 100vh; }
+.ms-badge { position: absolute; top: 14px; left: 16px; z-index: 3; display: flex; align-items: center; gap: 6px; pointer-events: none; font: 500 12px var(--site-sans); color: var(--site-t2); }
+.ms-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--site-green); }
+.ms-tools { position: absolute; right: 12px; top: 12px; z-index: 6; display: flex; flex-direction: column; background: var(--site-surface); border: 1px solid var(--site-border); border-radius: var(--site-r); overflow: hidden; box-shadow: var(--site-shadow-2); }
+.ms-tools button { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; background: none; color: var(--site-t2); cursor: pointer; }
+.ms-tools button + button { border-top: 1px solid var(--site-hair); }
+.ms-tools button svg { width: 16px; height: 16px; }
+.ms-tools button:hover { background: var(--site-surface-2); color: var(--site-text); }
+.ms-tools button.active { background: var(--site-accent-soft); color: var(--site-accent-text); }
+.ms-view.is-full .ms-tools { top: 16px; right: 16px; }
+.ms-legend { position: absolute; left: 12px; top: 44px; z-index: 4; display: flex; flex-direction: column; gap: 1px; padding: 8px; max-width: 230px; max-height: calc(100% - 120px); overflow: auto; border-radius: var(--site-r); background: var(--site-float); border: 1px solid var(--site-rule); box-shadow: var(--site-shadow-2); }
+.ms-legend strong { margin: 0 4px 4px; font-size: 12px; font-weight: 600; color: var(--site-t2); }
+.ms-legend > button { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border: 0; border-radius: 3px; background: none; font: 400 13px var(--site-sans); color: var(--site-text); text-align: left; cursor: pointer; }
+.ms-legend > button:hover { background: rgba(var(--site-ink-rgb), 0.06); }
+.ms-legend > button[aria-pressed='false'] { color: var(--site-t3); }
+.ms-spread { display: flex; align-items: center; gap: 8px; margin: 6px 4px 0; font-size: 12px; color: var(--site-t2); }
+.ms-spread input { flex: 1; min-width: 0; }
+.ms-quick { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 4px 0; }
+.ms-quick button { padding: 0 7px; line-height: 22px; border: 1px solid var(--site-border); border-radius: 3px; background: none; font: 400 12px var(--site-sans); color: var(--site-t2); cursor: pointer; }
+.ms-quick button:hover { color: var(--site-text); border-color: rgba(var(--site-ink-rgb), 0.3); }
+.ms-bottom { position: absolute; bottom: 12px; left: 16px; right: 16px; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--site-t2); pointer-events: none; }
+.ms-bottom > .ms-seg { pointer-events: auto; background: var(--site-surface); }
+.ms-cams button { padding: 0 9px; min-width: 0; font-size: 12px; }
+.ms-note { margin: 0; padding: 10px 16px; display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--site-hair); font-size: 13px; line-height: 1.45; color: var(--site-text); }
+.ms-note svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--site-t3); }
+
+/* The label beside each assembly once the product is pulled apart, as Board studio names a board's layers. */
+.viewer-overlay .group-label { position: absolute; left: 0; top: 0; padding: 4px 9px; border-radius: var(--site-r); background: var(--site-float); border: 1px solid var(--site-rule); box-shadow: var(--site-shadow-2); font: 600 12px var(--site-sans); color: var(--site-text); white-space: nowrap; pointer-events: none; will-change: transform; }
+.viewer-overlay .group-label:not([data-show='1']) { display: none; }
+.viewer-overlay .group-label::before { content: ''; position: absolute; top: 50%; right: 100%; width: 22px; border-top: 1px solid var(--site-accent); }
+.viewer-overlay .group-label.left::before { right: auto; left: 100%; }
+
+/* The right panel's Components tab on the Model view: Board studio's "Identify a component" over the list. */
+.ms-side { display: flex; flex-direction: column; }
+.ms-identify { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-bottom: 1px solid var(--site-hair); }
+.ms-id-empty { display: flex; flex-direction: column; gap: 6px; color: var(--site-t2); }
+.ms-id-empty svg { color: var(--site-t3); }
+.ms-id-empty strong { font-size: 14px; font-weight: 600; color: var(--site-text); }
+.ms-id-empty small { font-size: 13px; line-height: 1.5; color: var(--site-t2); }
+.ms-id-kind { margin: 0; font-size: 12px; color: var(--site-t3); }
+.ms-id-name { font-size: 14px; font-weight: 600; color: var(--site-text); }
+.ms-id-line { font-size: 13px; color: var(--site-t2); }
+.ms-id-more { align-self: flex-start; margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; }
+.ms-side .components { padding: 12px 16px 16px; border-top: 0; }
+@media (max-width: 760px) {
+  .ms-head { flex-wrap: wrap; }
+  .ms-legend { top: auto; bottom: 52px; left: 10px; right: 56px; max-width: none; max-height: 46%; flex-direction: row; flex-wrap: wrap; }
+  .ms-legend strong { width: 100%; }
+}

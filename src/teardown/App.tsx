@@ -1,8 +1,8 @@
 import { apiFetch, setHosted } from './lib/api';
 import {
   BookOpen, Box, ChevronDown, CircuitBoard, ClipboardList, Cpu, Download, FileUp, Gamepad2, Hammer, Info, ListTree, MessageSquare,
-  Move3d, Network, Package, Pause, Play, Plus, RotateCcw, SlidersHorizontal, Table2, Trash2, Zap, type LucideIcon } from 'lucide-react';
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition, type CSSProperties } from 'react';
+  Move3d, Network, Package, Plus, SlidersHorizontal, Table2, Trash2, Zap, type LucideIcon } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import './styles.css';
 
 import Agent, { type Project } from './components/Agent';
@@ -14,6 +14,7 @@ import { BoardPreview, Make, Plan, type ExportKind } from './components/Make';
 import PartList from './components/PartList';
 
 import Viewer3D, { type AgentCursor } from './components/Viewer3D';
+import ModelStudio from './components/ModelStudio';
 
 // One colour per agent cursor. Distinct from the selection amber and the wire colours.
 const AGENT_COLORS = ['#7c5cff', '#0f9d8a', '#e0457b', '#2f7de1', '#d9822b', '#5a9e2f'];
@@ -167,7 +168,8 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
   const [partsOpen, setPartsOpen] = useState(false);
   const [toolSlot, setToolSlot] = useState<HTMLDivElement | null>(null);
   // The design editor and the simulator put their controls in the right panel, under a tab of their own.
-  const toolTab = tab === 'design' ? 'Edit' : tab === 'run' ? 'Operate' : null;
+  // The Model view puts Board studio's "Identify a component" and the component list there.
+  const toolTab = tab === 'design' ? 'Edit' : tab === 'run' ? 'Operate' : tab === 'view' ? 'Components' : null;
   const toolRef = useRef(toolTab);
   toolRef.current = toolTab;
   useEffect(() => {
@@ -989,53 +991,23 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
             <div className="td-panel view-enter" key={tab} role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
               <Suspense fallback={<ViewSkeleton />}>
               {tab === 'view' && (
-                <div className="stage">
-                  <Viewer3D
-                    td={td}
-                    explode={explode}
-                    selectedId={selectedId}
-                    onSelect={setSelectedId}
-                    kinds={kinds}
-                    showValues={showValues}
-                    studioBoards
-                    xray={xray}
-                    resetSignal={resetSignal}
-                  />
-                  <div className="stage-controls">
-                    <div className="explode">
-                      <button
-                        type="button"
-                        className="icon-btn"
-                        aria-label={playing ? 'Pause' : explode > 0.5 ? 'Assemble' : 'Explode'}
-                        onClick={() => setPlaying((p) => !p)}
-                      >
-                        {playing ? <Pause size={16} /> : <Play size={16} />}
-                      </button>
-                      <label htmlFor="explode-range">Explode</label>
-                      <input
-                        id="explode-range"
-                        type="range"
-                        min={0}
-                        max={1}
-                        step={0.01}
-                        value={explode}
-                        style={{ '--fill': `${explode * 100}%` } as CSSProperties}
-                        onChange={(ev) => { setPlaying(false); setExplode(Number(ev.target.value)); }}
-                      />
-                      <output htmlFor="explode-range" className="td-num">{Math.round(explode * 100)}%</output>
-                    </div>
-
-
-                    <div className="toggles">
-                      <button type="button" className="td-chip" aria-pressed={xray} onClick={() => setXray((v) => !v)}>
-                        See-through housing
-                      </button>
-                      <button type="button" className="icon-btn" aria-label="Reset the view" onClick={() => setResetSignal((n) => n + 1)}>
-                        <RotateCcw size={15} />
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                <ModelStudio
+                  td={td}
+                  explode={explode}
+                  onExplode={(v) => { setPlaying(false); setExplode(v); }}
+                  playing={playing}
+                  onPlay={() => setPlaying((p) => !p)}
+                  selectedId={selectedId}
+                  onSelect={setSelectedId}
+                  kinds={kinds}
+                  showValues={showValues}
+                  xray={xray}
+                  onXray={() => setXray((v) => !v)}
+                  resetSignal={resetSignal}
+                  onReset={() => setResetSignal((n) => n + 1)}
+                  toolSlot={toolSlot}
+                  onDetails={(id) => { setSelectedId(id); setSide('details'); }}
+                />
               )}
               {tab === 'design' && (
                 <Designer
@@ -1076,7 +1048,7 @@ export default function App({ request, tab: askedTab, tabKey, onTab, active = tr
               <div className="side-tabs" role="tablist" aria-label="Right panel">
                 {toolTab && (
                   <button type="button" role="tab" aria-selected={side === 'tool'} onClick={() => setSide('tool')}>
-                    {tab === 'design' ? <Move3d size={14} aria-hidden="true" /> : <Gamepad2 size={14} aria-hidden="true" />}{toolTab}
+                    {tab === 'design' ? <Move3d size={14} aria-hidden="true" /> : tab === 'view' ? <ListTree size={14} aria-hidden="true" /> : <Gamepad2 size={14} aria-hidden="true" />}{toolTab}
                   </button>
                 )}
                 <button type="button" role="tab" aria-selected={side === 'agent'} onClick={() => setSide('agent')}><MessageSquare size={14} aria-hidden="true" />Agent</button>

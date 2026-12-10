@@ -28,7 +28,8 @@ word ("don't need the factory line", 9 Dec 2026): do not bring it back.
 | Flow bar, Lab host, Teardowns page, Making cost, saved-project grouping | `src/Teardown.jsx` (`FlowBar`, `LabHost`, `LAB_TAB`, `groupProjects`, `makingCost`) |
 | Home (teardown first, then Engineering and Supply) | `src/Hub.jsx` |
 | The Lab (TypeScript) | `src/teardown/App.tsx`, `components/`, `lib/`; API `server/teardown/`, data `data/teardown/` |
-| Product 3D (Board studio's boards inside the product) | `src/teardown/components/Viewer3D.tsx` |
+| Product 3D (Board studio's boards inside the product) | `src/teardown/components/Viewer3D.tsx` (`hiddenIds`, `labels`, `controlRef`, `onHover`, `hideViewcube` for the Model view) |
+| The Model view in Board studio's design: panel heading, tool column, camera row, assemblies layer panel with eyes, labels per assembly, Components tab (Identify a component + list) | `src/teardown/components/ModelStudio.tsx` (`productLayers`), styles `.ms-*` in `src/teardown/styles.css` (Board studio's values on `--site-*` tokens; never name site classes there, `tests/teardown.test.mjs` checks) |
 | A product's boards in Board studio drawn as the product has them: each part's solids, colours, finish and height (`partLooks`, `withLooks`, `HANDOFF_VERSION` 2), a board's top is the face with its parts (`axes.sn`), dark boards keep their colour, KiCad mounting holes cut out | `src/teardown/lib/handoff.ts`, `src/teardown/lib/board.ts` (`topSide`), `src/partModels.js` (`lookBody`), `src/partSurface.js` (shared with Viewer3D), `src/blueprint.js` (`mountingHole`); test `tests/boardLook.test.mjs` |
 | The intro (pendulum hero): front door and `#/intro` | `src/components/ui/pendulum-wipe-hero.tsx` (shadcn layout, `@/` = `src/`; no Tailwind on purpose), `src/IntroHero.jsx`, `src/Intro.jsx`, `public/intro/charm-chip.svg` |
 | Real-looking forms: rounded bodies (`round`), finishes (`finish`), flex cables (`flex`) | data model `src/teardown/lib/types.ts`; drawn in `Viewer3D.tsx` (`roundedPlate`, `roundedTub`, `ribbon`, `applyFinish`); offered to the agent in `server/teardown/schema.mjs`, kept by `sanitize.mjs` |
@@ -69,9 +70,9 @@ word ("don't need the factory line", 9 Dec 2026): do not bring it back.
   Estimates say they are estimates. The Product BOM marks what is missing instead of filling it.
 - The owner wants the reference iPhone's level of detail in EVERY generation ("i need this much details in every generation"): never lower `DETAIL_STANDARD`, and test prompt or swarm changes offline with a stand-in client (`tests/teardownForms.test.mjs`), not with tokens.
 - When the owner names a real product ("make the iphone"), they want it to look and be built like the real one: curves, glass, lenses, the inside with its flex cables. A hobby substitute from development boards is the wrong answer.
-- Board studio's 3D must look like the product's Model view ("i need like this image 1 like the 2 second one", 10 Dec
-  2026): a product's boards carry each part's look through the hand-off. Never fall back to bodies guessed from
-  footprint names for a teardown board, and keep the populated face as the top.
+- The Model view is designed like Board studio, and Board studio's boards look like the product (10 Dec 2026, "the
+  model design the same i said that change it"): keep ModelStudio in Board studio's design; a product's boards carry
+  each part's look through the hand-off, never bodies guessed from footprint names, with the populated face as top.
 - The owner writes tersely ("make it like the board studio", "factory line type of graphical interface"): read for
   intent, show screenshots, keep the flow one step at a time with the data carried.
 

@@ -212,6 +212,24 @@ interface Props {
   wires?: boolean;
   /** Draw each circuit board, with its components, the way Board studio draws it. */
   studioBoards?: boolean;
+  /** Model view: parts left out of the view (an assembly switched off in the layer panel). */
+  hiddenIds?: Set<string>;
+  /** Model view: a label beside each group of parts once the product is pulled apart, as Board studio names each
+   *  layer of a board. */
+  labels?: { key: string; text: string; ids: string[] }[];
+  /** Model view: the camera buttons and zoom of Board studio's tool column, driven from outside. */
+  controlRef?: { current: ViewerControls | null };
+  /** Model view: the part under the cursor (null when none), for Board studio's "Identify a component". */
+  onHover?: (id: string | null) => void;
+  /** Model view: the caller draws the camera buttons, so the 3D / Top / Front / Side box is left out. */
+  hideViewcube?: boolean;
+}
+
+/** What the Model view's tools do to the camera. */
+export interface ViewerControls {
+  look: (dir: [number, number, number]) => void;
+  /** Move the camera towards (k < 1) or away from (k > 1) what it looks at. */
+  zoom: (k: number) => void;
 }
 
 export interface AgentCursor {
@@ -519,6 +537,12 @@ export default function Viewer3D(props: Props) {
   const stageRef = useRef<Stage | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const onHoverRef = useRef(props.onHover);
+  onHoverRef.current = props.onHover;
+  const labelsRef = useRef(props.labels);
+  labelsRef.current = props.labels;
+  const hiddenRef = useRef(props.hiddenIds);
+  hiddenRef.current = props.hiddenIds;
 
   // Build the scene whenever the teardown changes.
   useEffect(() => {
@@ -1107,6 +1131,7 @@ export default function Viewer3D(props: Props) {
       down = null;
     };
     let hoverQueued = false;
+    let hoveredId: string | null = null;
     const onMove = (ev: PointerEvent) => {
       if (hoverQueued || ev.buttons) return;
       hoverQueued = true;
@@ -1115,6 +1140,7 @@ export default function Viewer3D(props: Props) {
         const id = pick(ev);
         const p = id ? parts.get(id)?.part : null;
         renderer.domElement.style.cursor = p ? 'pointer' : 'grab';
+        if ((p?.id ?? null) !== hoveredId) { hoveredId = p?.id ?? null; onHoverRef.current?.(hoveredId); }
         if (p && id !== stage.selectedId) {
           const rect = host.getBoundingClientRect();
           // Board studio's "Identify a component": what it is, the part it is bought as, and what it costs.
@@ -1137,7 +1163,7 @@ export default function Viewer3D(props: Props) {
         }
       });
     };
-    const onLeave = () => { hoverLabel.dataset.show = ''; };
+    const onLeave = () => { hoverLabel.dataset.show = ''; if (hoveredId) { hoveredId = null; onHoverRef.current?.(null); } };
     const el = renderer.domElement;
     el.addEventListener('pointerdown', onDown);
     el.addEventListener('pointerup', onUp);
@@ -1202,6 +1228,61 @@ export default function Viewer3D(props: Props) {
       el.dataset.mode = c.mode;
       (el.children[1] as HTMLElement).textContent = c.name;
       return el;
+    };
+
+    // Model view: a label beside each group of parts once the product is pulled apart, as Board studio names each
+    // layer of a separated board. Beside the group's right edge on screen (its left edge when that runs into the
+    // tools), with a short leader, kept from overlapping, faded in with the explode.
+    const groupLabels = new Map<string, HTMLDivElement>();
+    const gBox = new THREE.Box3();
+    const corner = new THREE.Vector3();
+    const drawGroupLabels = () => {
+      const list = labelsRef.current;
+      const k = Math.max(0, Math.min(1, (stage.explode - 0.2) / 0.3));
+      if (!list?.length || k === 0) { for (const el of groupLabels.values()) el.dataset.show = ''; return; }
+      const W = host.clientWidth;
+      const H = host.clientHeight;
+      const placed: { el: HTMLDivElement; x: number; y: number; h: number; left: boolean }[] = [];
+      const keep = new Set<string>();
+      for (const l of list) {
+        keep.add(l.key);
+        let el = groupLabels.get(l.key);
+        if (!el) { el = document.createElement('div'); el.className = 'group-label'; overlay.appendChild(el); groupLabels.set(l.key, el); }
+        if (el.textContent !== l.text) el.textContent = l.text;
+        gBox.makeEmpty();
+        for (const id of l.ids) for (const g of parts.get(id)?.groups ?? []) if (g.visible) gBox.expandByObject(g);
+        if (gBox.isEmpty()) { el.dataset.show = ''; continue; }
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (let i = 0; i < 8; i++) {
+          corner.set(i & 1 ? gBox.max.x : gBox.min.x, i & 2 ? gBox.max.y : gBox.min.y, i & 4 ? gBox.max.z : gBox.min.z).project(camera);
+          const sx = (corner.x * 0.5 + 0.5) * W;
+          const sy = (-corner.y * 0.5 + 0.5) * H;
+          minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
+        }
+        el.dataset.show = '1';
+        el.style.opacity = String(k);
+        let size = sizes.get(el);
+        if (!size || size.key !== l.text) { size = { w: el.offsetWidth, h: el.offsetHeight, key: l.text }; sizes.set(el, size); }
+        const left = maxX + 28 + size.w > W - 60;
+        placed.push({ el, x: left ? minX - 28 - size.w : maxX + 28, y: (minY + maxY) / 2 - size.h / 2, h: size.h, left });
+      }
+      for (const [key, el] of groupLabels) if (!keep.has(key)) { el.remove(); groupLabels.delete(key); }
+      // Overlapping labels move apart both ways, so each stays as near its own group as the others allow.
+      for (const side of [false, true]) {
+        const col = placed.filter((p) => p.left === side).sort((a, b) => a.y - b.y);
+        for (let pass = 0; pass < 40; pass++) {
+          let moved = false;
+          for (let i = 1; i < col.length; i++) {
+            const over = col[i - 1].y + col[i - 1].h + 6 - col[i].y;
+            if (over > 0.5) { col[i - 1].y -= over / 2; col[i].y += over / 2; moved = true; }
+          }
+          if (!moved) break;
+        }
+      }
+      for (const p of placed) {
+        p.el.classList.toggle('left', p.left);
+        p.el.style.transform = `translate(${Math.round(Math.max(4, p.x))}px, ${Math.round(Math.max(4, Math.min(H - p.h - 4, p.y)))}px)`;
+      }
     };
 
     const labelOrder = [...wires].sort((a, b) => (connPower(b.conn) ?? 0) - (connPower(a.conn) ?? 0));
@@ -1307,6 +1388,7 @@ export default function Viewer3D(props: Props) {
       }
       renderer.render(scene, camera);
       if (css && cssObj && cssGroup) { cssObj.visible = cssGroup.visible; css.render(scene, camera); }
+      drawGroupLabels();
     };
     tick();
 
@@ -1342,6 +1424,32 @@ export default function Viewer3D(props: Props) {
     s.explode = explode;
     s.layout();
   }, [td, explode]);
+
+  // Model view: assemblies switched off in the layer panel leave the view. Parts Board studio draws on its board
+  // stay hidden as they are (their bodies ride on the board).
+  const hiddenIds = props.hiddenIds;
+  useEffect(() => {
+    const s = stageRef.current;
+    if (!s || !hiddenIds) return;
+    for (const [id, o] of s.parts) for (const g of o.groups) if (!g.userData.studioKid) g.visible = !hiddenIds.has(id);
+  }, [td, hiddenIds, studioBoards]);
+
+  // Model view: the camera buttons and zoom of the tool column.
+  const controlRef = props.controlRef;
+  useEffect(() => {
+    if (!controlRef) return;
+    controlRef.current = {
+      look: (dir) => stageRef.current?.look(dir),
+      zoom: (k) => {
+        const s = stageRef.current;
+        if (!s) return;
+        s.camera.position.sub(s.controls.target).multiplyScalar(k).add(s.controls.target);
+        s.userMoved = true;
+        s.controls.update();
+      },
+    };
+    return () => { controlRef.current = null; };
+  }, [controlRef]);
 
   useEffect(() => {
     const s = stageRef.current;
@@ -1412,7 +1520,7 @@ export default function Viewer3D(props: Props) {
         aria-label={`3D exploded view of ${td.product.name}. Use the parts list to select parts with the keyboard.`}
       />
       <div ref={overlayRef} className="viewer-overlay" aria-hidden="true" />
-      {!autoRotate && (
+      {!autoRotate && !props.hideViewcube && (
         <div className="viewcube" role="group" aria-label="View from">
           {([['3D', [0.62, 0.48, 0.9]], ['Top', [0, 1, 0.001]], ['Front', [0, 0.02, 1]], ['Side', [1, 0.02, 0]]] as const).map(([label, dir]) => (
             <button key={label} type="button" onClick={() => stageRef.current?.look([...dir])}>{label}</button>

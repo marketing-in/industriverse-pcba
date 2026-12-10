@@ -31,7 +31,7 @@ const partNumber = (p: Part) => (p.candidates ?? []).map((c) => String(c).trim()
 
 /** Every part of the product, the way Board studio lists a board's components: each circuit board with the parts
  *  mounted on it, then the rest by kind, filtered by ref, name, part number or package. */
-function Components({ td, onSelect }: { td: Teardown; onSelect: (id: string) => void }) {
+export function Components({ td, onSelect }: { td: Teardown; onSelect: (id: string) => void }) {
   const money = useLabMoney();
   const [query, setQuery] = useState('');
   const shown = useDeferredValue(query);
